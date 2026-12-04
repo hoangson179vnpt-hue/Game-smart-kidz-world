@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Smart Kidz World - 3D Glossy Sorting Game</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -17,8 +17,10 @@
             padding: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4, #FFE66D);
+            background-size: 300% 300%;
+            animation: gradientBG 12s ease infinite;
+            font-family: 'Fredoka', cursive, sans-serif;
             overflow: hidden;
             display: flex;
             justify-content: center;
@@ -26,7 +28,13 @@
             position: relative;
         }
 
-        /* Hiệu ứng hoa văn ngộ nghĩnh bay lơ lửng nền sau */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Họa tiết hoa văn ngộ nghĩnh nền sau */
         .bg-pattern {
             position: absolute;
             top: 0;
@@ -39,20 +47,20 @@
         }
         .shape {
             position: absolute;
-            font-size: 2rem;
-            opacity: 0.25;
-            animation: floatShape 8s ease-in-out infinite;
+            font-size: 2.5rem;
+            opacity: 0.35;
+            animation: floatShape 7s ease-in-out infinite;
         }
-        .shape:nth-child(1) { top: 10%; left: 15%; animation-duration: 6s; }
-        .shape:nth-child(2) { top: 20%; right: 10%; animation-duration: 9s; animation-delay: 1s; }
-        .shape:nth-child(3) { bottom: 15%; left: 10%; animation-duration: 7s; animation-delay: 2s; }
-        .shape:nth-child(4) { bottom: 20%; right: 15%; animation-duration: 10s; animation-delay: 1.5s; }
-        .shape:nth-child(5) { top: 50%; left: 5%; animation-duration: 8s; animation-delay: 0.5s; }
-        .shape:nth-child(6) { top: 45%; right: 8%; animation-duration: 7s; animation-delay: 2.5s; }
+        .shape:nth-child(1) { top: 8%; left: 10%; animation-duration: 5s; }
+        .shape:nth-child(2) { top: 15%; right: 12%; animation-duration: 8s; animation-delay: 1s; }
+        .shape:nth-child(3) { bottom: 12%; left: 12%; animation-duration: 6s; animation-delay: 2s; }
+        .shape:nth-child(4) { bottom: 18%; right: 10%; animation-duration: 9s; animation-delay: 1.5s; }
+        .shape:nth-child(5) { top: 48%; left: 4%; animation-duration: 7s; animation-delay: 0.5s; }
+        .shape:nth-child(6) { top: 40%; right: 5%; animation-duration: 6.5s; animation-delay: 2.5s; }
 
         @keyframes floatShape {
             0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-            50% { transform: translateY(-20px) rotate(15deg) scale(1.1); }
+            50% { transform: translateY(-25px) rotate(20deg) scale(1.15); }
         }
 
         #game-container {
@@ -63,28 +71,31 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 10px 15px;
+            padding: 12px 16px;
             position: relative;
             z-index: 2;
         }
-        /* Header 3D */
+
+        /* Header 3D Tươi Sáng */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            padding: 8px 16px;
-            border-radius: 16px;
-            border: 2px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
             flex-shrink: 0;
         }
         .stat-box {
-            font-family: 'Fredoka One', cursive;
-            font-size: 1.1rem;
-            text-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+            font-family: 'Fredoka', cursive;
+            font-size: 1.3rem;
+            color: #2D3436;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
         }
+
         /* Play Area */
         .play-area {
             flex: 1;
@@ -94,82 +105,409 @@
             align-items: center;
             position: relative;
             width: 100%;
-            margin: 5px 0;
+            margin: 10px 0;
         }
-        /* 3D Glossy Item to Drag */
+
+        /* 3D Glossy Item to Drag (Căng bóng, màu rực rỡ) */
         .draggable-item {
-            width: 120px;
-            height: 120px;
-            background: radial-gradient(circle at 30% 30%, #ffeb3b, #f57c00);
-            border-radius: 25px;
+            width: 135px;
+            height: 135px;
+            background: radial-gradient(circle at 30% 30%, #FFE259, #FFA751);
+            border-radius: 35px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.4), inset 0 4px 10px rgba(255,255,255,0.6), inset 0 -4px 10px rgba(0,0,0,0.4);
-            border: 4px solid #fff;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25), inset 0 6px 15px rgba(255,255,255,0.8), inset 0 -6px 15px rgba(211,84,0,0.5);
+            border: 5px solid #FFFFFF;
             cursor: pointer;
             position: absolute;
             z-index: 10;
             will-change: transform;
+            transition: transform 0.05s ease;
         }
         .draggable-item .emoji {
-            font-size: 3.2rem;
-            filter: drop-shadow(0 3px 3px rgba(0,0,0,0.3));
+            font-size: 3.8rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
         }
         .draggable-item .label {
-            font-family: 'Fredoka One', cursive;
-            font-size: 0.85rem;
-            color: #fff;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
-            margin-top: 2px;
+            font-family: 'Fredoka', cursive;
+            font-size: 1rem;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            margin-top: 3px;
         }
+
         /* Drop Zones 3D */
         .zones-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 15px;
             width: 100%;
             margin-bottom: 15px;
             flex-shrink: 0;
         }
         .drop-zone {
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(5px);
-            border: 4px dashed rgba(255, 255, 255, 0.7);
-            border-radius: 20px;
-            height: 95px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(8px);
+            border: 4px dashed rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            height: 110px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: inset 0 4px 10px rgba(0,0,0,0.2);
+            box-shadow: inset 0 4px 15px rgba(0,0,0,0.1);
             transition: all 0.2s ease;
         }
         .drop-zone.highlight {
-            background: rgba(76, 175, 80, 0.5);
-            border-color: #4CAF50;
-            transform: scale(1.03);
+            background: rgba(46, 204, 113, 0.6);
+            border-color: #27AE60;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.8);
         }
         .drop-zone span {
-            font-family: 'Fredoka One', cursive;
-            font-size: 1rem;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-            margin-top: 3px;
+            font-family: 'Fredoka', cursive;
+            font-size: 1.1rem;
+            color: #2D3436;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+            margin-top: 4px;
         }
         .drop-zone .zone-emoji {
-            font-size: 1.8rem;
+            font-size: 2rem;
         }
-        /* Screens (Menu / Win) */
+
+        /* Màn hình chiến thắng / Hoàn thành */
         .screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(15px);
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content:
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            text-align: center;
+        }
+        .screen h1 {
+            font-family: 'Fredoka', cursive;
+            font-size: 2.8rem;
+            color: #FFE66D;
+            text-shadow: 3px 3px 0px #FF6B6B;
+            margin-bottom: 15px;
+        }
+        .btn-3d {
+            font-family: 'Fredoka', cursive;
+            background: linear-gradient(to bottom, #51CF66, #2B8A3E);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.6rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 0 #1E5E2B, 0 15px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.1s ease;
+            margin: 10px;
+        }
+        .btn-3d:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #1E5E2B, 0 5px 10px rgba(0,0,0,0.3);
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- Hoa văn bay lơ lửng ngộ nghĩnh -->
+    <div class="bg-pattern">
+        <div class="shape">⭐</div>
+        <div class="shape">🌸</div>
+        <div class="shape">🎈</div>
+        <div class="shape">🦄</div>
+        <div class="shape">🍀</div>
+        <div class="shape">🍬</div>
+    </div>
+
+<div id="game-container">
+    <!-- Màn hình chiến thắng / Hoàn thành cấp độ -->
+    <div id="win-screen" class="screen hidden">
+        <h1>XUẤT SẮC! 🎉</h1>
+        <p id="win-text" style="font-size: 1.4rem; color: #FFF; margin-bottom: 25px; font-family: 'Fredoka', cursive;">Bạn đã vượt qua màn chơi!</p>
+        <button class="btn-3d" onclick="nextLevel()">TIẾP TỤC</button>
+    </div>
+
+    <!-- Header trong game -->
+    <div class="header">
+        <div class="stat-box" id="level-display">Màn: 1/30</div>
+        <div class="stat-box" id="score-display">Điểm: 0</div>
+    </div>
+
+    <!-- Vùng chơi -->
+    <div class="play-area">
+        <div id="drag-item" class="draggable-item">
+            <div class="emoji" id="item-emoji">🐶</div>
+            <div class="label" id="item-label">Dog</div>
+        </div>
+    </div>
+
+    <!-- Vùng thả -->
+    <div class="zones-container" id="zones-container"></div>
+</div>
+
+<script>
+    const categoriesData = [
+        {
+            name: "Động vật", emoji: "🐶", items: [
+                {en: "Dog", vi: "Chó", icon: "🐶"}, {en: "Cat", vi: "Mèo", icon: "🐱"}, 
+                {en: "Rabbit", vi: "Thỏ", icon: "🐰"}, {en: "Bear", vi: "Gấu", icon: "🐻"}, 
+                {en: "Lion", vi: "Sư tử", icon: "🦁"}, {en: "Elephant", vi: "Voi", icon: "🐘"}, 
+                {en: "Monkey", vi: "Khỉ", icon: "🐵"}, {en: "Giraffe", vi: "Hươu cao cổ", icon: "🦒"}, 
+                {en: "Bird", vi: "Chim", icon: "🐦"}, {en: "Fish", vi: "Cá", icon: "🐠"}, 
+                {en: "Horse", vi: "Ngựa", icon: "🐴"}, {en: "Tiger", vi: "Hổ", icon: "🐯"}, 
+                {en: "Wolf", vi: "Sói", icon: "🐺"}, {en: "Fox", vi: "Cáo", icon: "🦊"}, 
+                {en: "Panda", vi: "Gấu trúc", icon: "🐼"}, {en: "Gorilla", vi: "Khỉ đột", icon: "🦍"}, 
+                {en: "Crocodile", vi: "Cá sấu", icon: "🐊"}, {en: "Penguin", vi: "Chim cánh cụt", icon: "🐧"}
+            ]
+        },
+        {
+            name: "Trái cây", emoji: "🍎", items: [
+                {en: "Apple", vi: "Táo", icon: "🍎"}, {en: "Banana", vi: "Chuối", icon: "🍌"}, 
+                {en: "Watermelon", vi: "Dưa hấu", icon: "🍉"}, {en: "Strawberry", vi: "Dâu tây", icon: "🍓"}, 
+                {en: "Orange", vi: "Cam", icon: "🍊"}, {en: "Grapes", vi: "Nho", icon: "🍇"}, 
+                {en: "Mango", vi: "Xoài", icon: "🥭"}, {en: "Pineapple", vi: "Dứa", icon: "🍍"}, 
+                {en: "Peach", vi: "Đào", icon: "🍑"}, {en: "Pear", vi: "Lê", icon: "🍐"}, 
+                {en: "Dragon fruit", vi: "Thanh long", icon: "🍈"}, {en: "Kiwi", vi: "Kiwi", icon: "🥝"}, 
+                {en: "Cherry", vi: "Cherry", icon: "🍒"}, {en: "Lemon", vi: "Chanh", icon: "🍋"}, 
+                {en: "Pomegranate", vi: "Lựu", icon: "🍎"}, {en: "Papaya", vi: "Đu đủ", icon: "🍈"}, 
+                {en: "Coconut", vi: "Dừa", icon: "🥥"}, {en: "Melon", vi: "Dưa gang", icon: "🍈"}
+            ]
+        },
+        {
+            name: "Phương tiện", emoji: "🚗", items: [
+                {en: "Car", vi: "Xe hơi", icon: "🚗"}, {en: "Bicycle", vi: "Xe đạp", icon: "🚲"}, 
+                {en: "Airplane", vi: "Máy bay", icon: "✈️"}, {en: "Train", vi: "Tàu hỏa", icon: "🚆"}, 
+                {en: "Boat", vi: "Thuyền", icon: "⛵"}, {en: "Bus", vi: "Xe buýt", icon: "🚌"}, 
+                {en: "Helicopter", vi: "Trực thăng", icon: "🚁"}, {en: "Motorcycle", vi: "Xe máy", icon: "🏍️"}, 
+                {en: "Spaceship", vi: "Tàu vũ trụ", icon: "🚀"}, {en: "Fire truck", vi: "Xe cứu hỏa", icon: "🚒"}, 
+                {en: "Police car", vi: "Xe cảnh sát", icon: "🚓"}, {en: "Submarine", vi: "Tàu ngầm", icon: "🚢"}, 
+                {en: "Truck", vi: "Xe tải", icon: "🚚"}, {en: "Ambulance", vi: "Xe cứu thương", icon: "🚑"}, 
+                {en: "Scooter", vi: "Xe tay ga", icon: "🛵"}, {en: "Rocket", vi: "Tên lửa", icon: "🚀"}, 
+                {en: "Hot air balloon", vi: "Khinh khí cầu", icon: "🎈"}, {en: "Yacht", vi: "Du thuyền", icon: "🛥️"}
+            ]
+        },
+        {
+            name: "Đồ vật", emoji: "📚", items: [
+                {en: "Book", vi: "Sách", icon: "📚"}, {en: "Pencil", vi: "Bút chì", icon: "✏️"}, 
+                {en: "School bag", vi: "Cặp sách", icon: "🎒"}, {en: "Ruler", vi: "Thước kẻ", icon: "📏"}, 
+                {en: "Eraser", vi: "Cục tẩy", icon: "🧼"}, {en: "Scissors", vi: "Kéo", icon: "✂️"}, 
+                {en: "Crayon", vi: "Màu sáp", icon: "🖍️"}, {en: "Blackboard", vi: "Bảng đen", icon: "⬛"}, 
+                {en: "Pencil case", vi: "Hộp bút", icon: "📦"}, {en: "Clock", vi: "Đồng hồ", icon: "⏰"}, 
+                {en: "Chair", vi: "Ghế", icon: "🪑"}, {en: "Desk", vi: "Bàn học", icon: "💻"}, 
+                {en: "Lamp", vi: "Đèn bàn", icon: "💡"}, {en: "Fan", vi: "Quạt", icon: "🌀"}, 
+                {en: "Cup", vi: "Cốc nước", icon: "🥤"}, {en: "Bowl", vi: "Bát", icon: "🥣"}, 
+                {en: "Pillow", vi: "Gối", icon: "🛋️"}, {en: "Glasses", vi: "Kính mắt", icon: "👓"}
+            ]
+        },
+        {
+            name: "Thời tiết", emoji: "☀️", items: [
+                {en: "Sunny", vi: "Nắng", icon: "☀️"}, {en: "Rainy", vi: "Mưa", icon: "🌧️"}, 
+                {en: "Cloudy", vi: "Mây", icon: "☁️"}, {en: "Thunderstorm", vi: "Sấm chớp", icon: "⚡"}, 
+                {en: "Snowy", vi: "Tuyết", icon: "❄️"}, {en: "Rainbow", vi: "Cầu vồng", icon: "🌈"}, 
+                {en: "Windy", vi: "Gió", icon: "💨"}, {en: "Foggy", vi: "Sương mù", icon: "🌫️"}, 
+                {en: "Storm", vi: "Bão", icon: "🌀"}, {en: "Night stars", vi: "Trăng sao", icon: "🌙"}, 
+                {en: "Lightning", vi: "Tia chớp", icon: "⚡"}, {en: "Blizzard", vi: "Bão tuyết", icon: "🌨️"}, 
+                {en: "Tornado", vi: "Lốc xoáy", icon: "🌪️"}, {en: "Sun ray", vi: "Tia nắng", icon: "✨"}, 
+                {en: "Haze", vi: "Sương mờ", icon: "🌫️"}, {en: "Aurora", vi: "Cực quang", icon: "🌌"}, 
+                {en: "Drizzle", vi: "Mưa phùn", icon: "🌦️"}, {en: "Heatwave", vi: "Sóng nhiệt", icon: "🔥"}
+            ]
+        },
+        {
+            name: "Vũ trụ", emoji: "🚀", items: [
+                {en: "Sun", vi: "Mặt trời", icon: "🌞"}, {en: "Moon", vi: "Mặt trăng", icon: "🌕"}, 
+                {en: "Star", vi: "Ngôi sao", icon: "⭐"}, {en: "Rocket", vi: "Tên lửa", icon: "🚀"}, 
+                {en: "Planet", vi: "Hành tinh", icon: "🪐"}, {en: "Astronaut", vi: "Phi hành gia", icon: "👨‍🚀"}, 
+                {en: "Telescope", vi: "Kính thiên văn", icon: "🔭"}, {en: "Meteor", vi: "Thiên thạch", icon: "☄️"}, 
+                {en: "Space station", vi: "Trạm không gian", icon: "🛰️"}, {en: "UFO", vi: "Đĩa bay", icon: "🛸"}, 
+                {en: "Black hole", vi: "Hố đen", icon: "🕳️"}, {en: "Galaxy", vi: "Ngân hà", icon: "🌌"}, 
+                {en: "Comet", vi: "Sao chổi", icon: "☄️"}, {en: "Satellite", vi: "Vệ tinh", icon: "📡"}, 
+                {en: "Alien", vi: "Người ngoài hành tinh", icon: "👽"}, {en: "Mars", vi: "Sao Hỏa", icon: "🔴"}, 
+                {en: "Earth", vi: "Trái Đất", icon: "🌍"}, {en: "Supernova", vi: "Siêu tân tinh", icon: "💥"}
+            ]
+        }
+    ];
+
+    let currentLevel = 1;
+    let score = 0;
+    let currentItem = null;
+    let currentCategoryIndex = 0;
+
+    function speakEnglish(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            let utterance1 = new SpeechSynthesisUtterance(text);
+            utterance1.lang = 'en-US';
+            utterance1.rate = 0.9;
+            
+            let utterance2 = new SpeechSynthesisUtterance(text);
+            utterance2.lang = 'en-US';
+            utterance2.rate = 0.9;
+
+            utterance1.onend = () => {
+                setTimeout(() => {
+                    window.speechSynthesis.speak(utterance2);
+                }, 350);
+            };
+
+            window.speechSynthesis.speak(utterance1);
+        }
+    }
+
+    // Tự động bắt đầu vào chơi ngay khi load trang
+    window.onload = function() {
+        currentLevel = 1;
+        score = 0;
+        loadLevel();
+    };
+
+    function loadLevel() {
+        document.getElementById('level-display').innerText = `Màn: ${currentLevel}/30`;
+        document.getElementById('score-display').innerText = `Điểm: ${score}`;
+
+        currentCategoryIndex = Math.floor(Math.random() * categoriesData.length);
+        let correctCat = categoriesData[currentCategoryIndex];
+        
+        let randomItemIndex = Math.floor(Math.random() * correctCat.items.length);
+        currentItem = correctCat.items[randomItemIndex];
+        currentItem.categoryName = correctCat.name;
+
+        document.getElementById('item-emoji').innerText = currentItem.icon;
+        document.getElementById('item-label').innerText = currentItem.en;
+
+        speakEnglish(currentItem.en);
+
+        let wrongCats = categoriesData.filter((_, idx) => idx !== currentCategoryIndex);
+        let wrongCat = wrongCats[Math.floor(Math.random() * wrongCats.length)];
+        
+        let zones = [correctCat, wrongCat].sort(() => Math.random() - 0.5);
+        
+        let zonesContainer = document.getElementById('zones-container');
+        zonesContainer.innerHTML = '';
+
+        zones.forEach(cat => {
+            let zoneDiv = document.createElement('div');
+            zoneDiv.className = 'drop-zone';
+            zoneDiv.dataset.cat = cat.name;
+            zoneDiv.innerHTML = `
+                <div class="zone-emoji">${cat.emoji}</div>
+                <span>${cat.name}</span>
+            `;
+            zonesContainer.appendChild(zoneDiv);
+        });
+
+        setupDragAndDrop();
+    }
+
+    function setupDragAndDrop() {
+        const dragItem = document.getElementById('drag-item');
+        let isDragging = false;
+        let startX = 0, startY = 0;
+        let currentX = 0, currentY = 0;
+
+        currentX = 0;
+        currentY = 0;
+        dragItem.style.transform = `translate(0px, 0px)`;
+
+        function dragStart(e) {
+            isDragging = true;
+            let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            startX = clientX - currentX;
+            startY = clientY - currentY;
+            
+            speakEnglish(currentItem.en);
+            e.stopPropagation();
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+            let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            currentX = clientX - startX;
+            currentY = clientY - startY;
+
+            dragItem.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+            const zones = document.querySelectorAll('.drop-zone');
+            const itemRect = dragItem.getBoundingClientRect();
+            
+            zones.forEach(zone => {
+                const rect = zone.getBoundingClientRect();
+                if (itemRect.left < rect.right && itemRect.right > rect.left &&
+                    itemRect.top < rect.bottom && itemRect.bottom > rect.top) {
+                    zone.classList.add('highlight');
+                } else {
+                    zone.classList.remove('highlight');
+                }
+            });
+        }
+
+        function dragEnd(e) {
+            if (!isDragging) return;
+            isDragging = false;
+
+            const zones = document.querySelectorAll('.drop-zone');
+            let droppedOnZone = null;
+            const itemRect = dragItem.getBoundingClientRect();
+
+            zones.forEach(zone => {
+                zone.classList.remove('highlight');
+                const rect = zone.getBoundingClientRect();
+                if (itemRect.left < rect.right && itemRect.right > rect.left &&
+                    itemRect.top < rect.bottom && itemRect.bottom > rect.top) {
+                    droppedOnZone = zone.dataset.cat;
+                }
+            });
+
+            if (droppedOnZone === currentItem.categoryName) {
+                score += 10;
+                if (currentLevel >= 30) {
+                    document.getElementById('win-text').innerText = `Tuyệt vời! Bạn đã hoàn thành 30 cấp độ với ${score} điểm!`;
+                    document.getElementById('win-screen').classList.remove('hidden');
+                } else {
+                    currentLevel++;
+                    loadLevel();
+                }
+            } else {
+                currentX = 0;
+                currentY = 0;
+                dragItem.style.transform = `translate(0px, 0px)`;
+            }
+        }
+
+        dragItem.onmousedown = dragStart;
+        document.onmousemove = drag;
+        document.onmouseup = dragEnd;
+
+        dragItem.ontouchstart = dragStart;
+        document.ontouchmove = drag;
+        document.ontouchend = dragEnd;
+    }
+
+    function nextLevel() {
+        document.getElementById('win-screen').classList.add('hidden');
+        currentLevel = 1;
+        score = 0;
+        loadLevel();
+    }
+</script>
+
+</body>
+</html>
