@@ -2,202 +2,450 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Kidz World: Phân Loại Siêu Tốc 3D</title>
-    <link rel="manifest" href="./manifest.json">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
         body {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #ffffff;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: flex-start;
             padding: 20px;
+            overflow-x: hidden;
         }
-        .container {
+        header {
             width: 100%;
-            max-width: 480px;
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        .header {
+            max-width: 500px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff7b00, #ff0055);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-btns {
+            display: flex;
             gap: 10px;
         }
-        .badge {
-            background: #ffd700;
-            color: #581c87;
-            font-weight: bold;
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 14px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .btn-top {
-            background: linear-gradient(135deg, #00b09b, #96c93d);
-            color: white;
+        .btn-small {
+            background: linear-gradient(45deg, #ff007f, #7f00ff);
             border: none;
-            padding: 8px 14px;
-            border-radius: 20px;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 15px;
             font-weight: bold;
-            font-size: 14px;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+            transition: transform 0.1s;
         }
-        .title-box {
+        .btn-small:active {
+            transform: scale(0.95);
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
-            margin-bottom: 5px;
         }
-        .title-box h1 {
-            font-size: 22px;
-            color: #1e1b4b;
-            font-weight: 800;
-            text-shadow: 0 2px 4px rgba(255,255,255,0.6);
-            margin-bottom: 4px;
+        h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .title-box p {
-            font-size: 13px;
-            color: #312e81;
-            font-weight: 600;
+        .subtitle {
+            font-size: 14px;
+            color: #b8b8b8;
+            margin-bottom: 25px;
         }
-        .grid {
+        .levels-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-            max-height: 420px;
+            width: 100%;
+            max-height: 400px;
             overflow-y: auto;
-            padding-right: 4px;
+            padding-right: 5px;
         }
         .level-card {
-            background: linear-gradient(145deg, #10b981, #059669);
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
-            padding: 12px 8px;
-            text-align: center;
-            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3);
-            border: 2px solid rgba(255,255,255,0.4);
+            padding: 15px 10px;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
         }
-        .level-card:active {
+        .level-card.unlocked {
+            background: rgba(0, 219, 222, 0.1);
+            border-color: #00dbde;
+            box-shadow: 0 4px 15px rgba(0, 219, 222, 0.2);
+        }
+        .level-card.unlocked:active {
             transform: scale(0.95);
         }
-        .level-card h3 {
-            font-size: 14px;
-            color: #fff;
-            margin-bottom: 4px;
+        .level-card.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
-        .level-card .icon {
-            font-size: 26px;
-            margin: 4px 0;
-        }
-        .level-card .stars {
-            font-size: 12px;
-            color: #fde047;
-            letter-spacing: 1px;
-        }
-        .footer-btn {
-            background: linear-gradient(135deg, #ec4899, #8b5cf6);
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 20px;
+        .level-num {
             font-size: 16px;
             font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .level-stars {
+            font-size: 12px;
+            color: #ffd700;
+        }
+        /* Game Play Screen */
+        #game-screen {
+            display: none;
+            width: 100%;
+            max-width: 500px;
+            flex-direction: column;
+            align-items: center;
+        }
+        .stats-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .progress-bar-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00dbde, #fc00ff);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .card-3d-container {
+            width: 220px;
+            height: 220px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .item-emoji {
+            font-size: 70px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+        }
+        .item-name {
+            font-size: 20px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .audio-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .drop-zones {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+        .zone {
+            flex: 1;
+            padding: 20px 10px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
             text-align: center;
-            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .zone:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .zone-icon {
+            font-size: 35px;
+            margin-bottom: 8px;
+        }
+        .zone-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #00dbde;
+        }
+        .modal-text {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+        .modal-btn {
+            background: linear-gradient(45deg, #00dbde, #fc00ff);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 20px;
             cursor: pointer;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="badge">⭐ 3/90</div>
-            <button class="btn-top">🎵 Nhạc: BẬT</button>
-            <div class="badge" style="background:#c084fc; color:#fff;">✨ 30 màn</div>
-        </div>
-        
-        <div class="title-box">
-            <h1>Phân Loại Siêu Tốc 3D</h1>
-            <p>30 màn chơi rực rỡ học từ vựng tiếng Anh!</p>
-        </div>
 
-        <div class="grid">
-            <div class="level-card">
-                <h3>Level 1</h3>
-                <div class="icon">🍎</div>
-                <div class="stars">★★★</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 2</h3>
-                <div class="icon">🚗</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 3</h3>
-                <div class="icon">🍔</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 4</h3>
-                <div class="icon">🌈</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 5</h3>
-                <div class="icon">🎒</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 6</h3>
-                <div class="icon">🔷</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 7</h3>
-                <div class="icon">👨‍👩‍👧</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 8</h3>
-                <div class="icon">🎸</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 9</h3>
-                <div class="icon">🥕</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 10</h3>
-                <div class="icon">🌍</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 11</h3>
-                <div class="icon">💣</div>
-                <div class="stars">☆☆☆</div>
-            </div>
-            <div class="level-card">
-                <h3>Level 12</h3>
-                <div class="icon">🧨</div>
-                <div class="stars">☆☆☆</div>
-            </div>
+    <header>
+        <div class="logo">🌍 Smart Kidz World</div>
+        <div class="header-btns">
+            <button class="btn-small" id="sound-toggle" onclick="toggleSound()">Nhạc: BẬT</button>
+            <button class="btn-small" onclick="goHome()">Menu</button>
         </div>
+    </header>
 
-        <button class="footer-btn">CHƠI LEVEL 30 ▸</button>
+    <!-- LEVEL SELECTION SCREEN -->
+    <div class="container" id="level-screen">
+        <h1>SMART KIDZ WORLD</h1>
+        <p class="subtitle">Chinh phục 30 màn chơi tiếng Anh sôi động!</p>
+        <div class="levels-grid" id="levelsGrid">
+            <!-- Được tạo tự động bằng Javascript -->
+        </div>
     </div>
-</body>
-</html>
+
+    <!-- GAMEPLAY SCREEN -->
+    <div id="game-screen">
+        <div class="stats-bar">
+            <span id="level-indicator">Level 1</span>
+            <span>⭐ Điểm: <span id="score-val">0</span></span>
+            <span id="lives-val">❤️❤️❤️</span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="card-3d-container" id="gameCard">
+            <div class="item-emoji" id="itemEmoji">🍌</div>
+            <div class="item-name">
+                <span id="itemName">Banana</span>
+                <button class="audio-btn" onclick="speakCurrentWord()">🔊</button>
+            </div>
+        </div>
+
+        <div class="drop-zones">
+            <div class="zone" id="zoneA" onclick="handleChoice(0)">
+                <div class="zone-icon" id="iconA">🐶</div>
+                <div class="zone-title" id="titleA">Động Vật</div>
+            </div>
+            <div class="zone" id="zoneB" onclick="handleChoice(1)">
+                <div class="zone-icon" id="iconB">🍎</div>
+                <div class="zone-title" id="titleB">Trái Cây</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WIN/LOSE MODAL -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">Hoàn Thành!</div>
+            <div class="modal-text" id="modalText">Bạn đã xuất sắc vượt qua màn chơi này!</div>
+            <button class="modal-btn" onclick="closeModal()">Tiếp tục</button>
+        </div>
+    </div>
+
+    <script>
+        const categoriesData = [
+            { name: "Động Vật & Trái Cây", cat1: "Động Vật", icon1: "🐶", cat2: "Trái Cây", icon2: "🍎", items: [
+                {name: "Dog", emoji: "🐶", type: 0}, {name: "Cat", emoji: "🐱", type: 0}, {name: "Banana", emoji: "🍌", type: 1}, {name: "Apple", emoji: "🍎", type: 1},
+                {name: "Lion", emoji: "🦁", type: 0}, {name: "Orange", emoji: "🍊", type: 1}, {name: "Monkey", emoji: "🐵", type: 0}, {name: "Grape", emoji: "🍇", type: 1}
+            ]},
+            { name: "Xe Cộ & Màu Sắc", cat1: "Xe Cộ", icon1: "🚗", cat2: "Đồ Dùng", icon2: "📚", items: [
+                {name: "Car", emoji: "🚗", type: 0}, {name: "Book", emoji: "📚", type: 1}, {name: "Bus", emoji: "🚌", type: 0}, {name: "Pen", emoji: "🖊️", type: 1},
+                {name: "Bike", emoji: "🚲", type: 0}, {name: "Bag", emoji: "🎒", type: 1}, {name: "Train", emoji: "🚆", type: 0}, {name: "Ruler", emoji: "📏", type: 1}
+            ]},
+            { name: "Thức Ăn & Đồ Uống", cat1: "Đồ Ăn", icon1: "🍕", cat2: "Đồ Uống", icon2: "🥤", items: [
+                {name: "Pizza", emoji: "🍕", type: 0}, {name: "Juice", emoji: "🥤", type: 1}, {name: "Burger", emoji: "🍔", type: 0}, {name: "Milk", emoji: "🥛", type: 1},
+                {name: "Cake", emoji: "🎂", type: 0}, {name: "Water", emoji: "💧", type: 1}, {name: "Bread", emoji: "🍞", type: 0}, {name: "Tea", emoji: "🍵", type: 1}
+            ]}
+        ];
+
+        let currentLevel = 1;
+        let score = 0;
+        let lives = 3;
+        let currentItemIndex = 0;
+        let currentPool = [];
+        let soundOn = true;
+
+        // Khởi tạo 30 màn chơi
+        const grid = document.getElementById("levelsGrid");
+        for (let i = 1; i <= 30; i++) {
+            const card = document.createElement("div");
+            card.className = `level-card ${i === 1 ? 'unlocked' : 'unlocked'}`; // Mở khóa toàn bộ để dễ trải nghiệm
+            card.innerHTML = `
+                <div class="level-num">Lv ${i}</div>
+                <div class="level-stars">⭐</div>
+            `;
+            card.onclick = () => startLevel(i);
+            grid.appendChild(card);
+        }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById("sound-toggle").innerText = soundOn ? "Nhạc: BẬT" : "Nhạc: TẮT";
+        }
+
+        function goHome() {
+            document.getElementById("game-screen").style.display = "none";
+            document.getElementById("level-screen").style.display = "flex";
+            document.getElementById("resultModal").style.display = "none";
+        }
+
+        function startLevel(levelNum) {
+            currentLevel = levelNum;
+            score = 0;
+            lives = 3;
+            currentItemIndex = 0;
+            
+            // Lấy dữ liệu xoay vòng theo 3 bộ chủ đề
+            const template = categoriesData[(levelNum - 1) % categoriesData.length];
+            currentPool = [...template.items].sort(() => Math.random() - 0.5);
+
+            document.getElementById("level-screen").style.display = "none";
+            document.getElementById("game-screen").style.display = "flex";
+            document.getElementById("level-indicator").innerText = `Level ${levelNum}`;
+            document.getElementById("titleA").innerText = template.cat1;
+            document.getElementById("iconA").innerText = template.icon1;
+            document.getElementById("titleB").innerText = template.cat2;
+            document.getElementById("iconB").innerText = template.icon2;
+
+            updateStats();
+            loadNextItem();
+        }
+
+        function loadNextItem() {
+            if (currentItemIndex >= currentPool.length) {
+                showModal("Chiến Thắng!", `Tuyệt vời! Bạn đã hoàn thành Level ${currentLevel} với điểm số xuất sắc!`, true);
+                return;
+            }
+            const item = currentPool[currentItemIndex];
+            document.getElementById("itemEmoji").innerText = item.emoji;
+            document.getElementById("itemName").innerText = item.name;
+            speakWord(item.name);
+            updateProgress();
+        }
+
+        function handleChoice(chosenType) {
+            const item = currentPool[currentItemIndex];
+            if (item.type === chosenType) {
+                score += 10;
+                currentItemIndex++;
+                updateStats();
+                loadNextItem();
+            } else {
+                lives--;
+                updateStats();
+                if (lives <= 0) {
+                    showModal("Thử Lại Nhé!", "Bạn đã hết lượt trái tim. Hãy thử lại màn chơi này nhé!", false);
+                }
+            }
+        }
+
+        function updateStats() {
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("lives-val").innerText = "❤️".repeat(lives);
+        }
+
+        function updateProgress() {
+            const pct = (currentItemIndex / currentPool.length) * 100;
+            document.getElementById("progressFill").style.width = pct + "%";
+        }
+
+        function speakWord(word) {
+            if (!soundOn) return;
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function speakCurrentWord() {
+            const word = document.getElementById("itemName").innerText;
+            speakWord(word);
+        }
+
+        function showModal
