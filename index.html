@@ -78,19 +78,28 @@
             justify-content: center;
             margin-bottom: 25px;
             box-shadow: 0 10px 25px rgba(255, 117, 140, 0.25);
+            cursor: pointer;
         }
         .item-emoji {
             font-size: 65px;
             margin-bottom: 8px;
         }
-        .item-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #ff416c;
+        .item-name-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
             background: #fff0f3;
             padding: 4px 12px;
             border-radius: 12px;
             border: 1px solid #ffc2d1;
+        }
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff416c;
+        }
+        .audio-icon {
+            font-size: 14px;
         }
         .drop-zones {
             display: flex;
@@ -181,11 +190,14 @@
         </header>
 
         <h1>Smart Kidz World</h1>
-        <div class="instructions">👉 Chạm vào giỏ đúng cho đồ vật bên dưới!</div>
+        <div class="instructions">👉 Chạm vào giỏ đúng cho đồ vật!</div>
 
-        <div class="card-box">
+        <div class="card-box" onclick="speakCurrentWord()">
             <div class="item-emoji" id="itemEmoji">🍎</div>
-            <div class="item-name" id="itemName">Apple</div>
+            <div class="item-name-container">
+                <span class="item-name" id="itemName">Apple</span>
+                <span class="audio-icon">🔊</span>
+            </div>
         </div>
 
         <div class="drop-zones">
@@ -202,8 +214,8 @@
 
     <div class="modal" id="winModal">
         <div class="modal-content">
-            <div class="modal-title" id="modalTitle">🎉 Xuất Sắc!</div>
-            <div class="modal-text" id="modalText">Bé đã hoàn thành màn chơi!</div>
+            <div class="modal-title">🎉 Xuất Sắc!</div>
+            <div class="modal-text">Bé đã hoàn thành màn chơi này!</div>
             <button class="modal-btn" onclick="nextLevel()">Màn Tiếp Theo</button>
         </div>
     </div>
@@ -245,6 +257,11 @@
                 u.lang = 'en-US';
                 window.speechSynthesis.speak(u);
             }
+        }
+
+        function speakCurrentWord() {
+            const word = document.getElementById('itemName').innerText;
+            speak(word);
         }
 
         function initLevel() {
