@@ -2,315 +2,263 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Kidz World: Phân Loại Siêu Tốc 3D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Phân Loại Siêu Tốc - English Learning 3D</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            user-select: none;
-        }
-        body {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
-            color: #2d3748;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            padding: 20px;
-            overflow-x: hidden;
-        }
-        header {
-            width: 100%;
-            max-width: 500px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 12px 20px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            border: 2px solid #ffffff;
-            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.15);
-        }
-        .logo {
-            font-size: 18px;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ff416c, #4facfe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .header-btns {
-            display: flex;
-            gap: 10px;
-        }
-        .btn-small {
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-            border: none;
-            color: #ffffff;
-            padding: 6px 14px;
-            border-radius: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
-            transition: transform 0.1s;
-        }
-        .btn-small:active {
-            transform: scale(0.95);
-        }
-        .container {
-            width: 100%;
-            max-width: 500px;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 25px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            border: 4px solid #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-        h1 {
-            font-size: 26px;
-            margin-bottom: 8px;
-            background: linear-gradient(45deg, #ff416c, #4facfe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .subtitle {
-            font-size: 14px;
-            color: #718096;
-            margin-bottom: 25px;
-            font-weight: 600;
-        }
-        .levels-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            width: 100%;
-            max-height: 400px;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
-        .level-card {
-            background: linear-gradient(135deg, #fff0f3 0%, #e6f7ff 100%);
-            border: 2px solid #ffffff;
-            border-radius: 16px;
-            padding: 15px 10px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 80px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-        .level-card:active {
-            transform: scale(0.95);
-            background: #ffe3ec;
-        }
-        .level-num {
-            font-size: 16px;
-            font-weight: bold;
-            color: #ff416c;
-            margin-bottom: 4px;
-        }
-        .level-stars {
-            font-size: 12px;
-            color: #f6e05e;
-        }
-        /* Game Play Screen */
-        #game-screen {
-            display: none;
-            width: 100%;
-            max-width: 500px;
-            flex-direction: column;
-            align-items: center;
-        }
-        .stats-bar {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 10px 20px;
-            border-radius: 15px;
-            margin-bottom: 20px;
-            font-size: 16px;
-            font-weight: bold;
-            border: 2px solid #ffffff;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            color: #4a5568;
-        }
-        .progress-bar-container {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.5);
-            height: 12px;
-            border-radius: 6px;
-            margin-bottom: 25px;
-            overflow: hidden;
-            border: 2px solid #ffffff;
-        }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #ff758c, #4facfe);
-            width: 0%;
-            transition: width 0.3s ease;
-            border-radius: 4px;
-        }
-        .card-3d-container {
-            width: 220px;
-            height: 220px;
-            background: #ffffff;
-            border: 4px solid #ff7eb3;
-            border-radius: 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.25);
-            transition: transform 0.3s;
-        }
-        .item-emoji {
-            font-size: 70px;
-            margin-bottom: 10px;
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
-        }
-        .item-name {
-            font-size: 20px;
-            font-weight: bold;
-            background: #fff0f3;
-            color: #ff416c;
-            padding: 5px 15px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border: 1px solid #ffc2d1;
-        }
-        .audio-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 18px;
-        }
-        .drop-zones {
-            display: flex;
-            gap: 20px;
-            width: 100%;
-            justify-content: center;
-        }
-        .zone {
-            flex: 1;
-            padding: 20px 10px;
-            border-radius: 20px;
-            background: #ffffff;
-            border: 3px dashed #4facfe;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
-        }
-        .zone:nth-child(1) {
-            border-color: #ff758c;
-            background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
-        }
-        .zone:nth-child(2) {
-            border-color: #4facfe;
-            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
-        }
-        .zone:active {
-            transform: scale(0.95);
-        }
-        .zone-icon {
-            font-size: 35px;
-            margin-bottom: 8px;
-        }
-        .zone-title {
-            font-size: 16px;
-            font-weight: bold;
-            color: #4a5568;
-        }
-        /* Modal Popup */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(5px);
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-        }
-        .modal-content {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 25px;
-            text-align: center;
-            max-width: 350px;
-            width: 90%;
-            border: 4px solid #ff7eb3;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-        }
-        .modal-title {
-            font-size: 24px;
-            margin-bottom: 15px;
-            color: #ff416c;
-            font-weight: bold;
-        }
-        .modal-text {
-            font-size: 16px;
-            margin-bottom: 25px;
-            color: #718096;
-        }
-        .modal-btn {
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-            border: none;
-            color: #ffffff;
-            padding: 12px 30px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 20px;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(255, 117, 140, 0.4);
-        }
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; touch-action: manipulation; }
+        body { margin: 0; padding: 0; background: linear-gradient(135deg, #1a1c29 0%, #2e1065 50%, #4c1d95 100%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.15); font-weight: bold; font-size: 16px; }
+        .btn-header { background: linear-gradient(135deg, #ec4899, #8b5cf6); border: none; color: white; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .container { flex: 1; display: flex; flex-direction: column; padding: 16px; max-width: 500px; margin: 0 auto; width: 100%; }
+        #menu-screen { display: flex; flex-direction: column; flex: 1; }
+        .menu-title { text-align: center; font-size: 24px; font-weight: 800; margin-bottom: 4px; background: linear-gradient(135deg, #67e8f9, #f472b6, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .menu-sub { text-align: center; font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
+        .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; overflow-y: auto; max-height: 60vh; padding-bottom: 20px; }
+        .level-card { background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 14px 8px; text-align: center; cursor: pointer; }
+        .level-card.unlocked { background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(147, 51, 234, 0.3)); border-color: #a855f7; }
+        .level-num { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+        .level-stars { font-size: 12px; color: #fbbf24; }
+        #game-screen { display: none; flex-direction: column; flex: 1; }
+        .game-hud { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.3); padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; font-size: 14px; }
+        .timer-bar-bg { width: 100%; height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden; margin-bottom: 16px; }
+        .timer-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444); width: 100%; }
+        .play-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 160px; margin-bottom: 16px; }
+        .item-card { width: 110px; height: 110px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05)); border: 3px solid rgba(255, 255, 255, 0.6); border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 52px; cursor: grab; position: absolute; touch-action: none; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .vocab-label { font-size: 13px; font-weight: 800; background: rgba(0, 0, 0, 0.6); padding: 2px 8px; border-radius: 8px; color: #38bdf8; margin-top: 4px; border: 1px solid rgba(56, 189, 248, 0.4); display: flex; align-items: center; gap: 4px; }
+        .baskets-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+        .basket { background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9)); border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 16px 10px; text-align: center; font-weight: bold; font-size: 14px; min-height: 85px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .basket.highlight { border-color: #38bdf8; transform: scale(1.05); background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.4)); }
+        .bomb-zone { background: linear-gradient(135deg, rgba(127, 29, 29, 0.7), rgba(69, 10, 10, 0.8)); border: 2px dashed #f87171; border-radius: 16px; padding: 10px; text-align: center; font-size: 13px; font-weight: bold; color: #fca5a5; margin-bottom: 10px; display: none; }
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+        .modal-content { background: linear-gradient(135deg, #1e1b4b, #312e81); border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 28px; padding: 30px 20px; text-align: center; max-width: 340px; width: 100%; }
+        .btn-primary { background: linear-gradient(135deg, #3b82f6, #8b5cf6); border: none; color: white; padding: 12px 24px; border-radius: 16px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 14px; }
     </style>
 </head>
 <body>
-
     <header>
-        <div class="logo">🌍 Smart Kidz World</div>
-        <div class="header-btns">
-            <button class="btn-small" id="sound-toggle" onclick="toggleSound()">Nhạc: BẬT</button>
-            <button class="btn-small" onclick="goHome()">Menu</button>
-        </div>
+        <span>🌟 Phân Loại Siêu Tốc 3D</span>
+        <button class="btn-header" onclick="returnToMenu()">🏠 Menu</button>
     </header>
-
-    <!-- LEVEL SELECTION SCREEN -->
-    <div class="container" id="level-screen">
-        <h1>SMART KIDZ WORLD</h1>
-        <p class="subtitle">Chinh phục 30 màn chơi tiếng Anh sôi động!</p>
-        <div class="levels-grid" id="levelsGrid">
-            <!-- Tạo tự động bằng Javascript -->
+    <div class="container">
+        <div id="menu-screen">
+            <div class="menu-title">CHỌN MÀN CHƠI</div>
+            <div class="menu-sub">Chinh phục 15 màn chơi học từ vựng tiếng Anh!</div>
+            <div class="level-grid" id="level-grid"></div>
+        </div>
+        <div id="game-screen">
+            <div class="game-hud">
+                <span id="hud-level">Level 1</span>
+                <span id="hud-score">⭐ Điểm: 0</span>
+                <span id="hud-lives">❤️❤️❤️</span>
+            </div>
+            <div class="timer-bar-bg"><div class="timer-bar-fill" id="timer-bar"></div></div>
+            <div class="play-area" id="play-area">
+                <div class="item-card" id="draggable-item"><span id="item-icon">🍎</span></div>
+            </div>
+            <div class="bomb-zone" id="bomb-zone">🧨 Kéo Bom vào đây để Hủy!</div>
+            <div class="baskets-container" id="baskets-container"></div>
         </div>
     </div>
-
-    <!-- GAMEPLAY SCREEN -->
-    <div id="game-screen">
-        <div class="stats-bar">
-            <span id="level-indicator">Level 1</span>
-            <span>⭐ Điểm: <span id="score-val">0</span></span>
-            <span id="lives-val">❤️❤️❤️</span>
+    <div class="modal" id="result-modal">
+        <div class="modal-content">
+            <div id="modal-emoji" style="font-size: 64px; margin-bottom: 10px;">🤩</div>
+            <h2 id="modal-title" style="margin: 0 0 10px 0; font-size: 22px;">Xuất Sắc!</h2>
+            <p id="modal-desc" style="color: #cbd5e1; font-size: 14px; margin-bottom: 20px;">Bạn đã hoàn thành màn chơi.</p>
+            <button class="btn-primary" onclick="nextLevelOrMenu()">Tiếp Tục 🚀</button>
         </div>
-        <div class="progress-bar-container">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
+    </div>
+<script>
+    const CATEGORIES_DATA = {
+        fruits: { name: "Trái Cây", items: [ {e:"Apple", i:"🍎"}, {e:"Banana", i:"🍌"}, {e:"Orange", i:"🍊"}, {e:"Grapes", i:"🍇"}, {e:"Strawberry", i:"🍓"}, {e:"Watermelon", i:"🍉"} ] },
+        animals: { name: "Động Vật", items: [ {e:"Dog", i:"🐶"}, {e:"Cat", i:"🐱"}, {e:"Lion", i:"🦁"}, {e:"Elephant", i:"🐘"}, {e:"Cow", i:"🐮"}, {e:"Monkey", i:"🐵"} ] },
+        vehicles: { name: "Phương Tiện", items: [ {e:"Car", i:"🚗"}, {e:"Bus", i:"🚌"}, {e:"Bike", i:"🚲"}, {e:"Train", i:"🚂"}, {e:"Airplane", i:"✈️"}, {e:"Rocket", i:"🚀"} ] },
+        sports: { name: "Thể Thao", items: [ {e:"Football", i:"⚽"}, {e:"Basketball", i:"🏀"}, {e:"Tennis", i:"🎾"}, {e:"Baseball", i:"⚾"}, {e:"Bowling", i:"🎳"}, {e:"Trophy", i:"🏆"} ] }
+    };
+    const LEVELS = [
+        { id: 1, cats: ["fruits", "animals"], target: 8, time: 15 },
+        { id: 2, cats: ["fruits", "vehicles"], target: 10, time: 14 },
+        { id: 3, cats: ["animals", "vehicles"], target: 12, time: 13 },
+        { id: 4, cats: ["fruits", "sports"], target: 12, time: 12 },
+        { id: 5, cats: ["animals", "sports"], target: 14, time: 12 },
+        { id: 6, cats: ["fruits", "animals", "vehicles"], target: 15, time: 11 },
+        { id: 7, cats: ["fruits", "animals", "sports"], target: 15, time: 11 },
+        { id: 8, cats: ["vehicles", "sports", "fruits"], target: 18, time: 10 },
+        { id: 9, cats: ["fruits", "animals", "vehicles"], target: 20, time: 10, bomb: true },
+        { id: 10, cats: ["fruits", "animals", "sports"], target: 20, time: 9, bomb: true },
+        { id: 11, cats: ["fruits", "animals", "vehicles", "sports"], target: 22, time: 9 },
+        { id: 12, cats: ["fruits", "animals", "vehicles", "sports"], target: 25, time: 8, bomb: true },
+        { id: 13, cats: ["fruits", "animals", "vehicles", "sports"], target: 28, time: 8, bomb: true },
+        { id: 14, cats: ["fruits", "animals", "vehicles", "sports"], target: 30, time: 7, bomb: true },
+        { id: 15, cats: ["fruits", "animals", "vehicles", "sports"], target: 35, time: 6, bomb: true }
+    ];
+    let currentLevelIdx = 0, score = 0, lives = 3, currentObj = null, activeItemsList = [], gameTimer = null, correctCount = 0, targetCount = 10;
+    let unlockedLevel = parseInt(localStorage.getItem('unlocked_lvl') || '1');
 
-        <div class="card-3d-container" id="gameCard">
+    function renderLevelMap() {
+        const grid = document.getElementById('level-grid');
+        grid.innerHTML = '';
+        LEVELS.forEach((lvl, idx) => {
+            const isUnlocked = lvl.id <= unlockedLevel;
+            const stars = localStorage.getItem(`level_stars_${lvl.id}`) || '⭐';
+            const card = document.createElement('div');
+            card.className = `level-card ${isUnlocked ? 'unlocked' : ''}`;
+            card.innerHTML = `<div class="level-num">Level ${lvl.id}</div><div class="level-stars">${isUnlocked ? stars : '🔒'}</div>`;
+            if (isUnlocked) card.onclick = () => startLevel(idx);
+            grid.appendChild(card);
+        });
+    }
+    function returnToMenu() {
+        clearInterval(gameTimer);
+        window.speechSynthesis.cancel();
+        document.getElementById('game-screen').style.display = 'none';
+        document.getElementById('menu-screen').style.display = 'flex';
+        document.getElementById('result-modal').style.display = 'none';
+        renderLevelMap();
+    }
+    function speakEnglish(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+    }
+    function startLevel(idx) {
+        currentLevelIdx = idx;
+        const lvl = LEVELS[idx];
+        score = 0; lives = 3; correctCount = 0; targetCount = lvl.target;
+        document.getElementById('menu-screen').style.display = 'none';
+        document.getElementById('game-screen').style.display = 'flex';
+        document.getElementById('hud-level').innerText = `Level ${lvl.id}`;
+        document.getElementById('hud-score').innerText = `⭐ Điểm: 0`;
+        document.getElementById('hud-lives').innerText = `❤️❤️❤️`;
+        const basketsContainer = document.getElementById('baskets-container');
+        basketsContainer.innerHTML = '';
+        activeItemsList = [];
+        lvl.cats.forEach(catKey => {
+            const cat = CATEGORIES_DATA[catKey];
+            cat.items.forEach(it => activeItemsList.push({ ...it, cat: catKey, catName: cat.name }));
+            const basket = document.createElement('div');
+            basket.className = 'basket';
+            basket.dataset.cat = catKey;
+            basket.innerHTML = `<span style="font-size:24px">${cat.items[0].i}</span><span>${cat.name}</span>`;
+            basketsContainer.appendChild(basket);
+        });
+        document.getElementById('bomb-zone').style.display = lvl.bomb ? 'block' : 'none';
+        nextItem();
+    }
+    function nextItem() {
+        if (correctCount >= targetCount) { winLevel(); return; }
+        const playArea = document.getElementById('play-area');
+        playArea.innerHTML = `<div class="item-card" id="draggable-item"><span id="item-icon">🍎</span><div class="vocab-label"><span id="vocab-text">APPLE</span><span onclick="event.stopPropagation(); speakEnglish(currentObj.e)" style="cursor:pointer">🔊</span></div></div>`;
+        const lvl = LEVELS[currentLevelIdx];
+        if (lvl.bomb && Math.random() < 0.2) {
+            currentObj = { e: "Bomb", i: "💣", isBomb: true };
+        } else {
+            currentObj = activeItemsList[Math.floor(Math.random() * activeItemsList.length)];
+        }
+        document.getElementById('item-icon').innerText = currentObj.i;
+        document.getElementById('vocab-text').innerText = currentObj.e;
+        speakEnglish(currentObj.e);
+        setupDragAndDrop();
+        startTimer(lvl.time);
+    }
+    function startTimer(durationSec) {
+        clearInterval(gameTimer);
+        let timeLeftMs = durationSec * 1000, totalMs = timeLeftMs;
+        const timerBar = document.getElementById('timer-bar');
+        gameTimer = setInterval(() => {
+            timeLeftMs -= 100;
+            timerBar.style.width = `${(timeLeftMs / totalMs) * 100}%`;
+            if (timeLeftMs <= 0) { clearInterval(gameTimer); handleMistake(); }
+        }, 100);
+    }
+    function setupDragAndDrop() {
+        const card = document.getElementById('draggable-item');
+        let startX = 0, startY = 0, initialX = 0, initialY = 0, isDragging = false;
+        function dragStart(e) {
+            isDragging = true;
+            startX = e.touches ? e.touches[0].clientX : e.clientX;
+            startY = e.touches ? e.touches[0].clientY : e.clientY;
+            const rect = card.getBoundingClientRect();
+            initialX = rect.left; initialY = rect.top;
+            card.style.transition = 'none';
+        }
+        function dragMove(e) {
+            if (!isDragging) return;
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            card.style.position = 'fixed';
+            card.style.left = `${initialX + (clientX - startX)}px`;
+            card.style.top = `${initialY + (clientY - startY)}px`;
+            card.style.zIndex = '50';
+            document.querySelectorAll('.basket').forEach(b => {
+                const bRect = b.getBoundingClientRect();
+                if (clientX >= bRect.left && clientX <= bRect.right && clientY >= bRect.top && clientY <= bRect.bottom) {
+                    b.classList.add('highlight');
+                } else { b.classList.remove('highlight'); }
+            });
+        }
+        function dragEnd(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            clearInterval(gameTimer);
+            const clientX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
+            const clientY = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
+            let droppedCorrect = false;
+            if (currentObj.isBomb) {
+                const bRect = document.getElementById('bomb-zone').getBoundingClientRect();
+                if (clientX >= bRect.left && clientX <= bRect.right && clientY >= bRect.top && clientY <= bRect.bottom) droppedCorrect = true;
+            } else {
+                document.querySelectorAll('.basket').forEach(b => {
+                    const bRect = b.getBoundingClientRect();
+                    if (clientX >= bRect.left && clientX <= bRect.right && clientY >= bRect.top && clientY <= bRect.bottom) {
+                        if (b.dataset.cat === currentObj.cat) droppedCorrect = true;
+                    }
+                    b.classList.remove('highlight');
+                });
+            }
+            if (droppedCorrect) {
+                score += 10; correctCount++;
+                document.getElementById('hud-score').innerText = `⭐ Điểm: ${score}`;
+                speakEnglish(currentObj.e);
+                nextItem();
+            } else { handleMistake(); }
+        }
+        card.addEventListener('mousedown', dragStart);
+        window.addEventListener('mousemove', dragMove);
+        window.addEventListener('mouseup', dragEnd);
+        card.addEventListener('touchstart', dragStart);
+        window.addEventListener('touchmove', dragMove);
+        window.addEventListener('touchend', dragEnd);
+    }
+    function handleMistake() {
+        lives--;
+        let hearts = ''; for (let i = 0; i < lives; i++) hearts += '❤️';
+        document.getElementById('hud-lives').innerText = hearts;
+        if (lives <= 0) { alert("🎮 Hết mạng rồi! Thử lại nhé."); returnToMenu(); }
+        else { nextItem(); }
+    }
+    function winLevel() {
+        clearInterval(gameTimer);
+        window.speechSynthesis.cancel();
+        let starsEarned = lives === 3 ? '⭐⭐⭐' : lives === 2 ? '⭐⭐' : '⭐';
+        localStorage.setItem(`level_stars_${LEVELS[currentLevelIdx].id}`, starsEarned);
+        if (currentLevelIdx + 1 >= unlockedLevel && currentLevelIdx + 1 < LEVELS.length) {
+            unlockedLevel = currentLevelIdx + 2;
+            localStorage.setItem('unlocked_lvl', unlockedLevel);
+        }
+        document.getElementById('modal-emoji').innerText = '🤩';
+        document.getElementById('modal-title').innerText = 'Hoàn Thành Xuất Sắc!';
+        document.getElementById('modal-desc').innerText = `Bạn đạt được ${score} điểm và nhận ${starsEarned}`;
+        document.getElementById('result-modal').style.display = 'flex';
+    }
+    function nextLevelOrMenu() {
+        document.getElementById('result-modal').style.display = 'none';
+        if (currentLevelIdx + 1 < LEVELS.length) { startLevel(currentLevelIdx + 1); }
+        else { returnToMenu(); }
+    }
+    renderLevelMap();
+</script>
+</body>
+</html>
