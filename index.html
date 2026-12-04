@@ -47,11 +47,11 @@
         }
         .shape {
             position: absolute;
-            font-size: 2.8rem;
-            opacity: 0.4;
+            font-size: 3rem;
+            opacity: 0.45;
             animation: floatShape 6s ease-in-out infinite;
         }
-        .shape:nth-child(1) { top: 5%; left: 8%; animation-duration: 5s; }
+        .shape:nth-child(1) { top: 6%; left: 8%; animation-duration: 5s; }
         .shape:nth-child(2) { top: 12%; right: 10%; animation-duration: 7s; animation-delay: 1s; }
         .shape:nth-child(3) { bottom: 10%; left: 10%; animation-duration: 6s; animation-delay: 2s; }
         .shape:nth-child(4) { bottom: 15%; right: 8%; animation-duration: 8s; animation-delay: 1.5s; }
@@ -60,7 +60,7 @@
 
         @keyframes floatShape {
             0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-            50% { transform: translateY(-30px) rotate(25deg) scale(1.2); }
+            50% { transform: translateY(-35px) rotate(25deg) scale(1.2); }
         }
 
         #game-container {
@@ -81,11 +81,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.55);
             backdrop-filter: blur(12px);
             padding: 8px 16px;
             border-radius: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.9);
+            border: 3px solid rgba(255, 255, 255, 0.95);
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
             flex-shrink: 0;
         }
@@ -159,7 +159,7 @@
         }
         @keyframes pulseItem {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
+            50% { transform: scale(1.04); }
         }
         .draggable-item .emoji {
             font-size: 3.5rem;
@@ -183,7 +183,7 @@
             flex-shrink: 0;
         }
         .drop-zone {
-            background: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(8px);
             border: 4px dashed rgba(255, 255, 255, 0.95);
             border-radius: 22px;
@@ -196,7 +196,7 @@
             transition: all 0.2s ease;
         }
         .drop-zone.highlight {
-            background: rgba(46, 204, 113, 0.7);
+            background: rgba(46, 204, 113, 0.75);
             border-color: #27AE60;
             transform: scale(1.05);
             box-shadow: 0 0 25px rgba(46, 204, 113, 0.9);
@@ -209,4 +209,191 @@
             margin-top: 3px;
         }
         .drop-zone .zone-emoji {
-            font-size
+            font-size: 1.9rem;
+        }
+
+        /* Màn hình Menu / Thắng / Chọn màn */
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            text-align: center;
+        }
+        .screen h1 {
+            font-family: 'Fredoka', cursive;
+            font-size: 2.6rem;
+            color: #FFE66D;
+            text-shadow: 3px 3px 0px #FF6B6B;
+            margin-bottom: 10px;
+        }
+        .screen p {
+            color: #FFF;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+        .btn-3d {
+            font-family: 'Fredoka', cursive;
+            background: linear-gradient(to bottom, #51CF66, #2B8A3E);
+            color: white;
+            border: none;
+            padding: 15px 38px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 0 #1E5E2B, 0 15px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.1s ease;
+            margin: 8px;
+        }
+        .btn-3d:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #1E5E2B, 0 5px 10px rgba(0,0,0,0.3);
+        }
+        .btn-secondary {
+            background: linear-gradient(to bottom, #339AF0, #1C7ED6);
+            box-shadow: 0 8px 0 #1864AB, 0 15px 20px rgba(0,0,0,0.3);
+        }
+        .btn-secondary:active {
+            box-shadow: 0 2px 0 #1864AB, 0 5px 10px rgba(0,0,0,0.3);
+        }
+        .btn-audio {
+            background: linear-gradient(to bottom, #FCC419, #F59F00);
+            box-shadow: 0 8px 0 #E67700, 0 15px 20px rgba(0,0,0,0.3);
+        }
+        .btn-audio:active {
+            box-shadow: 0 2px 0 #E67700, 0 5px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Lưới chọn màn chơi */
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            max-width: 360px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .level-btn {
+            background: #FFF;
+            color: #2D3436;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 0;
+            font-family: 'Fredoka', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+        }
+        .level-btn:active {
+            transform: scale(0.9);
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- Hoa văn ngộ nghĩnh lơ lửng -->
+    <div class="bg-pattern">
+        <div class="shape">🌟</div>
+        <div class="shape">🦄</div>
+        <div class="shape">🎈</div>
+        <div class="shape">🌸</div>
+        <div class="shape">🍬</div>
+        <div class="shape">🧸</div>
+    </div>
+
+<div id="game-container">
+    <!-- Màn hình Menu Chính (Luôn hiện đầu tiên) -->
+    <div id="main-menu" class="screen">
+        <h1>SMART KIDZ WORLD</h1>
+        <p>Thế giới phân loại 3D sinh động cho bé!<br>108 Biểu tượng - 30 Cấp độ thử thách</p>
+        <button class="btn-3d" onclick="startGame()">CHƠI NGAY</button>
+        <button class="btn-3d btn-secondary" onclick="openLevelSelect()">CHỌN MÀN CHƠI</button>
+        <button class="btn-3d btn-audio" id="menu-audio-btn" onclick="toggleAudio()">🎶 Nhạc: TẮT</button>
+    </div>
+
+    <!-- Màn hình Chọn Màn -->
+    <div id="level-select-screen" class="screen hidden">
+        <h1>CHỌN CẤP ĐỘ</h1>
+        <p>Chọn màn bạn muốn chinh phục:</p>
+        <div class="level-grid" id="level-grid"></div>
+        <button class="btn-3d btn-secondary" onclick="backToMenu()">QUAY LẠI</button>
+    </div>
+
+    <!-- Màn hình chiến thắng -->
+    <div id="win-screen" class="screen hidden">
+        <h1 id="win-title">XUẤT SẮC! 🎉</h1>
+        <p id="win-text" style="font-size: 1.3rem; color: #FFF; margin-bottom: 25px;">Bạn đã vượt qua màn chơi!</p>
+        <button class="btn-3d" onclick="nextLevel()">TIẾP TỤC</button>
+        <button class="btn-3d btn-secondary" onclick="backToMenu()">VỀ MENU</button>
+    </div>
+
+    <!-- Header trong game -->
+    <div class="header">
+        <button class="header-btn" onclick="backToMenu()">🏠 Menu</button>
+        <div class="stat-box" id="level-display">Màn: 1/30</div>
+        <div class="stat-box" id="score-display">Điểm: 0</div>
+    </div>
+
+    <!-- Thanh thời gian chạy -->
+    <div class="timer-container">
+        <div class="timer-bar" id="timer-bar"></div>
+    </div>
+
+    <!-- Vùng chơi -->
+    <div class="play-area">
+        <div id="drag-item" class="draggable-item">
+            <div class="emoji" id="item-emoji">🐶</div>
+            <div class="label" id="item-label">Dog</div>
+        </div>
+    </div>
+
+    <!-- Vùng thả -->
+    <div class="zones-container" id="zones-container"></div>
+</div>
+
+<script>
+    const categoriesData = [
+        {
+            name: "Động vật", emoji: "🐶", items: [
+                {en: "Dog", vi: "Chó", icon: "🐶"}, {en: "Cat", vi: "Mèo", icon: "🐱"}, 
+                {en: "Rabbit", vi: "Thỏ", icon: "🐰"}, {en: "Bear", vi: "Gấu", icon: "🐻"}, 
+                {en: "Lion", vi: "Sư tử", icon: "🦁"}, {en: "Elephant", vi: "Voi", icon: "🐘"}, 
+                {en: "Monkey", vi: "Khỉ", icon: "🐵"}, {en: "Giraffe", vi: "Hươu cao cổ", icon: "🦒"}, 
+                {en: "Bird", vi: "Chim", icon: "🐦"}, {en: "Fish", vi: "Cá", icon: "🐠"}, 
+                {en: "Horse", vi: "Ngựa", icon: "🐴"}, {en: "Tiger", vi: "Hổ", icon: "🐯"}, 
+                {en: "Wolf", vi: "Sói", icon: "🐺"}, {en: "Fox", vi: "Cáo", icon: "🦊"}, 
+                {en: "Panda", vi: "Gấu trúc", icon: "🐼"}, {en: "Gorilla", vi: "Khỉ đột", icon: "🦍"}, 
+                {en: "Crocodile", vi: "Cá sấu", icon: "🐊"}, {en: "Penguin", vi: "Chim cánh cụt", icon: "🐧"}
+            ]
+        },
+        {
+            name: "Trái cây", emoji: "🍎", items: [
+                {en: "Apple", vi: "Táo", icon: "🍎"}, {en: "Banana", vi: "Chuối", icon: "🍌"}, 
+                {en: "Watermelon", vi: "Dưa hấu", icon: "🍉"}, {en: "Strawberry", vi: "Dâu tây", icon: "🍓"}, 
+                {en: "Orange", vi: "Cam", icon: "🍊"}, {en: "Grapes", vi: "Nho", icon: "🍇"}, 
+                {en: "Mango", vi: "Xoài", icon: "🥭"}, {en: "Pineapple", vi: "Dứa", icon: "🍍"}, 
+                {en: "Peach", vi: "Đào", icon: "🍑"}, {en: "Pear", vi: "Lê", icon: "🍐"}, 
+                {en: "Dragon fruit", vi: "Thanh long", icon: "🍈"}, {en: "Kiwi", vi: "Kiwi", icon: "🥝"}, 
+                {en: "Cherry", vi: "Cherry", icon: "🍒"}, {en: "Lemon", vi: "Chanh", icon: "🍋"}, 
+                {en: "Pomegranate", vi: "Lựu", icon: "🍎"}, {en: "Papaya", vi: "Đu đủ", icon: "🍈"}, 
+                {en: "Coconut", vi: "Dừa", icon: "🥥"}, {en: "Melon", vi: "Dưa gang", icon: "🍈"}
+            ]
+        },
+        {
+            name: "Phương tiện",
