@@ -122,7 +122,6 @@
             font-size: 12px;
             color: #ff69b4;
         }
-        /* Game Play Screen */
         #game-screen {
             display: none;
             width: 100%;
@@ -169,7 +168,6 @@
             justify-content: center;
             margin-bottom: 30px;
             box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
-            transition: transform 0.3s;
         }
         .item-emoji {
             font-size: 70px;
@@ -223,7 +221,6 @@
             font-weight: bold;
             color: #ff69b4;
         }
-        /* Modal Popup */
         .modal {
             display: none;
             position: fixed;
@@ -275,16 +272,12 @@
         </div>
     </header>
 
-    <!-- LEVEL SELECTION SCREEN -->
     <div class="container" id="level-screen">
         <h1>SMART KIDZ WORLD</h1>
         <p class="subtitle">Chinh phục 30 màn chơi tiếng Anh sôi động!</p>
-        <div class="levels-grid" id="levelsGrid">
-            <!-- Tạo tự động bằng Javascript -->
-        </div>
+        <div class="levels-grid" id="levelsGrid"></div>
     </div>
 
-    <!-- GAMEPLAY SCREEN -->
     <div id="game-screen">
         <div class="stats-bar">
             <span id="level-indicator">Level 1</span>
@@ -315,7 +308,6 @@
         </div>
     </div>
 
-    <!-- WIN/LOSE MODAL -->
     <div class="modal" id="resultModal">
         <div class="modal-content">
             <div class="modal-title" id="modalTitle">Hoàn Thành!</div>
@@ -340,22 +332,13 @@
             ]}
         ];
 
-        let currentLevel = 1;
-        let score = 0;
-        let lives = 3;
-        let currentItemIndex = 0;
-        let currentPool = [];
-        let soundOn = true;
+        let currentLevel = 1, score = 0, lives = 3, currentItemIndex = 0, currentPool = [], soundOn = true;
 
-        // Khởi tạo 30 màn chơi
         const grid = document.getElementById("levelsGrid");
         for (let i = 1; i <= 30; i++) {
             const card = document.createElement("div");
             card.className = "level-card";
-            card.innerHTML = `
-                <div class="level-num">Lv ${i}</div>
-                <div class="level-stars">⭐</div>
-            `;
+            card.innerHTML = `<div class="level-num">Lv ${i}</div><div class="level-stars">⭐</div>`;
             card.onclick = () => startLevel(i);
             grid.appendChild(card);
         }
@@ -376,7 +359,6 @@
             score = 0;
             lives = 3;
             currentItemIndex = 0;
-            
             const template = categoriesData[(levelNum - 1) % categoriesData.length];
             currentPool = [...template.items].sort(() => Math.random() - 0.5);
 
@@ -398,7 +380,7 @@
                 return;
             }
             const item = currentPool[currentItemIndex];
-            document.getElementById("itemEmoji").innerText = item.emoji; 
+            document.getElementById("itemEmoji").innerText = item.emoji;
             document.getElementById("itemName").innerText = item.name;
             speakWord(item.name);
             updateProgress();
@@ -406,4 +388,53 @@
 
         function handleChoice(chosenType) {
             const item = currentPool[currentItemIndex];
-            if (item.
+            if (item.type === chosenType) {
+                score += 10;
+                currentItemIndex++;
+                updateStats();
+                loadNextItem();
+            } else {
+                lives--;
+                updateStats();
+                if (lives <= 0) {
+                    showModal("Thử Lại Nhé!", "Bạn đã hết trái tim. Hãy thử lại màn chơi này nhé!", false);
+                }
+            }
+        }
+
+        function updateStats() {
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("lives-val").innerText = "❤️".repeat(lives);
+        }
+
+        function updateProgress() {
+            const pct = (currentItemIndex / currentPool.length) * 100;
+            document.getElementById("progressFill").style.width = pct + "%";
+        }
+
+        function speakWord(word) {
+            if (!soundOn) return;
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function speakCurrentWord() {
+            speakWord(document.getElementById("itemName").innerText);
+        }
+
+        function showModal(title, text) {
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("modalText").innerText = text;
+            document.getElementById("resultModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("resultModal").style.display = "none";
+            goHome();
+        }
+    </script>
+</body>
+</html>
