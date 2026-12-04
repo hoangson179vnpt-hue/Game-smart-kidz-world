@@ -2,123 +2,207 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Smart Kidz World - 3D Glossy Touch</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Kidz World: Phân Loại Siêu Tốc 3D</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Fredoka', sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             user-select: none;
-            -webkit-user-select: none;
-            -webkit-tap-highlight-color: transparent;
         }
         body {
-            background: linear-gradient(135deg, #ff2a85 0%, #ff758c 45%, #00d2ff 100%);
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
             color: #2d3748;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             padding: 15px;
             overflow-x: hidden;
         }
+        header {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.15);
+        }
+        .logo {
+            font-size: 15px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff416c, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+        .header-btns {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-small {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            border: none;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+            transition: transform 0.1s;
+        }
+        .btn-small:active {
+            transform: scale(0.95);
+        }
         .container {
             width: 100%;
-            max-width: 420px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(15px);
-            border-radius: 30px;
-            padding: 24px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25), inset 0 2px 6px rgba(255, 255, 255, 0.8);
-            border: 4px solid rgba(255, 255, 255, 0.9);
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 4px solid #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            position: relative;
-        }
-        header {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            font-size: 16px;
-            font-weight: 700;
-        }
-        .badge {
-            background: #ffffff;
-            padding: 8px 18px;
-            border-radius: 50px;
-            border: 2px solid #ffc2d1;
-            box-shadow: 0 6px 15px rgba(255, 117, 140, 0.25);
-            color: #ff2a85;
-            font-size: 16px;
         }
         h1 {
-            font-size: 26px;
+            font-size: 24px;
             margin-bottom: 5px;
-            background: linear-gradient(45deg, #ff2a85, #00d2ff);
+            background: linear-gradient(45deg, #ff416c, #4facfe);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
-        .instructions {
-            font-size: 14px;
+        .subtitle {
+            font-size: 13px;
             color: #718096;
-            margin-bottom: 25px;
-            font-weight: 500;
+            margin-bottom: 20px;
+            font-weight: 600;
         }
-        /* Card hiển thị 3D bóng láng */
-        .card-box {
-            width: 200px;
-            height: 200px;
-            background: linear-gradient(145deg, #ffffff, #fff2f5);
-            border: 5px solid #ff758c;
-            border-radius: 35px;
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .level-card {
+            background: linear-gradient(135deg, #fff0f3 0%, #e6f7ff 100%);
+            border: 2px solid #ffffff;
+            border-radius: 16px;
+            padding: 12px 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin-bottom: 30px;
-            box-shadow: 0 15px 35px rgba(255, 42, 133, 0.35), inset 0 5px 10px rgba(255, 255, 255, 1);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.2s;
+            min-height: 75px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
-        /* Glossy Highlight */
-        .card-box::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
+        .level-card:active {
+            transform: scale(0.95);
+            background: #ffe3ec;
+        }
+        .level-num {
+            font-size: 15px;
+            font-weight: bold;
+            color: #ff416c;
+            margin-bottom: 3px;
+        }
+        .level-stars {
+            font-size: 12px;
+            color: #f6e05e;
+        }
+        /* Game Play Screen */
+        #game-screen {
+            display: none;
             width: 100%;
-            height: 50%;
-            background: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0));
-            pointer-events: none;
+            max-width: 500px;
+            flex-direction: column;
+            align-items: center;
+        }
+        .stats-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            font-weight: bold;
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            color: #4a5568;
+        }
+        .progress-bar-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            height: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 2px solid #ffffff;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff758c, #4facfe);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+        .card-3d-container {
+            width: 200px;
+            height: 200px;
+            background: #ffffff;
+            border: 4px solid #ff7eb3;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.25);
+            transition: transform 0.3s;
         }
         .item-emoji {
-            font-size: 80px;
-            margin-bottom: 5px;
-            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15));
-            z-index: 1;
+            font-size: 65px;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
         }
         .item-name {
             font-size: 18px;
-            font-weight: 700;
-            color: #ff2a85;
-            background: #ffffff;
-            padding: 5px 18px;
-            border-radius: 15px;
-            border: 2px solid #ffc2d1;
-            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
-            z-index: 1;
+            font-weight: bold;
+            background: #fff0f3;
+            color: #ff416c;
+            padding: 4px 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ffc2d1;
         }
-        /* Nút Chạm Chọn 3D Nổi Khối */
+        .audio-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
         .drop-zones {
             display: flex;
             gap: 15px;
@@ -127,242 +211,83 @@
         }
         .zone {
             flex: 1;
-            padding: 20px 10px;
-            border-radius: 25px;
-            cursor: pointer;
-            border: 4px solid #ffffff;
+            padding: 15px 10px;
+            border-radius: 20px;
+            background: #ffffff;
+            border: 3px dashed #4facfe;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-            transform: translateZ(0);
-            transition: transform 0.1s;
-        }
-        .zone::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 50%;
-            background: linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(255,255,255,0));
-            pointer-events: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
         }
         .zone:nth-child(1) {
-            background: linear-gradient(135deg, #ff758c 0%, #ff2a85 100%);
-            box-shadow: 0 12px 25px rgba(255, 42, 133, 0.4), inset 0 -4px 0 rgba(0,0,0,0.15);
+            border-color: #ff758c;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
         }
         .zone:nth-child(2) {
-            background: linear-gradient(135deg, #00d2ff 0%, #0072ff 100%);
-            box-shadow: 0 12px 25px rgba(0, 114, 255, 0.4), inset 0 -4px 0 rgba(0,0,0,0.15);
+            border-color: #4facfe;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
         }
-        /* Active touch state */
         .zone:active {
-            transform: scale(0.92) translateY(2px);
+            transform: scale(0.95);
         }
         .zone-icon {
-            font-size: 36px;
+            font-size: 30px;
             margin-bottom: 5px;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
         }
         .zone-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            font-size: 15px;
+            font-weight: bold;
+            color: #4a5568;
         }
         /* Modal Popup */
         .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
-            backdrop-filter: blur(8px);
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
             justify-content: center;
             align-items: center;
             z-index: 100;
         }
         .modal-content {
             background: #ffffff;
-            padding: 35px 25px;
-            border-radius: 30px;
+            padding: 30px;
+            border-radius: 25px;
             text-align: center;
-            max-width: 340px;
+            max-width: 350px;
             width: 90%;
-            border: 5px solid #ff758c;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 4px solid #ff7eb3;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
         }
         .modal-title {
-            font-size: 26px;
+            font-size: 22px;
             margin-bottom: 12px;
-            color: #ff2a85;
-            font-weight: 700;
+            color: #ff416c;
+            font-weight: bold;
         }
         .modal-text {
-            font-size: 16px;
-            margin-bottom: 25px;
+            font-size: 15px;
+            margin-bottom: 20px;
             color: #718096;
-            font-weight: 500;
         }
         .modal-btn {
-            background: linear-gradient(135deg, #ff2a85 0%, #ff758c 100%);
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
             border: none;
             color: #ffffff;
-            padding: 14px 35px;
-            font-size: 16px;
-            font-weight: 700;
-            border-radius: 50px;
+            padding: 12px 30px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 20px;
             cursor: pointer;
-            box-shadow: 0 8px 25px rgba(255, 42, 133, 0.4);
+            box-shadow: 0 6px 20px rgba(255, 117, 140, 0.4);
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <div class="badge">Level <span id="level-num">1</span>/30</div>
-            <div class="badge">⭐ <span id="score">0</span></div>
-        </header>
-
-        <h1>Smart Kidz World</h1>
-        <div class="instructions">👉 Chạm vào giỏ đúng cho đồ vật bên dưới!</div>
-
-        <div class="card-box" id="cardBox">
-            <div class="item-emoji" id="itemEmoji">🍌</div>
-            <div class="item-name" id="itemName">Banana</div>
-        </div>
-
-        <div class="drop-zones">
-            <div class="zone" id="btnZone0">
-                <div class="zone-icon" id="zone0Icon">🐶</div>
-                <div class="zone-title" id="zone0Title">Động Vật</div>
-            </div>
-            <div class="zone" id="btnZone1">
-                <div class="zone-icon" id="zone1Icon">🍎</div>
-                <div class="zone-title" id="zone1Title">Trái Cây</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="winModal">
-        <div class="modal-content">
-            <div class="modal-title" id="modalTitle">🎉 Xuất Sắc!</div>
-            <div class="modal-text" id="modalText">Bé đã hoàn thành màn chơi!</div>
-            <button class="modal-btn" id="nextBtn">Màn Tiếp Theo</button>
-        </div>
-    </div>
-
-    <script>
-        const levels = [
-            { c0: "Động Vật", i0: "🐶", c1: "Trái Cây", i1: "🍎", items: [
-                {name: "Dog", emoji: "🐶", cat: 0}, {name: "Cat", emoji: "🐱", cat: 0},
-                {name: "Apple", emoji: "🍎", cat: 1}, {name: "Banana", emoji: "🍌", cat: 1}
-            ]},
-            { c0: "Xe Cộ", i0: "🚗", c1: "Đồ Dùng", i1: "📚", items: [
-                {name: "Car", emoji: "🚗", cat: 0}, {name: "Bus", emoji: "🚌", cat: 0},
-                {name: "Book", emoji: "📚", cat: 1}, {name: "Pen", emoji: "🖊️", cat: 1}
-            ]},
-            { c0: "Đồ Ăn", i0: "🍕", c1: "Đồ Uống", i1: "🥤", items: [
-                {name: "Pizza", emoji: "🍕", cat: 0}, {name: "Burger", emoji: "🍔", cat: 0},
-                {name: "Juice", emoji: "🥤", cat: 1}, {name: "Milk", emoji: "🥛", cat: 1}
-            ]}
-        ];
-
-        for (let i = 4; i <= 30; i++) {
-            let template = levels[(i - 1) % levels.length];
-            levels.push({
-                c0: `${template.c0} ${i}`, c1: `${template.c1} ${i}`,
-                i0: template.i0, i1: template.i1,
-                items: template.items.map(it => ({...it}))
-            });
-        }
-
-        let currentLevelIndex = 0;
-        let currentItemIndex = 0;
-        let score = 0;
-        let activeItems = [];
-
-        function speak(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(text);
-                u.lang = 'en-US';
-                window.speechSynthesis.speak(u);
-            }
-        }
-
-        function initLevel() {
-            if (currentLevelIndex >= levels.length) {
-                currentLevelIndex = 0;
-            }
-            const lvl = levels[currentLevelIndex];
-            document.getElementById('level-num').innerText = currentLevelIndex + 1;
-            document.getElementById('zone0Title').innerText = lvl.c0;
-            document.getElementById('zone0Icon').innerText = lvl.i0;
-            document.getElementById('zone1Title').innerText = lvl.c1;
-            document.getElementById('zone1Icon').innerText = lvl.i1;
-
-            activeItems = [...lvl.items].sort(() => Math.random() - 0.5);
-            currentItemIndex = 0;
-            showCurrentItem();
-        }
-
-        function showCurrentItem() {
-            if (currentItemIndex >= activeItems.length) {
-                document.getElementById('winModal').style.display = 'flex';
-                speak("Great job!");
-                return;
-            }
-            const item = activeItems[currentItemIndex];
-            document.getElementById('itemEmoji').innerText = item.emoji;
-            document.getElementById('itemName').innerText = item.name;
-            speak(item.name);
-        }
-
-        function checkChoice(selectedCat) {
-            const item = activeItems[currentItemIndex];
-            if (item.cat === selectedCat) {
-                score += 10;
-                document.getElementById('score').innerText = score;
-                currentItemIndex++;
-                
-                // Hiệu ứng phóng to khi trả lời đúng
-                const card = document.getElementById('cardBox');
-                card.style.transform = "scale(1.1)";
-                setTimeout(() => {
-                    card.style.transform = "scale(1)";
-                    showCurrentItem();
-                }, 150);
-            } else {
-                speak("Try again");
-            }
-        }
-
-        function nextLevel() {
-            document.getElementById('winModal').style.display = 'none';
-            currentLevelIndex++;
-            initLevel();
-        }
-
-        // Tối ưu hóa sự kiện chạm nhạy bén cho điện thoại
-        const setupButton = (id, callback) => {
-            const btn = document.getElementById(id);
-            btn.addEventListener('touchstart', (e) => {
-                e.preventDefault();
-                callback();
-            }, { passive: false });
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                callback();
-            });
-        };
-
-        window.onload = () => {
-            initLevel();
-            setupButton('btnZone0', () => checkChoice(0));
-            setupButton('btnZone1', () => checkChoice(1));
-            setupButton('nextBtn', nextLevel);
-        };
-    </script>
-</body>
-</html>
+    <header>
+        <div class="logo">🌍 Smart Kidz World</div>
+        <div class="header-btns">
+            <button class
