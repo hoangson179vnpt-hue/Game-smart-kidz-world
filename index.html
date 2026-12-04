@@ -91,9 +91,29 @@
         }
         .stat-box {
             font-family: 'Fredoka', cursive;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             color: #2D3436;
             text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+        }
+
+        /* Thanh thời gian chạy */
+        .timer-container {
+            width: 100%;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            margin: 8px 0;
+            flex-shrink: 0;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.15);
+        }
+        .timer-bar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #51CF66, #FFE066, #FF6B6B);
+            border-radius: 8px;
+            transition: width 0.1s linear;
         }
 
         /* Play Area */
@@ -105,13 +125,13 @@
             align-items: center;
             position: relative;
             width: 100%;
-            margin: 10px 0;
+            margin: 5px 0;
         }
 
         /* 3D Glossy Item to Drag */
         .draggable-item {
-            width: 135px;
-            height: 135px;
+            width: 130px;
+            height: 130px;
             background: radial-gradient(circle at 30% 30%, #FFE259, #FFA751);
             border-radius: 35px;
             display: flex;
@@ -126,15 +146,15 @@
             will-change: transform;
         }
         .draggable-item .emoji {
-            font-size: 3.8rem;
+            font-size: 3.6rem;
             filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
         }
         .draggable-item .label {
             font-family: 'Fredoka', cursive;
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: #FFFFFF;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
-            margin-top: 3px;
+            margin-top: 2px;
         }
 
         /* Drop Zones 3D */
@@ -151,7 +171,7 @@
             backdrop-filter: blur(8px);
             border: 4px dashed rgba(255, 255, 255, 0.9);
             border-radius: 24px;
-            height: 110px;
+            height: 105px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -173,7 +193,7 @@
             margin-top: 4px;
         }
         .drop-zone .zone-emoji {
-            font-size: 2rem;
+            font-size: 1.9rem;
         }
 
         /* Màn hình chiến thắng / Hoàn thành */
@@ -244,6 +264,11 @@
     <div class="header">
         <div class="stat-box" id="level-display">Màn: 1/30</div>
         <div class="stat-box" id="score-display">Điểm: 0</div>
+    </div>
+
+    <!-- Thanh thời gian chạy -->
+    <div class="timer-container">
+        <div class="timer-bar" id="timer-bar"></div>
     </div>
 
     <!-- Vùng chơi -->
@@ -344,6 +369,11 @@
     let score = 0;
     let currentItem = null;
     let currentCategoryIndex = 0;
+    
+    // Biến quản lý thời gian (10 giây cho mỗi màn chơi)
+    let timeLeft = 100;
+    let timerInterval = null;
+    const maxTime = 100;
 
     function speakEnglish(text) {
         if ('speechSynthesis' in window) {
@@ -372,7 +402,27 @@
         loadLevel();
     };
 
+    function startTimer() {
+        clearInterval(timerInterval);
+        timeLeft = maxTime;
+        const timerBar = document.getElementById('timer-bar');
+        timerBar.style.width = '100%';
+
+        timerInterval = setInterval(() => {
+            timeLeft -= 1;
+            let percent = (timeLeft / maxTime) * 100;
+            timerBar.style.width = percent + '%';
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                // Hết giờ tính là trả lời sai, tự động đổi sang vật phẩm/màn mới hoặc làm mới thử thách
+                loadLevel();
+            }
+        }, 100); // 100ms * 100 = 10 giây
+    }
+
     function loadLevel() {
+        clearInterval(timerInterval);
         document.getElementById('level-display').innerText = `Màn: ${currentLevel}/30`;
         document.getElementById('score-display').innerText = `Điểm: ${score}`;
 
@@ -408,6 +458,7 @@
         });
 
         setupDragAndDrop();
+        startTimer();
     }
 
     function setupDragAndDrop() {
@@ -475,6 +526,7 @@
             });
 
             if (droppedOnZone === currentItem.categoryName) {
+                clearInterval(timerInterval);
                 score += 10;
                 if (currentLevel >= 30) {
                     document.getElementById('win-text').innerText = `Tuyệt vời! Bạn đã hoàn thành 30 cấp độ với ${score} điểm!`;
