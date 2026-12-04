@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Kidz World - Glossy Edition</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Smart Kidz World - 3D Glossy Touch</title>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -12,6 +12,7 @@
             padding: 0;
             font-family: 'Fredoka', sans-serif;
             user-select: none;
+            -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
         body {
@@ -28,12 +29,12 @@
         .container {
             width: 100%;
             max-width: 420px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
             border-radius: 30px;
             padding: 24px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), inset 0 2px 6px rgba(255, 255, 255, 0.8);
-            border: 4px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+            border: 4px solid rgba(255, 255, 255, 0.9);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -45,23 +46,23 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             font-size: 16px;
             font-weight: 700;
-            color: #4a5568;
         }
         .badge {
             background: #ffffff;
-            padding: 8px 16px;
+            padding: 8px 18px;
             border-radius: 50px;
             border: 2px solid #ffc2d1;
-            box-shadow: 0 4px 12px rgba(255, 117, 140, 0.2);
+            box-shadow: 0 6px 15px rgba(255, 117, 140, 0.25);
             color: #ff2a85;
+            font-size: 16px;
         }
         h1 {
-            font-size: 24px;
+            font-size: 26px;
             margin-bottom: 5px;
-            background: linear-gradient(45deg, #ff2a85, #0099ff);
+            background: linear-gradient(45deg, #ff2a85, #00d2ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-shadow: 0 2px 4px rgba(0,0,0,0.05);
@@ -69,26 +70,27 @@
         .instructions {
             font-size: 14px;
             color: #718096;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             font-weight: 500;
         }
-        /* Khung chứa item 3D căng bóng */
+        /* Card hiển thị 3D bóng láng */
         .card-box {
-            width: 190px;
-            height: 190px;
-            background: linear-gradient(145deg, #ffffff, #fff0f3);
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(145deg, #ffffff, #fff2f5);
             border: 5px solid #ff758c;
             border-radius: 35px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin-bottom: 25px;
-            box-shadow: 0 15px 35px rgba(255, 42, 133, 0.3), inset 0 5px 10px rgba(255, 255, 255, 1);
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(255, 42, 133, 0.35), inset 0 5px 10px rgba(255, 255, 255, 1);
             position: relative;
             overflow: hidden;
+            transition: transform 0.2s;
         }
-        /* Hiệu ứng bóng láng (glossy reflection) */
+        /* Glossy Highlight */
         .card-box::after {
             content: '';
             position: absolute;
@@ -96,15 +98,13 @@
             left: 0;
             width: 100%;
             height: 50%;
-            background: linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(255,255,255,0));
-            border-top-left-radius: 30px;
-            border-top-right-radius: 30px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0));
             pointer-events: none;
         }
         .item-emoji {
-            font-size: 75px;
+            font-size: 80px;
             margin-bottom: 5px;
-            filter: drop-shadow(0 8px 10px rgba(0,0,0,0.15));
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15));
             z-index: 1;
         }
         .item-name {
@@ -112,13 +112,13 @@
             font-weight: 700;
             color: #ff2a85;
             background: #ffffff;
-            padding: 5px 16px;
+            padding: 5px 18px;
             border-radius: 15px;
             border: 2px solid #ffc2d1;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
             z-index: 1;
         }
-        /* Các giỏ chọn đáp án căng bóng */
+        /* Nút Chạm Chọn 3D Nổi Khối */
         .drop-zones {
             display: flex;
             gap: 15px;
@@ -127,30 +127,41 @@
         }
         .zone {
             flex: 1;
-            padding: 18px 10px;
-            border-radius: 24px;
+            padding: 20px 10px;
+            border-radius: 25px;
             cursor: pointer;
-            transition: transform 0.1s, box-shadow 0.1s;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
             border: 4px solid #ffffff;
             text-align: center;
             position: relative;
             overflow: hidden;
+            transform: translateZ(0);
+            transition: transform 0.1s;
+        }
+        .zone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(255,255,255,0));
+            pointer-events: none;
         }
         .zone:nth-child(1) {
             background: linear-gradient(135deg, #ff758c 0%, #ff2a85 100%);
-            box-shadow: 0 10px 25px rgba(255, 42, 133, 0.35);
+            box-shadow: 0 12px 25px rgba(255, 42, 133, 0.4), inset 0 -4px 0 rgba(0,0,0,0.15);
         }
         .zone:nth-child(2) {
             background: linear-gradient(135deg, #00d2ff 0%, #0072ff 100%);
-            box-shadow: 0 10px 25px rgba(0, 114, 255, 0.35);
+            box-shadow: 0 12px 25px rgba(0, 114, 255, 0.4), inset 0 -4px 0 rgba(0,0,0,0.15);
         }
+        /* Active touch state */
         .zone:active {
-            transform: scale(0.94);
+            transform: scale(0.92) translateY(2px);
         }
         .zone-icon {
-            font-size: 32px;
-            margin-bottom: 4px;
+            font-size: 36px;
+            margin-bottom: 5px;
             filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
         }
         .zone-title {
@@ -159,7 +170,7 @@
             color: #ffffff;
             text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
-        /* Modal Chiến Thắng */
+        /* Modal Popup */
         .modal {
             display: none;
             position: fixed;
@@ -216,17 +227,17 @@
         <h1>Smart Kidz World</h1>
         <div class="instructions">👉 Chạm vào giỏ đúng cho đồ vật bên dưới!</div>
 
-        <div class="card-box">
-            <div class="item-emoji" id="itemEmoji">🍎</div>
-            <div class="item-name" id="itemName">Apple</div>
+        <div class="card-box" id="cardBox">
+            <div class="item-emoji" id="itemEmoji">🍌</div>
+            <div class="item-name" id="itemName">Banana</div>
         </div>
 
         <div class="drop-zones">
-            <div class="zone" onclick="checkChoice(0)">
+            <div class="zone" id="btnZone0">
                 <div class="zone-icon" id="zone0Icon">🐶</div>
                 <div class="zone-title" id="zone0Title">Động Vật</div>
             </div>
-            <div class="zone" onclick="checkChoice(1)">
+            <div class="zone" id="btnZone1">
                 <div class="zone-icon" id="zone1Icon">🍎</div>
                 <div class="zone-title" id="zone1Title">Trái Cây</div>
             </div>
@@ -237,7 +248,7 @@
         <div class="modal-content">
             <div class="modal-title" id="modalTitle">🎉 Xuất Sắc!</div>
             <div class="modal-text" id="modalText">Bé đã hoàn thành màn chơi!</div>
-            <button class="modal-btn" onclick="nextLevel()">Màn Tiếp Theo</button>
+            <button class="modal-btn" id="nextBtn">Màn Tiếp Theo</button>
         </div>
     </div>
 
@@ -314,7 +325,14 @@
                 score += 10;
                 document.getElementById('score').innerText = score;
                 currentItemIndex++;
-                showCurrentItem();
+                
+                // Hiệu ứng phóng to khi trả lời đúng
+                const card = document.getElementById('cardBox');
+                card.style.transform = "scale(1.1)";
+                setTimeout(() => {
+                    card.style.transform = "scale(1)";
+                    showCurrentItem();
+                }, 150);
             } else {
                 speak("Try again");
             }
@@ -326,7 +344,25 @@
             initLevel();
         }
 
-        window.onload = initLevel;
+        // Tối ưu hóa sự kiện chạm nhạy bén cho điện thoại
+        const setupButton = (id, callback) => {
+            const btn = document.getElementById(id);
+            btn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                callback();
+            }, { passive: false });
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                callback();
+            });
+        };
+
+        window.onload = () => {
+            initLevel();
+            setupButton('btnZone0', () => checkChoice(0));
+            setupButton('btnZone1', () => checkChoice(1));
+            setupButton('nextBtn', nextLevel);
+        };
     </script>
 </body>
 </html>
