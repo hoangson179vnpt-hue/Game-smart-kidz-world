@@ -2,263 +2,331 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Phân Loại Siêu Tốc - English Learning 3D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Kidz World - Glossy Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; touch-action: manipulation; }
-        body { margin: 0; padding: 0; background: linear-gradient(135deg, #1a1c29 0%, #2e1065 50%, #4c1d95 100%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.15); font-weight: bold; font-size: 16px; }
-        .btn-header { background: linear-gradient(135deg, #ec4899, #8b5cf6); border: none; color: white; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; }
-        .container { flex: 1; display: flex; flex-direction: column; padding: 16px; max-width: 500px; margin: 0 auto; width: 100%; }
-        #menu-screen { display: flex; flex-direction: column; flex: 1; }
-        .menu-title { text-align: center; font-size: 24px; font-weight: 800; margin-bottom: 4px; background: linear-gradient(135deg, #67e8f9, #f472b6, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .menu-sub { text-align: center; font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
-        .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; overflow-y: auto; max-height: 60vh; padding-bottom: 20px; }
-        .level-card { background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 14px 8px; text-align: center; cursor: pointer; }
-        .level-card.unlocked { background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(147, 51, 234, 0.3)); border-color: #a855f7; }
-        .level-num { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
-        .level-stars { font-size: 12px; color: #fbbf24; }
-        #game-screen { display: none; flex-direction: column; flex: 1; }
-        .game-hud { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.3); padding: 10px 14px; border-radius: 14px; margin-bottom: 12px; font-size: 14px; }
-        .timer-bar-bg { width: 100%; height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden; margin-bottom: 16px; }
-        .timer-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444); width: 100%; }
-        .play-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 160px; margin-bottom: 16px; }
-        .item-card { width: 110px; height: 110px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05)); border: 3px solid rgba(255, 255, 255, 0.6); border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 52px; cursor: grab; position: absolute; touch-action: none; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-        .vocab-label { font-size: 13px; font-weight: 800; background: rgba(0, 0, 0, 0.6); padding: 2px 8px; border-radius: 8px; color: #38bdf8; margin-top: 4px; border: 1px solid rgba(56, 189, 248, 0.4); display: flex; align-items: center; gap: 4px; }
-        .baskets-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
-        .basket { background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9)); border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 16px 10px; text-align: center; font-weight: bold; font-size: 14px; min-height: 85px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .basket.highlight { border-color: #38bdf8; transform: scale(1.05); background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.4)); }
-        .bomb-zone { background: linear-gradient(135deg, rgba(127, 29, 29, 0.7), rgba(69, 10, 10, 0.8)); border: 2px dashed #f87171; border-radius: 16px; padding: 10px; text-align: center; font-size: 13px; font-weight: bold; color: #fca5a5; margin-bottom: 10px; display: none; }
-        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
-        .modal-content { background: linear-gradient(135deg, #1e1b4b, #312e81); border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 28px; padding: 30px 20px; text-align: center; max-width: 340px; width: 100%; }
-        .btn-primary { background: linear-gradient(135deg, #3b82f6, #8b5cf6); border: none; color: white; padding: 12px 24px; border-radius: 16px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 14px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: linear-gradient(135deg, #ff2a85 0%, #ff758c 45%, #00d2ff 100%);
+            color: #2d3748;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #4a5568;
+        }
+        .badge {
+            background: #ffffff;
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 2px solid #ffc2d1;
+            box-shadow: 0 4px 12px rgba(255, 117, 140, 0.2);
+            color: #ff2a85;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, #ff2a85, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .instructions {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        /* Khung chứa item 3D căng bóng */
+        .card-box {
+            width: 190px;
+            height: 190px;
+            background: linear-gradient(145deg, #ffffff, #fff0f3);
+            border: 5px solid #ff758c;
+            border-radius: 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 35px rgba(255, 42, 133, 0.3), inset 0 5px 10px rgba(255, 255, 255, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Hiệu ứng bóng láng (glossy reflection) */
+        .card-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(255,255,255,0));
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            pointer-events: none;
+        }
+        .item-emoji {
+            font-size: 75px;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 8px 10px rgba(0,0,0,0.15));
+            z-index: 1;
+        }
+        .item-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ff2a85;
+            background: #ffffff;
+            padding: 5px 16px;
+            border-radius: 15px;
+            border: 2px solid #ffc2d1;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            z-index: 1;
+        }
+        /* Các giỏ chọn đáp án căng bóng */
+        .drop-zones {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            justify-content: center;
+        }
+        .zone {
+            flex: 1;
+            padding: 18px 10px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 4px solid #ffffff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .zone:nth-child(1) {
+            background: linear-gradient(135deg, #ff758c 0%, #ff2a85 100%);
+            box-shadow: 0 10px 25px rgba(255, 42, 133, 0.35);
+        }
+        .zone:nth-child(2) {
+            background: linear-gradient(135deg, #00d2ff 0%, #0072ff 100%);
+            box-shadow: 0 10px 25px rgba(0, 114, 255, 0.35);
+        }
+        .zone:active {
+            transform: scale(0.94);
+        }
+        .zone-icon {
+            font-size: 32px;
+            margin-bottom: 4px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+        .zone-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        /* Modal Chiến Thắng */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 340px;
+            width: 90%;
+            border: 5px solid #ff758c;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .modal-title {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: #ff2a85;
+            font-weight: 700;
+        }
+        .modal-text {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #718096;
+            font-weight: 500;
+        }
+        .modal-btn {
+            background: linear-gradient(135deg, #ff2a85 0%, #ff758c 100%);
+            border: none;
+            color: #ffffff;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 42, 133, 0.4);
+        }
     </style>
 </head>
 <body>
-    <header>
-        <span>🌟 Phân Loại Siêu Tốc 3D</span>
-        <button class="btn-header" onclick="returnToMenu()">🏠 Menu</button>
-    </header>
-    <div class="container">
-        <div id="menu-screen">
-            <div class="menu-title">CHỌN MÀN CHƠI</div>
-            <div class="menu-sub">Chinh phục 15 màn chơi học từ vựng tiếng Anh!</div>
-            <div class="level-grid" id="level-grid"></div>
-        </div>
-        <div id="game-screen">
-            <div class="game-hud">
-                <span id="hud-level">Level 1</span>
-                <span id="hud-score">⭐ Điểm: 0</span>
-                <span id="hud-lives">❤️❤️❤️</span>
-            </div>
-            <div class="timer-bar-bg"><div class="timer-bar-fill" id="timer-bar"></div></div>
-            <div class="play-area" id="play-area">
-                <div class="item-card" id="draggable-item"><span id="item-icon">🍎</span></div>
-            </div>
-            <div class="bomb-zone" id="bomb-zone">🧨 Kéo Bom vào đây để Hủy!</div>
-            <div class="baskets-container" id="baskets-container"></div>
-        </div>
-    </div>
-    <div class="modal" id="result-modal">
-        <div class="modal-content">
-            <div id="modal-emoji" style="font-size: 64px; margin-bottom: 10px;">🤩</div>
-            <h2 id="modal-title" style="margin: 0 0 10px 0; font-size: 22px;">Xuất Sắc!</h2>
-            <p id="modal-desc" style="color: #cbd5e1; font-size: 14px; margin-bottom: 20px;">Bạn đã hoàn thành màn chơi.</p>
-            <button class="btn-primary" onclick="nextLevelOrMenu()">Tiếp Tục 🚀</button>
-        </div>
-    </div>
-<script>
-    const CATEGORIES_DATA = {
-        fruits: { name: "Trái Cây", items: [ {e:"Apple", i:"🍎"}, {e:"Banana", i:"🍌"}, {e:"Orange", i:"🍊"}, {e:"Grapes", i:"🍇"}, {e:"Strawberry", i:"🍓"}, {e:"Watermelon", i:"🍉"} ] },
-        animals: { name: "Động Vật", items: [ {e:"Dog", i:"🐶"}, {e:"Cat", i:"🐱"}, {e:"Lion", i:"🦁"}, {e:"Elephant", i:"🐘"}, {e:"Cow", i:"🐮"}, {e:"Monkey", i:"🐵"} ] },
-        vehicles: { name: "Phương Tiện", items: [ {e:"Car", i:"🚗"}, {e:"Bus", i:"🚌"}, {e:"Bike", i:"🚲"}, {e:"Train", i:"🚂"}, {e:"Airplane", i:"✈️"}, {e:"Rocket", i:"🚀"} ] },
-        sports: { name: "Thể Thao", items: [ {e:"Football", i:"⚽"}, {e:"Basketball", i:"🏀"}, {e:"Tennis", i:"🎾"}, {e:"Baseball", i:"⚾"}, {e:"Bowling", i:"🎳"}, {e:"Trophy", i:"🏆"} ] }
-    };
-    const LEVELS = [
-        { id: 1, cats: ["fruits", "animals"], target: 8, time: 15 },
-        { id: 2, cats: ["fruits", "vehicles"], target: 10, time: 14 },
-        { id: 3, cats: ["animals", "vehicles"], target: 12, time: 13 },
-        { id: 4, cats: ["fruits", "sports"], target: 12, time: 12 },
-        { id: 5, cats: ["animals", "sports"], target: 14, time: 12 },
-        { id: 6, cats: ["fruits", "animals", "vehicles"], target: 15, time: 11 },
-        { id: 7, cats: ["fruits", "animals", "sports"], target: 15, time: 11 },
-        { id: 8, cats: ["vehicles", "sports", "fruits"], target: 18, time: 10 },
-        { id: 9, cats: ["fruits", "animals", "vehicles"], target: 20, time: 10, bomb: true },
-        { id: 10, cats: ["fruits", "animals", "sports"], target: 20, time: 9, bomb: true },
-        { id: 11, cats: ["fruits", "animals", "vehicles", "sports"], target: 22, time: 9 },
-        { id: 12, cats: ["fruits", "animals", "vehicles", "sports"], target: 25, time: 8, bomb: true },
-        { id: 13, cats: ["fruits", "animals", "vehicles", "sports"], target: 28, time: 8, bomb: true },
-        { id: 14, cats: ["fruits", "animals", "vehicles", "sports"], target: 30, time: 7, bomb: true },
-        { id: 15, cats: ["fruits", "animals", "vehicles", "sports"], target: 35, time: 6, bomb: true }
-    ];
-    let currentLevelIdx = 0, score = 0, lives = 3, currentObj = null, activeItemsList = [], gameTimer = null, correctCount = 0, targetCount = 10;
-    let unlockedLevel = parseInt(localStorage.getItem('unlocked_lvl') || '1');
 
-    function renderLevelMap() {
-        const grid = document.getElementById('level-grid');
-        grid.innerHTML = '';
-        LEVELS.forEach((lvl, idx) => {
-            const isUnlocked = lvl.id <= unlockedLevel;
-            const stars = localStorage.getItem(`level_stars_${lvl.id}`) || '⭐';
-            const card = document.createElement('div');
-            card.className = `level-card ${isUnlocked ? 'unlocked' : ''}`;
-            card.innerHTML = `<div class="level-num">Level ${lvl.id}</div><div class="level-stars">${isUnlocked ? stars : '🔒'}</div>`;
-            if (isUnlocked) card.onclick = () => startLevel(idx);
-            grid.appendChild(card);
-        });
-    }
-    function returnToMenu() {
-        clearInterval(gameTimer);
-        window.speechSynthesis.cancel();
-        document.getElementById('game-screen').style.display = 'none';
-        document.getElementById('menu-screen').style.display = 'flex';
-        document.getElementById('result-modal').style.display = 'none';
-        renderLevelMap();
-    }
-    function speakEnglish(text) {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'en-US';
-        utterance.rate = 0.9;
-        window.speechSynthesis.speak(utterance);
-    }
-    function startLevel(idx) {
-        currentLevelIdx = idx;
-        const lvl = LEVELS[idx];
-        score = 0; lives = 3; correctCount = 0; targetCount = lvl.target;
-        document.getElementById('menu-screen').style.display = 'none';
-        document.getElementById('game-screen').style.display = 'flex';
-        document.getElementById('hud-level').innerText = `Level ${lvl.id}`;
-        document.getElementById('hud-score').innerText = `⭐ Điểm: 0`;
-        document.getElementById('hud-lives').innerText = `❤️❤️❤️`;
-        const basketsContainer = document.getElementById('baskets-container');
-        basketsContainer.innerHTML = '';
-        activeItemsList = [];
-        lvl.cats.forEach(catKey => {
-            const cat = CATEGORIES_DATA[catKey];
-            cat.items.forEach(it => activeItemsList.push({ ...it, cat: catKey, catName: cat.name }));
-            const basket = document.createElement('div');
-            basket.className = 'basket';
-            basket.dataset.cat = catKey;
-            basket.innerHTML = `<span style="font-size:24px">${cat.items[0].i}</span><span>${cat.name}</span>`;
-            basketsContainer.appendChild(basket);
-        });
-        document.getElementById('bomb-zone').style.display = lvl.bomb ? 'block' : 'none';
-        nextItem();
-    }
-    function nextItem() {
-        if (correctCount >= targetCount) { winLevel(); return; }
-        const playArea = document.getElementById('play-area');
-        playArea.innerHTML = `<div class="item-card" id="draggable-item"><span id="item-icon">🍎</span><div class="vocab-label"><span id="vocab-text">APPLE</span><span onclick="event.stopPropagation(); speakEnglish(currentObj.e)" style="cursor:pointer">🔊</span></div></div>`;
-        const lvl = LEVELS[currentLevelIdx];
-        if (lvl.bomb && Math.random() < 0.2) {
-            currentObj = { e: "Bomb", i: "💣", isBomb: true };
-        } else {
-            currentObj = activeItemsList[Math.floor(Math.random() * activeItemsList.length)];
-        }
-        document.getElementById('item-icon').innerText = currentObj.i;
-        document.getElementById('vocab-text').innerText = currentObj.e;
-        speakEnglish(currentObj.e);
-        setupDragAndDrop();
-        startTimer(lvl.time);
-    }
-    function startTimer(durationSec) {
-        clearInterval(gameTimer);
-        let timeLeftMs = durationSec * 1000, totalMs = timeLeftMs;
-        const timerBar = document.getElementById('timer-bar');
-        gameTimer = setInterval(() => {
-            timeLeftMs -= 100;
-            timerBar.style.width = `${(timeLeftMs / totalMs) * 100}%`;
-            if (timeLeftMs <= 0) { clearInterval(gameTimer); handleMistake(); }
-        }, 100);
-    }
-    function setupDragAndDrop() {
-        const card = document.getElementById('draggable-item');
-        let startX = 0, startY = 0, initialX = 0, initialY = 0, isDragging = false;
-        function dragStart(e) {
-            isDragging = true;
-            startX = e.touches ? e.touches[0].clientX : e.clientX;
-            startY = e.touches ? e.touches[0].clientY : e.clientY;
-            const rect = card.getBoundingClientRect();
-            initialX = rect.left; initialY = rect.top;
-            card.style.transition = 'none';
-        }
-        function dragMove(e) {
-            if (!isDragging) return;
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            card.style.position = 'fixed';
-            card.style.left = `${initialX + (clientX - startX)}px`;
-            card.style.top = `${initialY + (clientY - startY)}px`;
-            card.style.zIndex = '50';
-            document.querySelectorAll('.basket').forEach(b => {
-                const bRect = b.getBoundingClientRect();
-                if (clientX >= bRect.left && clientX <= bRect.right && clientY >= bRect.top && clientY <= bRect.bottom) {
-                    b.classList.add('highlight');
-                } else { b.classList.remove('highlight'); }
+    <div class="container">
+        <header>
+            <div class="badge">Level <span id="level-num">1</span>/30</div>
+            <div class="badge">⭐ <span id="score">0</span></div>
+        </header>
+
+        <h1>Smart Kidz World</h1>
+        <div class="instructions">👉 Chạm vào giỏ đúng cho đồ vật bên dưới!</div>
+
+        <div class="card-box">
+            <div class="item-emoji" id="itemEmoji">🍎</div>
+            <div class="item-name" id="itemName">Apple</div>
+        </div>
+
+        <div class="drop-zones">
+            <div class="zone" onclick="checkChoice(0)">
+                <div class="zone-icon" id="zone0Icon">🐶</div>
+                <div class="zone-title" id="zone0Title">Động Vật</div>
+            </div>
+            <div class="zone" onclick="checkChoice(1)">
+                <div class="zone-icon" id="zone1Icon">🍎</div>
+                <div class="zone-title" id="zone1Title">Trái Cây</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="winModal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">🎉 Xuất Sắc!</div>
+            <div class="modal-text" id="modalText">Bé đã hoàn thành màn chơi!</div>
+            <button class="modal-btn" onclick="nextLevel()">Màn Tiếp Theo</button>
+        </div>
+    </div>
+
+    <script>
+        const levels = [
+            { c0: "Động Vật", i0: "🐶", c1: "Trái Cây", i1: "🍎", items: [
+                {name: "Dog", emoji: "🐶", cat: 0}, {name: "Cat", emoji: "🐱", cat: 0},
+                {name: "Apple", emoji: "🍎", cat: 1}, {name: "Banana", emoji: "🍌", cat: 1}
+            ]},
+            { c0: "Xe Cộ", i0: "🚗", c1: "Đồ Dùng", i1: "📚", items: [
+                {name: "Car", emoji: "🚗", cat: 0}, {name: "Bus", emoji: "🚌", cat: 0},
+                {name: "Book", emoji: "📚", cat: 1}, {name: "Pen", emoji: "🖊️", cat: 1}
+            ]},
+            { c0: "Đồ Ăn", i0: "🍕", c1: "Đồ Uống", i1: "🥤", items: [
+                {name: "Pizza", emoji: "🍕", cat: 0}, {name: "Burger", emoji: "🍔", cat: 0},
+                {name: "Juice", emoji: "🥤", cat: 1}, {name: "Milk", emoji: "🥛", cat: 1}
+            ]}
+        ];
+
+        for (let i = 4; i <= 30; i++) {
+            let template = levels[(i - 1) % levels.length];
+            levels.push({
+                c0: `${template.c0} ${i}`, c1: `${template.c1} ${i}`,
+                i0: template.i0, i1: template.i1,
+                items: template.items.map(it => ({...it}))
             });
         }
-        function dragEnd(e) {
-            if (!isDragging) return;
-            isDragging = false;
-            clearInterval(gameTimer);
-            const clientX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
-            const clientY = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
-            let droppedCorrect = false;
-            if (currentObj.isBomb) {
-                const bRect = document.getElementById('bomb-zone').getBoundingClientRect();
-                if (clientX >= bRect.left && clientX <= bRect.right && clientY >= bRect.top && clientY <= bRect.bottom) droppedCorrect = true;
-            } else {
-                document.querySelectorAll('.basket').forEach(b => {
-                    const bRect = b.getBoundingClientRect();
-                    if (clientX >= bRect.left && clientX <= bRect.right && clientY >= bRect.top && clientY <= bRect.bottom) {
-                        if (b.dataset.cat === currentObj.cat) droppedCorrect = true;
-                    }
-                    b.classList.remove('highlight');
-                });
+
+        let currentLevelIndex = 0;
+        let currentItemIndex = 0;
+        let score = 0;
+        let activeItems = [];
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US';
+                window.speechSynthesis.speak(u);
             }
-            if (droppedCorrect) {
-                score += 10; correctCount++;
-                document.getElementById('hud-score').innerText = `⭐ Điểm: ${score}`;
-                speakEnglish(currentObj.e);
-                nextItem();
-            } else { handleMistake(); }
         }
-        card.addEventListener('mousedown', dragStart);
-        window.addEventListener('mousemove', dragMove);
-        window.addEventListener('mouseup', dragEnd);
-        card.addEventListener('touchstart', dragStart);
-        window.addEventListener('touchmove', dragMove);
-        window.addEventListener('touchend', dragEnd);
-    }
-    function handleMistake() {
-        lives--;
-        let hearts = ''; for (let i = 0; i < lives; i++) hearts += '❤️';
-        document.getElementById('hud-lives').innerText = hearts;
-        if (lives <= 0) { alert("🎮 Hết mạng rồi! Thử lại nhé."); returnToMenu(); }
-        else { nextItem(); }
-    }
-    function winLevel() {
-        clearInterval(gameTimer);
-        window.speechSynthesis.cancel();
-        let starsEarned = lives === 3 ? '⭐⭐⭐' : lives === 2 ? '⭐⭐' : '⭐';
-        localStorage.setItem(`level_stars_${LEVELS[currentLevelIdx].id}`, starsEarned);
-        if (currentLevelIdx + 1 >= unlockedLevel && currentLevelIdx + 1 < LEVELS.length) {
-            unlockedLevel = currentLevelIdx + 2;
-            localStorage.setItem('unlocked_lvl', unlockedLevel);
+
+        function initLevel() {
+            if (currentLevelIndex >= levels.length) {
+                currentLevelIndex = 0;
+            }
+            const lvl = levels[currentLevelIndex];
+            document.getElementById('level-num').innerText = currentLevelIndex + 1;
+            document.getElementById('zone0Title').innerText = lvl.c0;
+            document.getElementById('zone0Icon').innerText = lvl.i0;
+            document.getElementById('zone1Title').innerText = lvl.c1;
+            document.getElementById('zone1Icon').innerText = lvl.i1;
+
+            activeItems = [...lvl.items].sort(() => Math.random() - 0.5);
+            currentItemIndex = 0;
+            showCurrentItem();
         }
-        document.getElementById('modal-emoji').innerText = '🤩';
-        document.getElementById('modal-title').innerText = 'Hoàn Thành Xuất Sắc!';
-        document.getElementById('modal-desc').innerText = `Bạn đạt được ${score} điểm và nhận ${starsEarned}`;
-        document.getElementById('result-modal').style.display = 'flex';
-    }
-    function nextLevelOrMenu() {
-        document.getElementById('result-modal').style.display = 'none';
-        if (currentLevelIdx + 1 < LEVELS.length) { startLevel(currentLevelIdx + 1); }
-        else { returnToMenu(); }
-    }
-    renderLevelMap();
-</script>
+
+        function showCurrentItem() {
+            if (currentItemIndex >= activeItems.length) {
+                document.getElementById('winModal').style.display = 'flex';
+                speak("Great job!");
+                return;
+            }
+            const item = activeItems[currentItemIndex];
+            document.getElementById('itemEmoji').innerText = item.emoji;
+            document.getElementById('itemName').innerText = item.name;
+            speak(item.name);
+        }
+
+        function checkChoice(selectedCat) {
+            const item = activeItems[currentItemIndex];
+            if (item.cat === selectedCat) {
+                score += 10;
+                document.getElementById('score').innerText = score;
+                currentItemIndex++;
+                showCurrentItem();
+            } else {
+                speak("Try again");
+            }
+        }
+
+        function nextLevel() {
+            document.getElementById('winModal').style.display = 'none';
+            currentLevelIndex++;
+            initLevel();
+        }
+
+        window.onload = initLevel;
+    </script>
 </body>
 </html>
