@@ -105,12 +105,12 @@
             padding: 10px;
             box-shadow: 0 6px 15px rgba(0,0,0,0.1);
             border: 3px dashed rgba(255,255,255,0.6);
+            cursor: pointer;
             transition: transform 0.2s;
         }
 
-        .bin.highlight {
-            transform: scale(1.05);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        .bin:active {
+            transform: scale(0.95);
         }
 
         .bin:nth-child(1) {
@@ -150,14 +150,14 @@
             box-shadow: 0 6px 15px rgba(0,0,0,0.08);
             cursor: pointer;
             border: 3px solid #edf2f7;
-            touch-action: none;
-            transition: transform 0.1s;
+            transition: transform 0.1s, border-color 0.1s;
         }
 
         .draggable-item.selected {
             border-color: var(--primary-color);
             transform: scale(1.1);
             box-shadow: 0 10px 20px rgba(255, 65, 108, 0.3);
+            background: #fff0f3;
         }
 
         .draggable-item span {
@@ -301,83 +301,4 @@
 
             const level = levelsData[currentLevelIndex];
             document.getElementById('current-level').innerText = currentLevelIndex + 1;
-            document.getElementById('score').innerText = score;
-            document.getElementById('next-btn').classList.add('hidden');
-            selectedItem = null;
-
-            const binsContainer = document.getElementById('bins-container');
-            binsContainer.innerHTML = `
-                <div class="bin" onclick="handleBinClick(0)">
-                    <div class="bin-icon">🧺</div>
-                    <div>${level.cat1}</div>
-                </div>
-                <div class="bin" onclick="handleBinClick(1)">
-                    <div class="bin-icon">🧺</div>
-                    <div>${level.cat2}</div>
-                </div>
-            `;
-
-            const itemPool = document.getElementById('item-pool');
-            itemPool.innerHTML = '';
-            remainingItems = level.items.length;
-
-            level.items.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = 'draggable-item';
-                div.id = `item-${index}`;
-                div.innerHTML = `${item.icon}<span>${item.name}</span>`;
-                
-                div.onclick = () => selectItem(index, item.cat, item.name, div);
-                itemPool.appendChild(div);
-            });
-        }
-
-        function selectItem(index, cat, name, element) {
-            document.querySelectorAll('.draggable-item').forEach(el => el.classList.remove('selected'));
-            element.classList.add('selected');
-            selectedItem = { index, cat, name, element };
-            speakText(name);
-        }
-
-        function handleBinClick(binIndex) {
-            if (!selectedItem) {
-                speakText("Hãy chọn đồ vật trước!");
-                return;
-            }
-
-            if (selectedItem.cat === binIndex) {
-                speakText(selectedItem.name);
-                score += 10;
-                document.getElementById('score').innerText = score;
-                
-                selectedItem.element.style.display = 'none';
-                selectedItem = null;
-                remainingItems--;
-
-                if (remainingItems === 0) {
-                    document.getElementById('next-btn').classList.remove('hidden');
-                    speakText("Great job!");
-                }
-            } else {
-                speakText("Try again");
-                selectedItem.element.classList.remove('selected');
-                selectedItem = null;
-            }
-        }
-
-        function nextLevel() {
-            currentLevelIndex++;
-            loadLevel();
-        }
-
-        function restartGame() {
-            currentLevelIndex = 0;
-            score = 0;
-            document.getElementById('win-modal').classList.add('hidden');
-            loadLevel();
-        }
-
-        window.onload = loadLevel;
-    </script>
-</body>
-</html>
+            document.getElementById
