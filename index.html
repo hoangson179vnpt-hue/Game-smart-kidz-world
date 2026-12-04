@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Smart Kidz World - 3D Glossy Sorting Game</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -81,11 +81,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.45);
             backdrop-filter: blur(12px);
             padding: 10px 20px;
             border-radius: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.8);
+            border: 3px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
             flex-shrink: 0;
         }
@@ -108,7 +108,7 @@
             margin: 10px 0;
         }
 
-        /* 3D Glossy Item to Drag (Căng bóng, màu rực rỡ) */
+        /* 3D Glossy Item to Drag */
         .draggable-item {
             width: 135px;
             height: 135px;
@@ -124,7 +124,6 @@
             position: absolute;
             z-index: 10;
             will-change: transform;
-            transition: transform 0.05s ease;
         }
         .draggable-item .emoji {
             font-size: 3.8rem;
@@ -367,7 +366,6 @@
         }
     }
 
-    // Tự động bắt đầu vào chơi ngay khi load trang
     window.onload = function() {
         currentLevel = 1;
         score = 0;
