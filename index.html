@@ -10,15 +10,15 @@
             box-sizing: border-box;
             user-select: none;
             -webkit-user-select: none;
-            touch-action: none;
+            touch-action: manipulation;
         }
         html, body {
             margin: 0;
             padding: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #FF9A8B, #FF6A88, #FF99AC, #FA709A);
-            background-size: 400% 400%;
+            background: linear-gradient(135deg, #FF6584, #4E65FF, #38F9D7);
+            background-size: 300% 300%;
             animation: gradientBG 10s ease infinite;
             font-family: 'Fredoka', cursive, sans-serif;
             overflow: hidden;
@@ -34,7 +34,7 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Họa tiết hoa văn ngộ nghĩnh bay lơ lửng nền sau */
+        /* Họa tiết hoa văn và hình ngộ nghĩnh bay lơ lửng khắp nơi (Menu + Trong Game) */
         .bg-pattern {
             position: absolute;
             top: 0;
@@ -48,19 +48,22 @@
         .shape {
             position: absolute;
             font-size: 3rem;
-            opacity: 0.45;
-            animation: floatShape 6s ease-in-out infinite;
+            opacity: 0.6;
+            animation: floatShape 5s ease-in-out infinite;
+            filter: drop-shadow(0 5px 8px rgba(0,0,0,0.2));
         }
-        .shape:nth-child(1) { top: 6%; left: 8%; animation-duration: 5s; }
-        .shape:nth-child(2) { top: 12%; right: 10%; animation-duration: 7s; animation-delay: 1s; }
-        .shape:nth-child(3) { bottom: 10%; left: 10%; animation-duration: 6s; animation-delay: 2s; }
-        .shape:nth-child(4) { bottom: 15%; right: 8%; animation-duration: 8s; animation-delay: 1.5s; }
-        .shape:nth-child(5) { top: 45%; left: 3%; animation-duration: 5.5s; animation-delay: 0.5s; }
-        .shape:nth-child(6) { top: 40%; right: 4%; animation-duration: 6.5s; animation-delay: 2.5s; }
+        .shape:nth-child(1) { top: 4%; left: 5%; animation-duration: 4.5s; }
+        .shape:nth-child(2) { top: 10%; right: 7%; animation-duration: 6s; animation-delay: 0.8s; }
+        .shape:nth-child(3) { bottom: 8%; left: 8%; animation-duration: 5.5s; animation-delay: 1.5s; }
+        .shape:nth-child(4) { bottom: 12%; right: 6%; animation-duration: 7s; animation-delay: 1.2s; }
+        .shape:nth-child(5) { top: 42%; left: 2%; animation-duration: 5s; animation-delay: 0.4s; }
+        .shape:nth-child(6) { top: 38%; right: 3%; animation-duration: 6.5s; animation-delay: 2s; }
+        .shape:nth-child(7) { top: 75%; left: 40%; animation-duration: 5.8s; animation-delay: 1.8s; }
+        .shape:nth-child(8) { top: 22%; left: 45%; animation-duration: 4.8s; animation-delay: 0.6s; }
 
         @keyframes floatShape {
             0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-            50% { transform: translateY(-35px) rotate(25deg) scale(1.2); }
+            50% { transform: translateY(-30px) rotate(20deg) scale(1.15); }
         }
 
         #game-container {
@@ -81,7 +84,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(12px);
             padding: 8px 16px;
             border-radius: 20px;
@@ -93,16 +96,16 @@
             font-family: 'Fredoka', cursive;
             font-size: 1.1rem;
             color: #2D3436;
-            text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.9);
         }
         .header-btn {
-            background: linear-gradient(to bottom, #FF8787, #FA5252);
+            background: linear-gradient(to bottom, #FF6584, #D9385E);
             border: 2px solid #FFF;
             color: #FFF;
-            padding: 6px 12px;
+            padding: 6px 14px;
             border-radius: 12px;
             font-family: 'Fredoka', cursive;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             cursor: pointer;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
@@ -111,10 +114,10 @@
         .timer-container {
             width: 100%;
             height: 12px;
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.7);
             border-radius: 10px;
             overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.95);
             margin: 6px 0;
             flex-shrink: 0;
             box-shadow: inset 0 2px 5px rgba(0,0,0,0.15);
@@ -122,7 +125,7 @@
         .timer-bar {
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, #51CF66, #FFE066, #FF6B6B);
+            background: linear-gradient(90deg, #51CF66, #FFE066, #FF6584);
             border-radius: 8px;
             transition: width 0.1s linear;
         }
@@ -149,7 +152,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.25), inset 0 6px 15px rgba(255,255,255,0.9), inset 0 -6px 15px rgba(211,84,0,0.5);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25), inset 0 6px 15px rgba(255,255,255,0.95), inset 0 -6px 15px rgba(211,84,0,0.5);
             border: 5px solid #FFFFFF;
             cursor: pointer;
             position: absolute;
@@ -183,7 +186,7 @@
             flex-shrink: 0;
         }
         .drop-zone {
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(8px);
             border: 4px dashed rgba(255, 255, 255, 0.95);
             border-radius: 22px;
@@ -196,16 +199,16 @@
             transition: all 0.2s ease;
         }
         .drop-zone.highlight {
-            background: rgba(46, 204, 113, 0.75);
-            border-color: #27AE60;
+            background: rgba(81, 207, 102, 0.85);
+            border-color: #2B8A3E;
             transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(46, 204, 113, 0.9);
+            box-shadow: 0 0 25px rgba(81, 207, 102, 0.9);
         }
         .drop-zone span {
             font-family: 'Fredoka', cursive;
             font-size: 1.1rem;
             color: #2D3436;
-            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.9);
             margin-top: 3px;
         }
         .drop-zone .zone-emoji {
@@ -219,7 +222,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(0, 0, 0, 0.82);
+            background: linear-gradient(135deg, rgba(255, 101, 132, 0.92), rgba(78, 101, 255, 0.92));
             backdrop-filter: blur(15px);
             display: flex;
             flex-direction: column;
@@ -231,28 +234,29 @@
         }
         .screen h1 {
             font-family: 'Fredoka', cursive;
-            font-size: 2.6rem;
+            font-size: 2.8rem;
             color: #FFE66D;
-            text-shadow: 3px 3px 0px #FF6B6B;
-            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px #FF6584, 5px 5px 15px rgba(0,0,0,0.3);
+            margin-bottom: 12px;
         }
         .screen p {
-            color: #FFF;
-            font-size: 1.1rem;
+            color: #FFFFFF;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
             margin-bottom: 25px;
         }
         .btn-3d {
             font-family: 'Fredoka', cursive;
             background: linear-gradient(to bottom, #51CF66, #2B8A3E);
             color: white;
-            border: none;
-            padding: 15px 38px;
+            border: 3px solid #FFF;
+            padding: 16px 40px;
             font-size: 1.5rem;
             border-radius: 50px;
             box-shadow: 0 8px 0 #1E5E2B, 0 15px 20px rgba(0,0,0,0.3);
             cursor: pointer;
             transition: all 0.1s ease;
-            margin: 8px;
+            margin: 10px;
         }
         .btn-3d:active {
             transform: translateY(6px);
@@ -282,15 +286,16 @@
             max-height: 250px;
             overflow-y: auto;
             padding: 10px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 18px;
             margin-bottom: 20px;
         }
         .level-btn {
             background: #FFF;
             color: #2D3436;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 12px 0;
             font-family: 'Fredoka', cursive;
             font-size: 1.1rem;
@@ -307,7 +312,7 @@
 </head>
 <body>
 
-    <!-- Hoa văn ngộ nghĩnh lơ lửng -->
+    <!-- Họa tiết hoa văn và hình ngộ nghĩnh bay lơ lửng toàn cục -->
     <div class="bg-pattern">
         <div class="shape">🌟</div>
         <div class="shape">🦄</div>
@@ -315,10 +320,12 @@
         <div class="shape">🌸</div>
         <div class="shape">🍬</div>
         <div class="shape">🧸</div>
+        <div class="shape">🚀</div>
+        <div class="shape">🐱</div>
     </div>
 
 <div id="game-container">
-    <!-- Màn hình Menu Chính (Luôn hiện đầu tiên) -->
+    <!-- Màn hình Menu Chính -->
     <div id="main-menu" class="screen">
         <h1>SMART KIDZ WORLD</h1>
         <p>Thế giới phân loại 3D sinh động cho bé!<br>108 Biểu tượng - 30 Cấp độ thử thách</p>
@@ -392,8 +399,4 @@
                 {en: "Dragon fruit", vi: "Thanh long", icon: "🍈"}, {en: "Kiwi", vi: "Kiwi", icon: "🥝"}, 
                 {en: "Cherry", vi: "Cherry", icon: "🍒"}, {en: "Lemon", vi: "Chanh", icon: "🍋"}, 
                 {en: "Pomegranate", vi: "Lựu", icon: "🍎"}, {en: "Papaya", vi: "Đu đủ", icon: "🍈"}, 
-                {en: "Coconut", vi: "Dừa", icon: "🥥"}, {en: "Melon", vi: "Dưa gang", icon: "🍈"}
-            ]
-        },
-        {
-            name: "Phương tiện",
+                {en: "Coconut",
