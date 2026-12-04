@@ -34,7 +34,7 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Họa tiết hoa văn và hình ngộ nghĩnh bay lơ lửng khắp nơi (Menu + Trong Game) */
+        /* Họa tiết hoa văn sinh động phủ khắp nơi */
         .bg-pattern {
             position: absolute;
             top: 0;
@@ -47,23 +47,23 @@
         }
         .shape {
             position: absolute;
-            font-size: 3rem;
-            opacity: 0.6;
+            font-size: 2.8rem;
+            opacity: 0.65;
             animation: floatShape 5s ease-in-out infinite;
-            filter: drop-shadow(0 5px 8px rgba(0,0,0,0.2));
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
         }
-        .shape:nth-child(1) { top: 4%; left: 5%; animation-duration: 4.5s; }
-        .shape:nth-child(2) { top: 10%; right: 7%; animation-duration: 6s; animation-delay: 0.8s; }
+        .shape:nth-child(1) { top: 5%; left: 6%; animation-duration: 4.5s; }
+        .shape:nth-child(2) { top: 12%; right: 8%; animation-duration: 6s; animation-delay: 0.8s; }
         .shape:nth-child(3) { bottom: 8%; left: 8%; animation-duration: 5.5s; animation-delay: 1.5s; }
-        .shape:nth-child(4) { bottom: 12%; right: 6%; animation-duration: 7s; animation-delay: 1.2s; }
-        .shape:nth-child(5) { top: 42%; left: 2%; animation-duration: 5s; animation-delay: 0.4s; }
-        .shape:nth-child(6) { top: 38%; right: 3%; animation-duration: 6.5s; animation-delay: 2s; }
-        .shape:nth-child(7) { top: 75%; left: 40%; animation-duration: 5.8s; animation-delay: 1.8s; }
-        .shape:nth-child(8) { top: 22%; left: 45%; animation-duration: 4.8s; animation-delay: 0.6s; }
+        .shape:nth-child(4) { bottom: 15%; right: 6%; animation-duration: 7s; animation-delay: 1.2s; }
+        .shape:nth-child(5) { top: 45%; left: 3%; animation-duration: 5s; animation-delay: 0.4s; }
+        .shape:nth-child(6) { top: 40%; right: 4%; animation-duration: 6.5s; animation-delay: 2s; }
+        .shape:nth-child(7) { top: 78%; left: 42%; animation-duration: 5.8s; animation-delay: 1.8s; }
+        .shape:nth-child(8) { top: 20%; left: 45%; animation-duration: 4.8s; animation-delay: 0.6s; }
 
         @keyframes floatShape {
             0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-            50% { transform: translateY(-30px) rotate(20deg) scale(1.15); }
+            50% { transform: translateY(-28px) rotate(20deg) scale(1.15); }
         }
 
         #game-container {
@@ -79,12 +79,12 @@
             z-index: 2;
         }
 
-        /* Header 3D Tươi Sáng */
+        /* Header trong game */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(12px);
             padding: 8px 16px;
             border-radius: 20px;
@@ -114,7 +114,7 @@
         .timer-container {
             width: 100%;
             height: 12px;
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.75);
             border-radius: 10px;
             overflow: hidden;
             border: 2px solid rgba(255, 255, 255, 0.95);
@@ -186,7 +186,7 @@
             flex-shrink: 0;
         }
         .drop-zone {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(8px);
             border: 4px dashed rgba(255, 255, 255, 0.95);
             border-radius: 22px;
@@ -199,7 +199,7 @@
             transition: all 0.2s ease;
         }
         .drop-zone.highlight {
-            background: rgba(81, 207, 102, 0.85);
+            background: rgba(81, 207, 102, 0.9);
             border-color: #2B8A3E;
             transform: scale(1.05);
             box-shadow: 0 0 25px rgba(81, 207, 102, 0.9);
@@ -215,14 +215,14 @@
             font-size: 1.9rem;
         }
 
-        /* Màn hình Menu / Thắng / Chọn màn */
+        /* Màn hình Menu / Thắng / Chọn màn (Hồng Xanh Tươi Sáng) */
         .screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: linear-gradient(135deg, rgba(255, 101, 132, 0.92), rgba(78, 101, 255, 0.92));
+            background: linear-gradient(135deg, rgba(255, 101, 132, 0.95), rgba(78, 101, 255, 0.95));
             backdrop-filter: blur(15px);
             display: flex;
             flex-direction: column;
@@ -312,7 +312,7 @@
 </head>
 <body>
 
-    <!-- Họa tiết hoa văn và hình ngộ nghĩnh bay lơ lửng toàn cục -->
+    <!-- Hoa văn và hình ngộ nghĩnh bay lơ lửng -->
     <div class="bg-pattern">
         <div class="shape">🌟</div>
         <div class="shape">🦄</div>
@@ -329,9 +329,9 @@
     <div id="main-menu" class="screen">
         <h1>SMART KIDZ WORLD</h1>
         <p>Thế giới phân loại 3D sinh động cho bé!<br>108 Biểu tượng - 30 Cấp độ thử thách</p>
-        <button class="btn-3d" onclick="startGame()">CHƠI NGAY</button>
-        <button class="btn-3d btn-secondary" onclick="openLevelSelect()">CHỌN MÀN CHƠI</button>
-        <button class="btn-3d btn-audio" id="menu-audio-btn" onclick="toggleAudio()">🎶 Nhạc: TẮT</button>
+        <button class="btn-3d" type="button" onclick="startGame()">CHƠI NGAY</button>
+        <button class="btn-3d btn-secondary" type="button" onclick="openLevelSelect()">CHỌN MÀN CHƠI</button>
+        <button class="btn-3d btn-audio" id="menu-audio-btn" type="button" onclick="toggleAudio()">🎶 Nhạc: TẮT</button>
     </div>
 
     <!-- Màn hình Chọn Màn -->
@@ -339,20 +339,20 @@
         <h1>CHỌN CẤP ĐỘ</h1>
         <p>Chọn màn bạn muốn chinh phục:</p>
         <div class="level-grid" id="level-grid"></div>
-        <button class="btn-3d btn-secondary" onclick="backToMenu()">QUAY LẠI</button>
+        <button class="btn-3d btn-secondary" type="button" onclick="backToMenu()">QUAY LẠI</button>
     </div>
 
     <!-- Màn hình chiến thắng -->
     <div id="win-screen" class="screen hidden">
         <h1 id="win-title">XUẤT SẮC! 🎉</h1>
         <p id="win-text" style="font-size: 1.3rem; color: #FFF; margin-bottom: 25px;">Bạn đã vượt qua màn chơi!</p>
-        <button class="btn-3d" onclick="nextLevel()">TIẾP TỤC</button>
-        <button class="btn-3d btn-secondary" onclick="backToMenu()">VỀ MENU</button>
+        <button class="btn-3d" type="button" onclick="nextLevel()">TIẾP TỤC</button>
+        <button class="btn-3d btn-secondary" type="button" onclick="backToMenu()">VỀ MENU</button>
     </div>
 
     <!-- Header trong game -->
     <div class="header">
-        <button class="header-btn" onclick="backToMenu()">🏠 Menu</button>
+        <button class="header-btn" type="button" onclick="backToMenu()">🏠 Menu</button>
         <div class="stat-box" id="level-display">Màn: 1/30</div>
         <div class="stat-box" id="score-display">Điểm: 0</div>
     </div>
@@ -399,4 +399,47 @@
                 {en: "Dragon fruit", vi: "Thanh long", icon: "🍈"}, {en: "Kiwi", vi: "Kiwi", icon: "🥝"}, 
                 {en: "Cherry", vi: "Cherry", icon: "🍒"}, {en: "Lemon", vi: "Chanh", icon: "🍋"}, 
                 {en: "Pomegranate", vi: "Lựu", icon: "🍎"}, {en: "Papaya", vi: "Đu đủ", icon: "🍈"}, 
-                {en: "Coconut",
+                {en: "Coconut", vi: "Dừa", icon: "🥥"}, {en: "Melon", vi: "Dưa gang", icon: "🍈"}
+            ]
+        },
+        {
+            name: "Phương tiện", emoji: "🚗", items: [
+                {en: "Car", vi: "Xe hơi", icon: "🚗"}, {en: "Bicycle", vi: "Xe đạp", icon: "🚲"}, 
+                {en: "Airplane", vi: "Máy bay", icon: "✈️"}, {en: "Train", vi: "Tàu hỏa", icon: "🚆"}, 
+                {en: "Boat", vi: "Thuyền", icon: "⛵"}, {en: "Bus", vi: "Xe buýt", icon: "🚌"}, 
+                {en: "Helicopter", vi: "Trực thăng", icon: "🚁"}, {en: "Motorcycle", vi: "Xe máy", icon: "🏍️"}, 
+                {en: "Spaceship", vi: "Tàu vũ trụ", icon: "🚀"}, {en: "Fire truck", vi: "Xe cứu hỏa", icon: "🚒"}, 
+                {en: "Police car", vi: "Xe cảnh sát", icon: "🚓"}, {en: "Submarine", vi: "Tàu ngầm", icon: "🚢"}, 
+                {en: "Truck", vi: "Xe tải", icon: "🚚"}, {en: "Ambulance", vi: "Xe cứu thương", icon: "🚑"}, 
+                {en: "Scooter", vi: "Xe tay ga", icon: "🛵"}, {en: "Rocket", vi: "Tên lửa", icon: "🚀"}, 
+                {en: "Hot air balloon", vi: "Khinh khí cầu", icon: "🎈"}, {en: "Yacht", vi: "Du thuyền", icon: "🛥️"}
+            ]
+        },
+        {
+            name: "Đồ vật", emoji: "📚", items: [
+                {en: "Book", vi: "Sách", icon: "📚"}, {en: "Pencil", vi: "Bút chì", icon: "✏️"}, 
+                {en: "School bag", vi: "Cặp sách", icon: "🎒"}, {en: "Ruler", vi: "Thước kẻ", icon: "📏"}, 
+                {en: "Eraser", vi: "Cục tẩy", icon: "🧼"}, {en: "Scissors", vi: "Kéo", icon: "✂️"}, 
+                {en: "Crayon", vi: "Màu sáp", icon: "🖍️"}, {en: "Blackboard", vi: "Bảng đen", icon: "⬛"}, 
+                {en: "Pencil case", vi: "Hộp bút", icon: "📦"}, {en: "Clock", vi: "Đồng hồ", icon: "⏰"}, 
+                {en: "Chair", vi: "Ghế", icon: "🪑"}, {en: "Desk", vi: "Bàn học", icon: "💻"}, 
+                {en: "Lamp", vi: "Đèn bàn", icon: "💡"}, {en: "Fan", vi: "Quạt", icon: "🌀"}, 
+                {en: "Cup", vi: "Cốc nước", icon: "🥤"}, {en: "Bowl", vi: "Bát", icon: "🥣"}, 
+                {en: "Pillow", vi: "Gối", icon: "🛋️"}, {en: "Glasses", vi: "Kính mắt", icon: "👓"}
+            ]
+        },
+        {
+            name: "Thời tiết", emoji: "☀️", items: [
+                {en: "Sunny", vi: "Nắng", icon: "☀️"}, {en: "Rainy", vi: "Mưa", icon: "🌧️"}, 
+                {en: "Cloudy", vi: "Mây", icon: "☁️"}, {en: "Thunderstorm", vi: "Sấm chớp", icon: "⚡"}, 
+                {en: "Snowy", vi: "Tuyết", icon: "❄️"}, {en: "Rainbow", vi: "Cầu vồng", icon: "🌈"}, 
+                {en: "Windy", vi: "Gió", icon: "💨"}, {en: "Foggy", vi: "Sương mù", icon: "🌫️"}, 
+                {en: "Storm", vi: "Bão", icon: "🌀"}, {en: "Night stars", vi: "Trăng sao", icon: "🌙"}, 
+                {en: "Lightning", vi: "Tia chớp", icon: "⚡"}, {en: "Blizzard", vi: "Bão tuyết", icon: "🌨️"}, 
+                {en: "Tornado", vi: "Lốc xoáy", icon: "🌪️"}, {en: "Sun ray", vi: "Tia nắng", icon: "✨"}, 
+                {en: "Haze", vi: "Sương mờ", icon: "🌫️"}, {en: "Aurora", vi: "Cực quang", icon: "🌌"}, 
+                {en: "Drizzle", vi: "Mưa phùn", icon: "🌦️"}, {en: "Heatwave", vi: "Sóng nhiệt", icon: "🔥"}
+            ]
+        },
+        {
+            name: "Vũ trụ",
