@@ -13,8 +13,8 @@
             user-select: none;
         }
         body {
-            background: linear-gradient(135deg, #1a0b2e, #2e1a47, #4a154b);
-            color: #ffffff;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+            color: #2d3748;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -30,16 +30,17 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
-            background: rgba(255, 105, 180, 0.1);
+            background: rgba(255, 255, 255, 0.85);
             padding: 12px 20px;
             border-radius: 20px;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 105, 180, 0.2);
+            border: 2px solid #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.15);
         }
         .logo {
             font-size: 18px;
             font-weight: bold;
-            background: linear-gradient(45deg, #ff69b4, #00ffff);
+            background: linear-gradient(45deg, #ff416c, #4facfe);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -48,14 +49,14 @@
             gap: 10px;
         }
         .btn-small {
-            background: linear-gradient(45deg, #ff1493, #00ffff);
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
             border: none;
-            color: #1a0b2e;
+            color: #ffffff;
             padding: 6px 14px;
             border-radius: 15px;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
             transition: transform 0.1s;
         }
         .btn-small:active {
@@ -64,11 +65,11 @@
         .container {
             width: 100%;
             max-width: 500px;
-            background: rgba(255, 192, 203, 0.05);
+            background: rgba(255, 255, 255, 0.9);
             border-radius: 25px;
             padding: 25px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            border: 1px solid rgba(255, 105, 180, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 4px solid #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -77,14 +78,15 @@
         h1 {
             font-size: 26px;
             margin-bottom: 8px;
-            background: linear-gradient(45deg, #ff69b4, #00ffff);
+            background: linear-gradient(45deg, #ff416c, #4facfe);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .subtitle {
             font-size: 14px;
-            color: #ffb6c1;
+            color: #718096;
             margin-bottom: 25px;
+            font-weight: 600;
         }
         .levels-grid {
             display: grid;
@@ -96,8 +98,8 @@
             padding-right: 5px;
         }
         .level-card {
-            background: rgba(255, 105, 180, 0.1);
-            border: 2px solid rgba(0, 255, 255, 0.3);
+            background: linear-gradient(135deg, #fff0f3 0%, #e6f7ff 100%);
+            border: 2px solid #ffffff;
             border-radius: 16px;
             padding: 15px 10px;
             cursor: pointer;
@@ -107,20 +109,21 @@
             align-items: center;
             justify-content: center;
             min-height: 80px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
         .level-card:active {
             transform: scale(0.95);
-            background: rgba(0, 255, 255, 0.2);
+            background: #ffe3ec;
         }
         .level-num {
             font-size: 16px;
             font-weight: bold;
-            color: #00ffff;
+            color: #ff416c;
             margin-bottom: 4px;
         }
         .level-stars {
             font-size: 12px;
-            color: #ff69b4;
+            color: #f6e05e;
         }
         /* Game Play Screen */
         #game-screen {
@@ -135,58 +138,62 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 105, 180, 0.1);
+            background: rgba(255, 255, 255, 0.9);
             padding: 10px 20px;
             border-radius: 15px;
             margin-bottom: 20px;
             font-size: 16px;
             font-weight: bold;
-            border: 1px solid rgba(255, 105, 180, 0.2);
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            color: #4a5568;
         }
         .progress-bar-container {
             width: 100%;
-            background: rgba(255, 255, 255, 0.1);
-            height: 10px;
-            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            height: 12px;
+            border-radius: 6px;
             margin-bottom: 25px;
             overflow: hidden;
+            border: 2px solid #ffffff;
         }
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #ff1493, #00ffff);
+            background: linear-gradient(90deg, #ff758c, #4facfe);
             width: 0%;
             transition: width 0.3s ease;
+            border-radius: 4px;
         }
         .card-3d-container {
             width: 220px;
             height: 220px;
-            background: rgba(255, 105, 180, 0.12);
-            border: 3px solid #00ffff;
+            background: #ffffff;
+            border: 4px solid #ff7eb3;
             border-radius: 30px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.25);
             transition: transform 0.3s;
         }
         .item-emoji {
             font-size: 70px;
             margin-bottom: 10px;
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
         }
         .item-name {
             font-size: 20px;
             font-weight: bold;
-            background: rgba(0, 0, 0, 0.4);
-            color: #00ffff;
+            background: #fff0f3;
+            color: #ff416c;
             padding: 5px 15px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
-            border: 1px solid rgba(0, 255, 255, 0.3);
+            border: 1px solid #ffc2d1;
         }
         .audio-btn {
             background: none;
@@ -204,15 +211,23 @@
             flex: 1;
             padding: 20px 10px;
             border-radius: 20px;
-            background: rgba(0, 255, 255, 0.08);
-            border: 2px dashed #00ffff;
+            background: #ffffff;
+            border: 3px dashed #4facfe;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+        }
+        .zone:nth-child(1) {
+            border-color: #ff758c;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+        }
+        .zone:nth-child(2) {
+            border-color: #4facfe;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
         }
         .zone:active {
             transform: scale(0.95);
-            background: rgba(0, 255, 255, 0.25);
         }
         .zone-icon {
             font-size: 35px;
@@ -221,47 +236,50 @@
         .zone-title {
             font-size: 16px;
             font-weight: bold;
-            color: #ff69b4;
+            color: #4a5568;
         }
         /* Modal Popup */
         .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
             justify-content: center;
             align-items: center;
             z-index: 100;
         }
         .modal-content {
-            background: #2e1a47;
+            background: #ffffff;
             padding: 30px;
             border-radius: 25px;
             text-align: center;
             max-width: 350px;
             width: 90%;
-            border: 2px solid #ff69b4;
-            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.4);
+            border: 4px solid #ff7eb3;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
         }
         .modal-title {
             font-size: 24px;
             margin-bottom: 15px;
-            color: #00ffff;
+            color: #ff416c;
+            font-weight: bold;
         }
         .modal-text {
             font-size: 16px;
             margin-bottom: 25px;
-            color: #ffb6c1;
+            color: #718096;
         }
         .modal-btn {
-            background: linear-gradient(45deg, #ff1493, #00ffff);
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
             border: none;
-            color: #1a0b2e;
+            color: #ffffff;
             padding: 12px 30px;
             font-size: 16px;
             font-weight: bold;
             border-radius: 20px;
             cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 117, 140, 0.4);
         }
     </style>
 </head>
@@ -296,164 +314,3 @@
         </div>
 
         <div class="card-3d-container" id="gameCard">
-            <div class="item-emoji" id="itemEmoji">🍌</div>
-            <div class="item-name">
-                <span id="itemName">Banana</span>
-                <button class="audio-btn" onclick="speakCurrentWord()">🔊</button>
-            </div>
-        </div>
-
-        <div class="drop-zones">
-            <div class="zone" id="zoneA" onclick="handleChoice(0)">
-                <div class="zone-icon" id="iconA">🐶</div>
-                <div class="zone-title" id="titleA">Động Vật</div>
-            </div>
-            <div class="zone" id="zoneB" onclick="handleChoice(1)">
-                <div class="zone-icon" id="iconB">🍎</div>
-                <div class="zone-title" id="titleB">Trái Cây</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- WIN/LOSE MODAL -->
-    <div class="modal" id="resultModal">
-        <div class="modal-content">
-            <div class="modal-title" id="modalTitle">Hoàn Thành!</div>
-            <div class="modal-text" id="modalText">Bạn đã xuất sắc vượt qua màn chơi này!</div>
-            <button class="modal-btn" onclick="closeModal()">Tiếp tục</button>
-        </div>
-    </div>
-
-    <script>
-        const categoriesData = [
-            { name: "Động Vật & Trái Cây", cat1: "Động Vật", icon1: "🐶", cat2: "Trái Cây", icon2: "🍎", items: [
-                {name: "Dog", emoji: "🐶", type: 0}, {name: "Cat", emoji: "🐱", type: 0}, {name: "Banana", emoji: "🍌", type: 1}, {name: "Apple", emoji: "🍎", type: 1},
-                {name: "Lion", emoji: "🦁", type: 0}, {name: "Orange", emoji: "🍊", type: 1}, {name: "Monkey", emoji: "🐵", type: 0}, {name: "Grape", emoji: "🍇", type: 1}
-            ]},
-            { name: "Xe Cộ & Đồ Dùng", cat1: "Xe Cộ", icon1: "🚗", cat2: "Đồ Dùng", icon2: "📚", items: [
-                {name: "Car", emoji: "🚗", type: 0}, {name: "Book", emoji: "📚", type: 1}, {name: "Bus", emoji: "🚌", type: 0}, {name: "Pen", emoji: "🖊️", type: 1},
-                {name: "Bike", emoji: "🚲", type: 0}, {name: "Bag", emoji: "🎒", type: 1}, {name: "Train", emoji: "🚆", type: 0}, {name: "Ruler", emoji: "📏", type: 1}
-            ]},
-            { name: "Thức Ăn & Đồ Uống", cat1: "Đồ Ăn", icon1: "🍕", cat2: "Đồ Uống", icon2: "🥤", items: [
-                {name: "Pizza", emoji: "🍕", type: 0}, {name: "Juice", emoji: "🥤", type: 1}, {name: "Burger", emoji: "🍔", type: 0}, {name: "Milk", emoji: "🥛", type: 1},
-                {name: "Cake", emoji: "🎂", type: 0}, {name: "Water", emoji: "💧", type: 1}, {name: "Bread", emoji: "🍞", type: 0}, {name: "Tea", emoji: "🍵", type: 1}
-            ]}
-        ];
-
-        let currentLevel = 1;
-        let score = 0;
-        let lives = 3;
-        let currentItemIndex = 0;
-        let currentPool = [];
-        let soundOn = true;
-
-        // Khởi tạo 30 màn chơi
-        const grid = document.getElementById("levelsGrid");
-        for (let i = 1; i <= 30; i++) {
-            const card = document.createElement("div");
-            card.className = "level-card";
-            card.innerHTML = `
-                <div class="level-num">Lv ${i}</div>
-                <div class="level-stars">⭐</div>
-            `;
-            card.onclick = () => startLevel(i);
-            grid.appendChild(card);
-        }
-
-        function toggleSound() {
-            soundOn = !soundOn;
-            document.getElementById("sound-toggle").innerText = soundOn ? "Nhạc: BẬT" : "Nhạc: TẮT";
-        }
-
-        function goHome() {
-            document.getElementById("game-screen").style.display = "none";
-            document.getElementById("level-screen").style.display = "flex";
-            document.getElementById("resultModal").style.display = "none";
-        }
-
-        function startLevel(levelNum) {
-            currentLevel = levelNum;
-            score = 0;
-            lives = 3;
-            currentItemIndex = 0;
-            
-            const template = categoriesData[(levelNum - 1) % categoriesData.length];
-            currentPool = [...template.items].sort(() => Math.random() - 0.5);
-
-            document.getElementById("level-screen").style.display = "none";
-            document.getElementById("game-screen").style.display = "flex";
-            document.getElementById("level-indicator").innerText = `Level ${levelNum}`;
-            document.getElementById("titleA").innerText = template.cat1;
-            document.getElementById("iconA").innerText = template.icon1;
-            document.getElementById("titleB").innerText = template.cat2;
-            document.getElementById("iconB").innerText = template.icon2;
-
-            updateStats();
-            loadNextItem();
-        }
-
-        function loadNextItem() {
-            if (currentItemIndex >= currentPool.length) {
-                showModal("Chiến Thắng!", `Tuyệt vời! Bạn đã hoàn thành Level ${currentLevel} xuất sắc!`, true);
-                return;
-            }
-            const item = currentPool[currentItemIndex];
-            document.getElementById("itemEmoji").innerText = item.emoji;
-            document.getElementById("itemName").innerText = item.name;
-            speakWord(item.name);
-            updateProgress();
-        }
-
-        function handleChoice(chosenType) {
-            const item = currentPool[currentItemIndex];
-            if (item.type === chosenType) {
-                score += 10;
-                currentItemIndex++;
-                updateStats();
-                loadNextItem();
-            } else {
-                lives--;
-                updateStats();
-                if (lives <= 0) {
-                    showModal("Thử Lại Nhé!", "Bạn đã hết trái tim. Hãy thử lại màn chơi này nhé!", false);
-                }
-            }
-        }
-
-        function updateStats() {
-            document.getElementById("score-val").innerText = score;
-            document.getElementById("lives-val").innerText = "❤️".repeat(lives);
-        }
-
-        function updateProgress() {
-            const pct = (currentItemIndex / currentPool.length) * 100;
-            document.getElementById("progressFill").style.width = pct + "%";
-        }
-
-        function speakWord(word) {
-            if (!soundOn) return;
-            if ('speechSynthesis' in window) {
-                const utterance = new SpeechSynthesisUtterance(word);
-                utterance.lang = 'en-US';
-                window.speechSynthesis.speak(utterance);
-            }
-        }
-
-        function speakCurrentWord() {
-            const word = document.getElementById("itemName").innerText;
-            speakWord(word);
-        }
-
-        function showModal(title, text, isWin) {
-            document.getElementById("modalTitle").innerText = title;
-            document.getElementById("modalText").innerText = text;
-            document.getElementById("resultModal").style.display = "flex";
-        }
-
-        function closeModal() {
-            document.getElementById("resultModal").style.display = "none";
-            goHome();
-        }
-    </script>
-</body>
-</html>
