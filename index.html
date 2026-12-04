@@ -10,7 +10,6 @@
             box-sizing: border-box;
             user-select: none;
             -webkit-user-select: none;
-            touch-action: manipulation;
         }
         html, body {
             margin: 0;
@@ -34,7 +33,7 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Họa tiết hoa văn sinh động phủ khắp nơi */
+        /* Họa tiết hoa văn sinh động */
         .bg-pattern {
             position: absolute;
             top: 0;
@@ -48,7 +47,7 @@
         .shape {
             position: absolute;
             font-size: 2.8rem;
-            opacity: 0.65;
+            opacity: 0.7;
             animation: floatShape 5s ease-in-out infinite;
             filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
         }
@@ -84,13 +83,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
             padding: 8px 16px;
             border-radius: 20px;
             border: 3px solid rgba(255, 255, 255, 0.95);
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
             flex-shrink: 0;
+            z-index: 10;
         }
         .stat-box {
             font-family: 'Fredoka', cursive;
@@ -108,6 +108,7 @@
             font-size: 0.95rem;
             cursor: pointer;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            pointer-events: auto;
         }
 
         /* Thanh thời gian chạy */
@@ -156,13 +157,8 @@
             border: 5px solid #FFFFFF;
             cursor: pointer;
             position: absolute;
-            z-index: 10;
-            will-change: transform;
-            animation: pulseItem 2s ease-in-out infinite;
-        }
-        @keyframes pulseItem {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.04); }
+            z-index: 20;
+            touch-action: none;
         }
         .draggable-item .emoji {
             font-size: 3.5rem;
@@ -184,6 +180,7 @@
             width: 100%;
             margin-bottom: 10px;
             flex-shrink: 0;
+            z-index: 10;
         }
         .drop-zone {
             background: rgba(255, 255, 255, 0.85);
@@ -215,7 +212,7 @@
             font-size: 1.9rem;
         }
 
-        /* Màn hình Menu / Thắng / Chọn màn (Hồng Xanh Tươi Sáng) */
+        /* Màn hình Menu / Thắng / Chọn màn */
         .screen {
             position: fixed;
             top: 0;
@@ -228,7 +225,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            z-index: 1000;
+            z-index: 100;
             padding: 20px;
             text-align: center;
         }
@@ -257,6 +254,7 @@
             cursor: pointer;
             transition: all 0.1s ease;
             margin: 10px;
+            pointer-events: auto;
         }
         .btn-3d:active {
             transform: translateY(6px);
@@ -302,6 +300,7 @@
             cursor: pointer;
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
             transition: transform 0.1s;
+            pointer-events: auto;
         }
         .level-btn:active {
             transform: scale(0.9);
@@ -312,7 +311,6 @@
 </head>
 <body>
 
-    <!-- Hoa văn và hình ngộ nghĩnh bay lơ lửng -->
     <div class="bg-pattern">
         <div class="shape">🌟</div>
         <div class="shape">🦄</div>
@@ -442,4 +440,314 @@
             ]
         },
         {
-            name: "Vũ trụ",
+            name: "Vũ trụ", emoji: "🚀", items: [
+                {en: "Sun", vi: "Mặt trời", icon: "🌞"}, {en: "Moon", vi: "Mặt trăng", icon: "🌕"}, 
+                {en: "Star", vi: "Ngôi sao", icon: "⭐"}, {en: "Rocket", vi: "Tên lửa", icon: "🚀"}, 
+                {en: "Planet", vi: "Hành tinh", icon: "🪐"}, {en: "Astronaut", vi: "Phi hành gia", icon: "👨‍🚀"}, 
+                {en: "Telescope", vi: "Kính thiên văn", icon: "🔭"}, {en: "Meteor", vi: "Thiên thạch", icon: "☄️"}, 
+                {en: "Space station", vi: "Trạm không gian", icon: "🛰️"}, {en: "UFO", vi: "Đĩa bay", icon: "🛸"}, 
+                {en: "Black hole", vi: "Hố đen", icon: "🕳️"}, {en: "Galaxy", vi: "Ngân hà", icon: "🌌"}, 
+                {en: "Comet", vi: "Sao chổi", icon: "☄️"}, {en: "Satellite", vi: "Vệ tinh", icon: "📡"}, 
+                {en: "Alien", vi: "Người ngoài hành tinh", icon: "👽"}, {en: "Mars", vi: "Sao Hỏa", icon: "🔴"}, 
+                {en: "Earth", vi: "Trái Đất", icon: "🌍"}, {en: "Supernova", vi: "Siêu tân tinh", icon: "💥"}
+            ]
+        }
+    ];
+
+    let currentLevel = parseInt(localStorage.getItem('smart_kidz_level')) || 1;
+    let score = parseInt(localStorage.getItem('smart_kidz_score')) || 0;
+    let currentItem = null;
+    let currentCategoryIndex = 0;
+    
+    let timeLeft = 100;
+    let timerInterval = null;
+    const maxTime = 100;
+
+    let audioCtx = null;
+    let bgmInterval = null;
+    let isAudioOn = false;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    function toggleAudio() {
+        initAudio();
+        isAudioOn = !isAudioOn;
+        let btn = document.getElementById('menu-audio-btn');
+        if (isAudioOn) {
+            btn.innerText = "🎶 Nhạc: BẬT";
+            startBGM();
+        } else {
+            btn.innerText = "🎶 Nhạc: TẮT";
+            stopBGM();
+        }
+    }
+
+    function playNote(frequency, duration, type = 'sine') {
+        if (!audioCtx || !isAudioOn) return;
+        try {
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.value = frequency;
+            
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        } catch(e) {}
+    }
+
+    function startBGM() {
+        if (!isAudioOn) return;
+        if (bgmInterval) clearInterval(bgmInterval);
+        const notes = [261.63, 293.66, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66];
+        let index = 0;
+        bgmInterval = setInterval(() => {
+            if (isAudioOn) {
+                playNote(notes[index], 0.25, 'triangle');
+                index = (index + 1) % notes.length;
+            }
+        }, 300);
+    }
+
+    function stopBGM() {
+        if (bgmInterval) {
+            clearInterval(bgmInterval);
+            bgmInterval = null;
+        }
+    }
+
+    function playSuccessSound() {
+        if (!isAudioOn) return;
+        setTimeout(() => playNote(523.25, 0.12), 0);
+        setTimeout(() => playNote(659.25, 0.12), 120);
+        setTimeout(() => playNote(783.99, 0.25), 240);
+    }
+
+    function speakEnglish(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            let utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    window.onload = function() {
+        document.getElementById('main-menu').classList.remove('hidden');
+        document.getElementById('win-screen').classList.add('hidden');
+        document.getElementById('level-select-screen').classList.add('hidden');
+    };
+
+    function startGame() {
+        initAudio();
+        if (isAudioOn) startBGM();
+        document.getElementById('main-menu').classList.add('hidden');
+        document.getElementById('win-screen').classList.add('hidden');
+        document.getElementById('level-select-screen').classList.add('hidden');
+        loadLevel();
+    }
+
+    function backToMenu() {
+        clearInterval(timerInterval);
+        stopBGM();
+        document.getElementById('win-screen').classList.add('hidden');
+        document.getElementById('level-select-screen').classList.add('hidden');
+        document.getElementById('main-menu').classList.remove('hidden');
+    }
+
+    function openLevelSelect() {
+        initAudio();
+        document.getElementById('main-menu').classList.add('hidden');
+        let grid = document.getElementById('level-grid');
+        grid.innerHTML = '';
+        
+        for (let i = 1; i <= 30; i++) {
+            let btn = document.createElement('button');
+            btn.className = 'level-btn';
+            btn.type = 'button';
+            btn.innerText = i;
+            btn.onclick = () => {
+                currentLevel = i;
+                document.getElementById('level-select-screen').classList.add('hidden');
+                if (isAudioOn) startBGM();
+                loadLevel();
+            };
+            grid.appendChild(btn);
+        }
+        document.getElementById('level-select-screen').classList.remove('hidden');
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timeLeft = maxTime;
+        const timerBar = document.getElementById('timer-bar');
+        timerBar.style.width = '100%';
+
+        timerInterval = setInterval(() => {
+            timeLeft -= 1;
+            let percent = (timeLeft / maxTime) * 100;
+            timerBar.style.width = percent + '%';
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                loadLevel();
+            }
+        }, 100);
+    }
+
+    function loadLevel() {
+        clearInterval(timerInterval);
+        document.getElementById('level-display').innerText = `Màn: ${currentLevel}/30`;
+        document.getElementById('score-display').innerText = `Điểm: ${score}`;
+
+        localStorage.setItem('smart_kidz_level', currentLevel);
+        localStorage.setItem('smart_kidz_score', score);
+
+        currentCategoryIndex = Math.floor(Math.random() * categoriesData.length);
+        let correctCat = categoriesData[currentCategoryIndex];
+        
+        let randomItemIndex = Math.floor(Math.random() * correctCat.items.length);
+        currentItem = correctCat.items[randomItemIndex];
+        currentItem.categoryName = correctCat.name;
+
+        document.getElementById('item-emoji').innerText = currentItem.icon;
+        document.getElementById('item-label').innerText = currentItem.en;
+
+        speakEnglish(currentItem.en);
+
+        let wrongCats = categoriesData.filter((_, idx) => idx !== currentCategoryIndex);
+        let wrongCat = wrongCats[Math.floor(Math.random() * wrongCats.length)];
+        
+        let zones = [correctCat, wrongCat].sort(() => Math.random() - 0.5);
+        
+        let zonesContainer = document.getElementById('zones-container');
+        zonesContainer.innerHTML = '';
+
+        zones.forEach(cat => {
+            let zoneDiv = document.createElement('div');
+            zoneDiv.className = 'drop-zone';
+            zoneDiv.dataset.cat = cat.name;
+            zoneDiv.innerHTML = `
+                <div class="zone-emoji">${cat.emoji}</div>
+                <span>${cat.name}</span>
+            `;
+            zonesContainer.appendChild(zoneDiv);
+        });
+
+        setupDragAndDrop();
+        startTimer();
+    }
+
+    function setupDragAndDrop() {
+        const dragItem = document.getElementById('drag-item');
+        let isDragging = false;
+        let startX = 0, startY = 0;
+        let currentX = 0, currentY = 0;
+
+        currentX = 0;
+        currentY = 0;
+        dragItem.style.transform = `translate(0px, 0px)`;
+
+        function dragStart(e) {
+            initAudio();
+            isDragging = true;
+            let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            startX = clientX - currentX;
+            startY = clientY - currentY;
+            
+            speakEnglish(currentItem.en);
+            e.stopPropagation();
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+            let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            currentX = clientX - startX;
+            currentY = clientY - startY;
+
+            dragItem.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+            const zones = document.querySelectorAll('.drop-zone');
+            const itemRect = dragItem.getBoundingClientRect();
+            
+            zones.forEach(zone => {
+                const rect = zone.getBoundingClientRect();
+                if (itemRect.left < rect.right && itemRect.right > rect.left &&
+                    itemRect.top < rect.bottom && itemRect.bottom > rect.top) {
+                    zone.classList.add('highlight');
+                } else {
+                    zone.classList.remove('highlight');
+                }
+            });
+        }
+
+        function dragEnd(e) {
+            if (!isDragging) return;
+            isDragging = false;
+
+            const zones = document.querySelectorAll('.drop-zone');
+            let droppedOnZone = null;
+            const itemRect = dragItem.getBoundingClientRect();
+
+            zones.forEach(zone => {
+                zone.classList.remove('highlight');
+                const rect = zone.getBoundingClientRect();
+                if (itemRect.left < rect.right && itemRect.right > rect.left &&
+                    itemRect.top < rect.bottom && itemRect.bottom > rect.top) {
+                    droppedOnZone = zone.dataset.cat;
+                }
+            });
+
+            if (droppedOnZone === currentItem.categoryName) {
+                clearInterval(timerInterval);
+                playSuccessSound();
+                score += 10;
+                if (currentLevel >= 30) {
+                    document.getElementById('win-text').innerText = `Tuyệt vời! Bạn đã hoàn thành toàn bộ 30 cấp độ với ${score} điểm!`;
+                    document.getElementById('win-screen').classList.remove('hidden');
+                } else {
+                    currentLevel++;
+                    loadLevel();
+                }
+            } else {
+                currentX = 0;
+                currentY = 0;
+                dragItem.style.transform = `translate(0px, 0px)`;
+            }
+        }
+
+        dragItem.onmousedown = dragStart;
+        document.onmousemove = drag;
+        document.onmouseup = dragEnd;
+
+        dragItem.ontouchstart = dragStart;
+        document.ontouchmove = drag;
+        document.ontouchend = dragEnd;
+    }
+
+    function nextLevel() {
+        document.getElementById('win-screen').classList.add('hidden');
+        loadLevel();
+    }
+</script>
+
+</body>
+</html>
