@@ -1,20 +1,18 @@
 {
-  "id": "/Game-smart-kidz-world/",
+  "id": "./",
   "name": "Smart Kidz World: Phân Loại Siêu Tốc 3D",
   "short_name": "Smart Kidz",
-  "description": "Trò chơi học từ vựng tiếng Anh 3D vui nhộn dành cho trẻ em với 30 màn chơi phân loại hấp dẫn.",
-  "start_url": "https://hoangson179vnpt-hue.github.io/Game-smart-kidz-world/index.html",
-  "scope": "https://hoangson179vnpt-hue.github.io/Game-smart-kidz-world/",
+  "description": "Trò chơi học từ vựng tiếng Anh vui nhộn dành cho trẻ em với 30 màn chơi phân loại hấp dẫn.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#581c87",
+  "background_color": "#ffe4f1",
+  "theme_color": "#ec4899",
   "icons": [
-    {
-      "src": "https://hoangson179vnpt-hue.github.io/Game-smart-kidz-world/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
