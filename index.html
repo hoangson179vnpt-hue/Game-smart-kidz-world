@@ -257,7 +257,7 @@ header > span:first-child { text-shadow: 0 2px 0 #fff, 0 0 12px rgba(236,72,153,
   <div id="menu-screen">
     <div class="menu-top"><span class="star-pill" id="total-stars">⭐ 0/90</span></div>
     <div class="title-row"><span class="title-em">🌈</span><div class="menu-title">CHỌN MÀN CHƠI</div><span class="title-em">🌈</span></div>
-    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 6</span></div>
+    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 7</span></div>
     <div class="voice-note" id="voice-note-menu"></div>
     <div class="voice-test"><button class="btn-voice" id="btn-voice-test" type="button">🔈 Thử giọng đọc</button><span id="voice-diag"></span></div>
     <div class="level-grid" id="level-grid"></div>
@@ -471,13 +471,13 @@ function initVoice() {
   setTimeout(pickVoice, 500); setTimeout(pickVoice, 1500); // một số máy nạp giọng đọc chậm
 }
 // Tải sẵn giọng đọc của các từ sắp tới để phát ngay, không bị trễ
-const audioCache = {};
+const warmed = {};
 function ttsUrl(text) { return 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(text); }
 function prefetchWords(list) {
   if (!Sfx.isSoundOn()) return;
   list.forEach(t => {
-    if (audioCache[t]) return;
-    try { const a = new Audio(); a.preload = 'auto'; a.src = ttsUrl(t); audioCache[t] = a; } catch (e) {}
+    if (warmed[t]) return;
+    warmed[t] = new Audio(); warmed[t].preload = 'auto'; warmed[t].src = ttsUrl(t);
   });
 }
 function stopAudio() {
@@ -513,28 +513,27 @@ function speakSynth(text, seq, end) {
 
 function say(text, onEnd) {
   const seq = ++speakSeq, t0 = Date.now();
-  let ended = false, fell = false;
+  let ended = false, fell = false, started = false;
   const end = () => { if (!ended) { ended = true; if (onEnd) onEnd(); } };
   stopAudio();
   if (HAS_TTS) { try { window.speechSynthesis.cancel(); } catch (e) {} }
   Sfx.duck(Math.max(900, text.length * 110));
   const fallback = () => {
-    if (fell) return; fell = true;
+    if (fell || started) return; fell = true;
     if (seq !== speakSeq) { end(); return; }
     speakSynth(text, seq, end);
   };
   try {
-    const a = audioCache[text] || new Audio(ttsUrl(text));
-    audioCache[text] = a;
-    try { a.currentTime = 0; } catch (e) {}
+    // Mỗi lần đọc dùng một thẻ Audio mới (đã tải sẵn trong bộ nhớ trình duyệt nên phát gần như tức thì)
+    const a = new Audio(ttsUrl(text));
     activeAudio = a;
-    a.onplaying = () => { if (fell) { try { a.pause(); } catch (e) {} return; } voiceOk('Google'); };
+    a.onplaying = () => { if (fell) { try { a.pause(); } catch (e) {} return; } started = true; voiceOk('Google'); };
     a.onended = end;
-    a.onerror = () => { delete audioCache[text]; fallback(); };
+    a.onerror = fallback;
     const pr = a.play();
-    if (pr && typeof pr.catch === 'function') pr.catch(fallback);
+    if (pr && typeof pr.catch === 'function') pr.catch(() => { if (seq === speakSeq) fallback(); });
   } catch (e) { fallback(); }
-  setTimeout(() => { if (seq === speakSeq && lastStartAt < t0) fallback(); }, 3000);       // mạng chậm: chuyển sang giọng máy
+  setTimeout(() => { if (seq === speakSeq && !started) fallback(); }, 1200);              // Google chậm: chuyển sang giọng máy ngay
   setTimeout(() => { if (seq === speakSeq && lastStartAt < t0 && !voiceProblem) voiceFail(); }, 6000);
 }
 function speakEnglish(text) {

@@ -1,5 +1,5 @@
 // Tăng số phiên bản khi muốn ép máy người chơi tải lại toàn bộ file mới
-const CACHE_NAME = 'smart-kidz-v6';
+const CACHE_NAME = 'smart-kidz-v7';
 const assetsToCache = [
   './',
   './index.html',
