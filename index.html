@@ -252,6 +252,12 @@ header > span:first-child { text-shadow: 0 2px 0 #fff, 0 0 12px rgba(236,72,153,
   box-shadow: 0 5px 0 #0284c7; text-shadow: 0 1px 2px rgba(0,0,0,.2);
 }
 .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #0284c7; }
+/* Khung ứng dụng luôn đúng bằng phần màn hình đang nhìn thấy (JS cập nhật --app-h), nên không bao giờ bị trượt hay che mất ô phía dưới */
+html, body { height: var(--app-h, 100dvh); }
+body { min-height: 0; overflow: hidden; overscroll-behavior: none; }
+.container { min-height: 0; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+#menu-screen { min-height: 0; }
+.level-grid { flex: 1; min-height: 0; max-height: none; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -274,7 +280,7 @@ header > span:first-child { text-shadow: 0 2px 0 #fff, 0 0 12px rgba(236,72,153,
   <div id="menu-screen">
     <div class="menu-top"><span class="star-pill" id="total-stars">⭐ 0/90</span></div>
     <div class="title-row"><span class="title-em">🌈</span><div class="menu-title">CHỌN MÀN CHƠI</div><span class="title-em">🌈</span></div>
-    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 8</span></div>
+    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 9</span></div>
     <div class="voice-note" id="voice-note-menu"></div>
     <div class="voice-test"><button class="btn-voice" id="btn-voice-test" type="button">🔈 Thử giọng đọc</button><span id="voice-diag"></span></div>
     <div class="level-grid" id="level-grid"></div>
@@ -309,6 +315,17 @@ header > span:first-child { text-shadow: 0 2px 0 #fff, 0 0 12px rgba(236,72,153,
 const $ = id => document.getElementById(id);
 function load(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
 function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+/* ---------- Chiều cao màn hình thật (trừ thanh địa chỉ và thanh điều hướng của trình duyệt) ---------- */
+function setAppHeight() {
+  const h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+  document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+  window.scrollTo(0, 0);
+}
+setAppHeight();
+window.addEventListener('resize', setAppHeight);
+window.addEventListener('orientationchange', () => setTimeout(setAppHeight, 200));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', setAppHeight);
 
 /* ---------- Dữ liệu ---------- */
 const CATEGORIES_DATA = {
