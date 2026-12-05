@@ -788,9 +788,10 @@ function handleCorrect(card, basket) {
   if (card) card.classList.add('ok');
   const id = runId, next = () => { if (id === runId) nextItem(); };
   if (!basket) { Sfx.boom(); setTimeout(next, 450); return; }
-  // Tiếng "ting", rồi đọc tên ô bằng tiếng Anh (Fruits, Animals...), đọc xong mới ra vật phẩm mới
+  // Tiếng "ting" rồi sang vật mới ngay (không đọc thêm tên ô nữa, tránh bị dư tiếng)
+  stopSpeech();
   Sfx.correct();
-  setTimeout(() => { if (id === runId) speakThen(CATEGORIES_DATA[basket.dataset.cat].en, next); }, 120);
+  setTimeout(next, 600);
 }
 function handleMistake(card) {
   clearInterval(gameTimer);
