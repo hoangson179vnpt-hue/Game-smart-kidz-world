@@ -25,6 +25,23 @@
   --white: #ffffff;
 }
 * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html { overscroll-behavior: none; }
+body.playing { height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+body.playing .container { min-height: 0; padding-block: 8px; }
+body.playing .play-area { min-height: 140px; margin-bottom: 6px; }
+body.playing .basket { min-height: 78px; padding: 6px 6px; }
+body.playing #game-screen { min-height: 0; }
+@media (max-height: 680px) {
+  body.playing .hint { display: none; }
+  body.playing header { padding-top: 4px; padding-bottom: 12px; justify-content: center; }
+  body.playing header > span:first-child { display: none; }
+  body.playing .btn-header { min-height: 30px; padding: 3px 10px; }
+  body.playing .game-hud { margin-bottom: 6px; padding: 6px 10px; }
+  body.playing .timer-bar-bg { margin-bottom: 6px; }
+  body.playing .basket { min-height: 62px; padding: 4px; }
+  body.playing .b-emoji { font-size: 24px; }
+  body.playing .bomb-zone { padding: 7px; margin-bottom: 6px; }
+}
 body {
   margin: 0;
   background-color: #ffe4f1;
@@ -257,7 +274,7 @@ header > span:first-child { text-shadow: 0 2px 0 #fff, 0 0 12px rgba(236,72,153,
   <div id="menu-screen">
     <div class="menu-top"><span class="star-pill" id="total-stars">⭐ 0/90</span></div>
     <div class="title-row"><span class="title-em">🌈</span><div class="menu-title">CHỌN MÀN CHƠI</div><span class="title-em">🌈</span></div>
-    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 7</span></div>
+    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 8</span></div>
     <div class="voice-note" id="voice-note-menu"></div>
     <div class="voice-test"><button class="btn-voice" id="btn-voice-test" type="button">🔈 Thử giọng đọc</button><span id="voice-diag"></span></div>
     <div class="level-grid" id="level-grid"></div>
@@ -317,17 +334,38 @@ const Sfx = (() => {
   let ctx = null, musicGain = null, fxGain = null, noiseBuf = null, musicTimer = null, step = 0, nextTime = 0, duckT = null;
   let musicOn = load('bgm_on', '1') === '1';
   let soundOn = load('sfx_on', '1') === '1';
-  const MELODY = [659.25,783.99,880,783.99, 659.25,587.33,523.25,0, 587.33,659.25,783.99,659.25, 587.33,523.25,587.33,0,
-                  659.25,783.99,880,1046.5, 880,783.99,659.25,0, 587.33,659.25,587.33,523.25, 587.33,0,523.25,0];
-  const BASS = [130.81, 110, 174.61, 196];
-
+  // Nhạc hộp (music box) nhẹ nhàng, 8 ô nhịp: C - Am - F - G - C - Em - F - G, có hợp âm nền, rải âm, giai điệu và tiếng lắc nhẹ
+  const STEP = 0.3; // một nốt móc = 0,3 giây (khoảng 100 nhịp/phút)
+  const CH = {
+    C:  [261.63, 329.63, 392.00], Am: [220.00, 261.63, 329.63], F: [174.61, 220.00, 261.63],
+    G:  [196.00, 246.94, 293.66], Em: [164.81, 196.00, 246.94]
+  };
+  const PROG = ['C', 'Am', 'F', 'G', 'C', 'Em', 'F', 'G'];
+  const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46, G5 = 783.99, A5 = 880, B4 = 493.88;
+  const TUNE = [ // [vị trí nốt móc, cao độ, độ dài tính theo nốt móc]
+    [[0,E5,2],[2,G5,1],[3,E5,1],[4,D5,2],[6,C5,2]],
+    [[0,C5,2],[2,E5,2],[4,A5,2],[6,G5,2]],
+    [[0,A5,2],[2,G5,2],[4,F5,2],[6,E5,2]],
+    [[0,D5,3],[3,E5,1],[4,D5,2],[6,B4,2]],
+    [[0,G5,2],[2,E5,2],[4,C5,2],[6,E5,2]],
+    [[0,G5,2],[2,E5,1],[3,G5,1],[4,E5,4]],
+    [[0,F5,2],[2,A5,2],[4,G5,2],[6,F5,2]],
+    [[0,D5,2],[2,G5,2],[4,F5,2],[6,D5,2]]
+  ];
+  const ARP = [0, 1, 2, 1, 2, 1, 2, 1];
+  let musicBus = null;
   function ensure() {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       try {
         ctx = new AC();
-        musicGain = ctx.createGain(); musicGain.gain.value = 0.05; musicGain.connect(ctx.destination);
+        musicGain = ctx.createGain(); musicGain.gain.value = 0.06; musicGain.connect(ctx.destination);
+        // Âm vang nhẹ cho nhạc nền (lặp lại tiếng vọng mờ dần)
+        musicBus = ctx.createGain(); musicBus.connect(musicGain);
+        const dl = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
+        dl.delayTime.value = 0.36; fb.gain.value = 0.3; wet.gain.value = 0.3;
+        musicBus.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(musicGain);
         fxGain = ctx.createGain(); fxGain.gain.value = soundOn ? 0.5 : 0; fxGain.connect(ctx.destination);
       } catch (e) { ctx = null; return false; }
     }
@@ -351,13 +389,37 @@ const Sfx = (() => {
     }
     return noiseBuf;
   }
+  function bell(freq, t, dur, vol) { // tiếng hộp nhạc: nốt chính + họa âm bậc 2 tắt nhanh
+    tone(freq, t, dur, 'sine', vol, musicBus);
+    tone(freq * 2, t, dur * 0.5, 'sine', vol * 0.22, musicBus);
+  }
+  function pad(freq, t, dur, vol) { // nền êm, vào chậm
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.5);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(musicBus);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function shaker(t) {
+    const src = ctx.createBufferSource(); src.buffer = noise();
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6500;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    src.connect(hp); hp.connect(g); g.connect(musicBus);
+    src.start(t, Math.random() * 0.5); src.stop(t + 0.1);
+  }
   function schedule() {
-    while (nextTime < ctx.currentTime + 0.4) {
-      const f = MELODY[step];
-      if (f) tone(f, nextTime, 0.22, 'triangle', 0.9, musicGain);
-      if (step % 8 === 0) tone(BASS[(step / 8) | 0], nextTime, 1.8, 'sine', 0.9, musicGain);
-      nextTime += 0.25;
-      step = (step + 1) % MELODY.length;
+    while (nextTime < ctx.currentTime + 0.5) {
+      const bar = (step >> 3) % PROG.length, pos = step % 8, chord = CH[PROG[bar]];
+      if (pos === 0) { chord.forEach(f => pad(f, nextTime, STEP * 8 + 0.3, 0.22)); }
+      if (pos === 0 || pos === 4) bell(chord[0] / 2, nextTime, 1.1, pos === 0 ? 0.55 : 0.4);
+      bell(chord[ARP[pos]] * 2, nextTime, 0.5, 0.26);
+      TUNE[bar].forEach(n => { if (n[0] === pos) bell(n[1], nextTime, n[2] * STEP * 1.25, 0.5); });
+      if (pos % 2 === 1) shaker(nextTime);
+      nextTime += STEP;
+      step = (step + 1) % (PROG.length * 8);
     }
   }
   function applause(t0, dur) {
@@ -382,9 +444,9 @@ const Sfx = (() => {
       if (!ctx || !musicGain || !musicOn) return;
       const now = ctx.currentTime;
       musicGain.gain.cancelScheduledValues(now);
-      musicGain.gain.setTargetAtTime(0.012, now, 0.04);
+      musicGain.gain.setTargetAtTime(0.014, now, 0.04);
       clearTimeout(duckT);
-      duckT = setTimeout(() => { if (ctx && musicGain && musicOn) musicGain.gain.setTargetAtTime(0.05, ctx.currentTime, 0.12); }, ms);
+      duckT = setTimeout(() => { if (ctx && musicGain && musicOn) musicGain.gain.setTargetAtTime(0.06, ctx.currentTime, 0.12); }, ms);
     },
     startMusic() {
       if (!musicOn || !ensure() || musicTimer) return;
@@ -590,6 +652,7 @@ function returnToMenu() {
   runId++; drag = null; locked = false;
   clearInterval(gameTimer);
   stopSpeech();
+  document.body.classList.remove('playing');
   $('game-screen').style.display = 'none';
   $('menu-screen').style.display = 'flex';
   $('result-modal').style.display = 'none';
@@ -612,6 +675,7 @@ function startLevel(idx) {
   $('result-modal').style.display = 'none';
   $('menu-screen').style.display = 'none';
   $('game-screen').style.display = 'flex';
+  document.body.classList.add('playing'); window.scrollTo(0, 0);
 
   recent = []; upcoming = null;
   prefetchWords(lvl.cats.map(k => CATEGORIES_DATA[k].en));
