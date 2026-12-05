@@ -221,6 +221,11 @@ header > span:first-child { text-shadow: 0 2px 0 #fff, 0 0 12px rgba(236,72,153,
 .bg-sports   { background: linear-gradient(145deg, #06d6a0, #059669); }
 .bg-school   { background: linear-gradient(145deg, #a78bfa, #7c3aed); }
 .bg-clothes  { background: linear-gradient(145deg, #f472b6, #db2777); }
+.bg-nature   { background: linear-gradient(145deg, #4ade80, #16a34a); }
+.bg-sea      { background: linear-gradient(145deg, #60a5fa, #1d4ed8); }
+.bg-home     { background: linear-gradient(145deg, #d97706, #92400e); }
+.bg-jobs     { background: linear-gradient(145deg, #818cf8, #4338ca); }
+.bg-music    { background: linear-gradient(145deg, #e879f9, #a21caf); }
 .basket.pop { animation: basketPop .28s ease; }
 @keyframes basketPop { 0% { transform: scale(.85); opacity: .3; } 100% { transform: scale(1); opacity: 1; } }
 .b-emoji { font-size: 32px; line-height: 1.1; filter: drop-shadow(0 3px 5px rgba(0,0,0,.22)); pointer-events: none; }
@@ -280,7 +285,7 @@ body { min-height: 0; overflow: hidden; overscroll-behavior: none; }
   <div id="menu-screen">
     <div class="menu-top"><span class="star-pill" id="total-stars">⭐ 0/90</span></div>
     <div class="title-row"><span class="title-em">🌈</span><div class="menu-title">CHỌN MÀN CHƠI</div><span class="title-em">🌈</span></div>
-    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 10</span></div>
+    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 11</span></div>
     <div class="voice-note" id="voice-note-menu"></div>
     <div class="voice-test"><button class="btn-voice" id="btn-voice-test" type="button">🔈 Thử giọng đọc</button><span id="voice-diag"></span></div>
     <div class="level-grid" id="level-grid"></div>
@@ -329,20 +334,29 @@ if (window.visualViewport) window.visualViewport.addEventListener('resize', setA
 
 /* ---------- Dữ liệu ---------- */
 const CATEGORIES_DATA = {
-  fruits:   { name: "Trái Cây",    en: "Fruits",   items: [ {e:"Apple",i:"🍎"}, {e:"Banana",i:"🍌"}, {e:"Orange",i:"🍊"}, {e:"Grapes",i:"🍇"}, {e:"Strawberry",i:"🍓"}, {e:"Watermelon",i:"🍉"}, {e:"Peach",i:"🍑"}, {e:"Pineapple",i:"🍍"}, {e:"Cherry",i:"🍒"}, {e:"Lemon",i:"🍋"}, {e:"Pear",i:"🍐"}, {e:"Mango",i:"🥭"}, {e:"Kiwi",i:"🥝"}, {e:"Coconut",i:"🥥"} ] },
-  animals:  { name: "Động Vật",    en: "Animals",  items: [ {e:"Dog",i:"🐶"}, {e:"Cat",i:"🐱"}, {e:"Lion",i:"🦁"}, {e:"Elephant",i:"🐘"}, {e:"Cow",i:"🐮"}, {e:"Monkey",i:"🐵"}, {e:"Tiger",i:"🐯"}, {e:"Rabbit",i:"🐰"}, {e:"Pig",i:"🐷"}, {e:"Panda",i:"🐼"}, {e:"Frog",i:"🐸"}, {e:"Fox",i:"🦊"}, {e:"Horse",i:"🐴"}, {e:"Penguin",i:"🐧"} ] },
-  vehicles: { name: "Phương Tiện", en: "Vehicles", items: [ {e:"Car",i:"🚗"}, {e:"Bus",i:"🚌"}, {e:"Bike",i:"🚲"}, {e:"Train",i:"🚂"}, {e:"Airplane",i:"✈️"}, {e:"Rocket",i:"🚀"}, {e:"Ship",i:"🚢"}, {e:"Taxi",i:"🚕"}, {e:"Truck",i:"🚚"}, {e:"Ambulance",i:"🚑"}, {e:"Fire truck",i:"🚒"}, {e:"Helicopter",i:"🚁"}, {e:"Tractor",i:"🚜"}, {e:"Scooter",i:"🛵"} ] },
-  sports:   { name: "Thể Thao",    en: "Sports",   items: [ {e:"Football",i:"⚽"}, {e:"Basketball",i:"🏀"}, {e:"Tennis",i:"🎾"}, {e:"Baseball",i:"⚾"}, {e:"Bowling",i:"🎳"}, {e:"Trophy",i:"🏆"}, {e:"Medal",i:"🥇"}, {e:"Boxing",i:"🥊"}, {e:"Volleyball",i:"🏐"}, {e:"Golf",i:"⛳"}, {e:"Ping pong",i:"🏓"}, {e:"Badminton",i:"🏸"} ] },
-  school:   { name: "Đồ Học Tập",  en: "School",   items: [ {e:"Book",i:"📚"}, {e:"Pencil",i:"✏️"}, {e:"Scissors",i:"✂️"}, {e:"Backpack",i:"🎒"}, {e:"Ruler",i:"📏"}, {e:"Crayon",i:"🖍️"}, {e:"Clock",i:"⏰"}, {e:"Paint",i:"🎨"}, {e:"Globe",i:"🌍"}, {e:"Notebook",i:"📓"} ] },
-  clothes:  { name: "Quần Áo",     en: "Clothes",  items: [ {e:"Hat",i:"👒"}, {e:"Shirt",i:"👕"}, {e:"Shoes",i:"👟"}, {e:"Dress",i:"👗"}, {e:"Socks",i:"🧦"}, {e:"Glasses",i:"👓"}, {e:"Jeans",i:"👖"}, {e:"Gloves",i:"🧤"}, {e:"Scarf",i:"🧣"}, {e:"Crown",i:"👑"} ] }
+  fruits: { name: "Rau Quả", en: "Fruits", items: [ {e:"Apple",i:"🍎"}, {e:"Banana",i:"🍌"}, {e:"Orange",i:"🍊"}, {e:"Grapes",i:"🍇"}, {e:"Strawberry",i:"🍓"}, {e:"Watermelon",i:"🍉"}, {e:"Peach",i:"🍑"}, {e:"Pineapple",i:"🍍"}, {e:"Cherry",i:"🍒"}, {e:"Lemon",i:"🍋"}, {e:"Pear",i:"🍐"}, {e:"Mango",i:"🥭"}, {e:"Kiwi",i:"🥝"}, {e:"Coconut",i:"🥥"}, {e:"Avocado",i:"🥑"}, {e:"Melon",i:"🍈"}, {e:"Tomato",i:"🍅"}, {e:"Carrot",i:"🥕"}, {e:"Corn",i:"🌽"}, {e:"Broccoli",i:"🥦"}, {e:"Potato",i:"🥔"}, {e:"Cucumber",i:"🥒"} ] },
+  animals: { name: "Động Vật", en: "Animals", items: [ {e:"Dog",i:"🐶"}, {e:"Cat",i:"🐱"}, {e:"Lion",i:"🦁"}, {e:"Elephant",i:"🐘"}, {e:"Cow",i:"🐮"}, {e:"Monkey",i:"🐵"}, {e:"Tiger",i:"🐯"}, {e:"Rabbit",i:"🐰"}, {e:"Pig",i:"🐷"}, {e:"Panda",i:"🐼"}, {e:"Frog",i:"🐸"}, {e:"Fox",i:"🦊"}, {e:"Horse",i:"🐴"}, {e:"Penguin",i:"🐧"}, {e:"Duck",i:"🦆"}, {e:"Bird",i:"🐦"}, {e:"Chicken",i:"🐔"}, {e:"Sheep",i:"🐑"}, {e:"Bear",i:"🐻"}, {e:"Giraffe",i:"🦒"}, {e:"Zebra",i:"🦓"}, {e:"Mouse",i:"🐭"} ] },
+  vehicles: { name: "Phương Tiện", en: "Vehicles", items: [ {e:"Car",i:"🚗"}, {e:"Bus",i:"🚌"}, {e:"Bike",i:"🚲"}, {e:"Train",i:"🚂"}, {e:"Airplane",i:"✈️"}, {e:"Rocket",i:"🚀"}, {e:"Ship",i:"🚢"}, {e:"Taxi",i:"🚕"}, {e:"Truck",i:"🚚"}, {e:"Ambulance",i:"🚑"}, {e:"Fire truck",i:"🚒"}, {e:"Helicopter",i:"🚁"}, {e:"Tractor",i:"🚜"}, {e:"Scooter",i:"🛵"}, {e:"Police car",i:"🚓"}, {e:"Motorcycle",i:"🏍️"}, {e:"Sailboat",i:"⛵"}, {e:"Subway",i:"🚇"}, {e:"Racing car",i:"🏎️"}, {e:"Jeep",i:"🚙"}, {e:"Speedboat",i:"🚤"}, {e:"Cable car",i:"🚡"} ] },
+  sports: { name: "Thể Thao", en: "Sports", items: [ {e:"Football",i:"⚽"}, {e:"Basketball",i:"🏀"}, {e:"Tennis",i:"🎾"}, {e:"Baseball",i:"⚾"}, {e:"Bowling",i:"🎳"}, {e:"Trophy",i:"🏆"}, {e:"Medal",i:"🥇"}, {e:"Boxing",i:"🥊"}, {e:"Volleyball",i:"🏐"}, {e:"Golf",i:"⛳"}, {e:"Ping pong",i:"🏓"}, {e:"Badminton",i:"🏸"}, {e:"Hockey",i:"🏒"}, {e:"Swimming",i:"🏊"}, {e:"Skateboard",i:"🛹"}, {e:"Rugby",i:"🏉"}, {e:"Archery",i:"🏹"}, {e:"Fishing",i:"🎣"}, {e:"Skiing",i:"⛷️"}, {e:"Surfing",i:"🏄"}, {e:"Weightlifting",i:"🏋️"}, {e:"Karate",i:"🥋"} ] },
+  clothes: { name: "Quần Áo", en: "Clothes", items: [ {e:"Hat",i:"👒"}, {e:"Shirt",i:"👕"}, {e:"Shoes",i:"👟"}, {e:"Dress",i:"👗"}, {e:"Socks",i:"🧦"}, {e:"Glasses",i:"👓"}, {e:"Jeans",i:"👖"}, {e:"Gloves",i:"🧤"}, {e:"Scarf",i:"🧣"}, {e:"Crown",i:"👑"}, {e:"Cap",i:"🧢"}, {e:"Coat",i:"🧥"}, {e:"Boots",i:"🥾"}, {e:"Handbag",i:"👜"}, {e:"Necktie",i:"👔"}, {e:"Top hat",i:"🎩"}, {e:"High heels",i:"👠"}, {e:"Sandal",i:"👡"}, {e:"Sunglasses",i:"🕶️"}, {e:"Purse",i:"👛"}, {e:"Kimono",i:"👘"}, {e:"Ring",i:"💍"} ] },
+  school: { name: "Đồ Học Tập", en: "School", items: [ {e:"Book",i:"📚"}, {e:"Pencil",i:"✏️"}, {e:"Scissors",i:"✂️"}, {e:"Backpack",i:"🎒"}, {e:"Ruler",i:"📏"}, {e:"Crayon",i:"🖍️"}, {e:"Clock",i:"⏰"}, {e:"Paint",i:"🎨"}, {e:"Globe",i:"🌍"}, {e:"Notebook",i:"📓"}, {e:"Abacus",i:"🧮"}, {e:"Microscope",i:"🔬"}, {e:"Telescope",i:"🔭"}, {e:"Pen",i:"🖊️"}, {e:"Paperclip",i:"📎"}, {e:"Laptop",i:"💻"}, {e:"Memo",i:"📝"}, {e:"Magnifier",i:"🔍"}, {e:"Pushpin",i:"📌"}, {e:"Folder",i:"📁"}, {e:"Bookmark",i:"🔖"}, {e:"Calendar",i:"📅"} ] },
+  nature: { name: "Thiên Nhiên", en: "Nature", items: [ {e:"Sun",i:"☀️"}, {e:"Moon",i:"🌙"}, {e:"Star",i:"⭐"}, {e:"Cloud",i:"☁️"}, {e:"Rain",i:"🌧️"}, {e:"Snow",i:"❄️"}, {e:"Rainbow",i:"🌈"}, {e:"Lightning",i:"⚡"}, {e:"Fire",i:"🔥"}, {e:"Tree",i:"🌳"}, {e:"Flower",i:"🌸"}, {e:"Mountain",i:"⛰️"}, {e:"Leaf",i:"🍃"}, {e:"Volcano",i:"🌋"}, {e:"Cactus",i:"🌵"}, {e:"Sunflower",i:"🌻"}, {e:"Rose",i:"🌹"}, {e:"Tulip",i:"🌷"}, {e:"Palm tree",i:"🌴"}, {e:"Pine tree",i:"🌲"}, {e:"Clover",i:"🍀"}, {e:"Mushroom",i:"🍄"} ] },
+  sea: { name: "Biển", en: "Sea", items: [ {e:"Fish",i:"🐠"}, {e:"Octopus",i:"🐙"}, {e:"Crab",i:"🦀"}, {e:"Whale",i:"🐳"}, {e:"Shark",i:"🦈"}, {e:"Shell",i:"🐚"}, {e:"Turtle",i:"🐢"}, {e:"Dolphin",i:"🐬"}, {e:"Squid",i:"🦑"}, {e:"Lobster",i:"🦞"}, {e:"Shrimp",i:"🦐"}, {e:"Pufferfish",i:"🐡"}, {e:"Wave",i:"🌊"}, {e:"Anchor",i:"⚓"}, {e:"Beach",i:"🏖️"}, {e:"Island",i:"🏝️"}, {e:"Water drop",i:"💧"}, {e:"Crocodile",i:"🐊"} ] },
+  home: { name: "Đồ Dùng", en: "Home", items: [ {e:"Bed",i:"🛏️"}, {e:"Sofa",i:"🛋️"}, {e:"Chair",i:"🪑"}, {e:"Door",i:"🚪"}, {e:"Bathtub",i:"🛁"}, {e:"Toilet",i:"🚽"}, {e:"Key",i:"🔑"}, {e:"Lamp",i:"💡"}, {e:"TV",i:"📺"}, {e:"Telephone",i:"☎️"}, {e:"Broom",i:"🧹"}, {e:"Candle",i:"🕯️"}, {e:"Soap",i:"🧼"}, {e:"Shower",i:"🚿"}, {e:"Plug",i:"🔌"}, {e:"Hammer",i:"🔨"}, {e:"Wrench",i:"🔧"}, {e:"Umbrella",i:"☂️"}, {e:"Battery",i:"🔋"}, {e:"Gift",i:"🎁"}, {e:"Lock",i:"🔒"}, {e:"Extinguisher",i:"🧯"} ] },
+  jobs: { name: "Nghề Nghiệp", en: "Jobs", items: [ {e:"Police officer",i:"👮"}, {e:"Builder",i:"👷"}, {e:"Chef",i:"👩‍🍳"}, {e:"Doctor",i:"👨‍⚕️"}, {e:"Teacher",i:"👩‍🏫"}, {e:"Farmer",i:"👨‍🌾"}, {e:"Firefighter",i:"👩‍🚒"}, {e:"Astronaut",i:"👨‍🚀"}, {e:"Pilot",i:"👩‍✈️"}, {e:"Mechanic",i:"👨‍🔧"}, {e:"Artist",i:"👩‍🎨"}, {e:"Singer",i:"👨‍🎤"}, {e:"Detective",i:"🕵️"}, {e:"Guard",i:"💂"}, {e:"Judge",i:"👩‍⚖️"}, {e:"Scientist",i:"👩‍🔬"}, {e:"Programmer",i:"👨‍💻"}, {e:"Student",i:"👩‍🎓"}, {e:"Office worker",i:"👨‍💼"}, {e:"Factory worker",i:"👩‍🏭"}, {e:"Dancer",i:"💃"}, {e:"King",i:"🤴"} ] },
+  music: { name: "Âm Nhạc", en: "Music", items: [ {e:"Guitar",i:"🎸"}, {e:"Piano",i:"🎹"}, {e:"Drum",i:"🥁"}, {e:"Violin",i:"🎻"}, {e:"Trumpet",i:"🎺"}, {e:"Saxophone",i:"🎷"}, {e:"Microphone",i:"🎤"}, {e:"Headphones",i:"🎧"}, {e:"Music note",i:"🎵"}, {e:"Sheet music",i:"🎼"}, {e:"Bell",i:"🔔"}, {e:"Horn",i:"📯"}, {e:"Radio",i:"📻"}, {e:"Speaker",i:"🔊"}, {e:"Megaphone",i:"📣"}, {e:"CD",i:"💿"}, {e:"Cassette",i:"📼"}, {e:"Studio mic",i:"🎙️"} ] }
 };
 // 30 màn cố định (không xáo ngẫu nhiên), tăng dần độ khó
 const LEVELS = [];
-const catKeys = Object.keys(CATEGORIES_DATA);
+// Chủ đề mở dần theo màn: dễ (4 chủ đề) -> 8 chủ đề -> đủ 11 chủ đề
+const ORDER = ['fruits', 'animals', 'vehicles', 'sports', 'clothes', 'school', 'nature', 'sea', 'home', 'jobs', 'music'];
+const CONFLICT = [['animals', 'sea'], ['nature', 'sea'], ['home', 'school']]; // các cặp dễ lẫn: không bao giờ nằm cùng một lượt
+function poolFor(id) { return ORDER.slice(0, id <= 5 ? 4 : id <= 15 ? 8 : ORDER.length); }
+function compatible(chosen, k) { return !CONFLICT.some(([a, b]) => (k === a && chosen.includes(b)) || (k === b && chosen.includes(a))); }
 for (let i = 1; i <= 30; i++) {
   const n = i <= 5 ? 2 : i <= 15 ? 3 : 4;
-  const cats = [];
-  for (let k = 0; k < n; k++) cats.push(catKeys[(i - 1 + k) % catKeys.length]);
+  const pool = poolFor(i), cats = [];
+  for (let k = 0; k < n; k++) cats.push(pool[(i - 1 + k) % pool.length]);
   LEVELS.push({ id: i, cats, target: Math.min(8 + Math.floor(i / 1.5), 30), time: Math.max(10 - Math.floor(i / 4), 5), bomb: i >= 6 });
 }
 
@@ -608,7 +622,7 @@ function stopSpeech() { speakSeq++; stopAudio(); if (HAS_TTS) { try { window.spe
 
 /* ---------- Trạng thái ---------- */
 let currentLevelIdx = 0, score = 0, lives = 3, correctCount = 0, targetCount = 10;
-let currentObj = null, gameTimer = null, recent = [], upcoming = null, lastCat = '';
+let currentObj = null, gameTimer = null, upcoming = null, lastCat = '';
 let locked = false, lastWin = false, runId = 0, drag = null;
 let unlockedLevel = parseInt(load('unlocked_lvl_30', '1'), 10) || 1;
 
@@ -671,7 +685,7 @@ function startLevel(idx) {
   $('game-screen').style.display = 'flex';
   document.body.classList.add('playing'); window.scrollTo(0, 0);
 
-  recent = []; upcoming = null;
+  upcoming = null;
   prefetchWords(lvl.cats.map(k => CATEGORIES_DATA[k].en));
   $('bomb-zone').style.display = lvl.bomb ? 'block' : 'none';
   updateHud();
@@ -681,21 +695,31 @@ function startLevel(idx) {
 
 function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
 // Chọn vật kế tiếp: đổi chủ đề liên tục, không lặp lại vật vừa ra
+let seen = {}, lastShown = [];
+try { seen = JSON.parse(localStorage.getItem('smartkidz_seen') || '{}') || {}; } catch (e) { seen = {}; }
+function saveSeen() { try { localStorage.setItem('smartkidz_seen', JSON.stringify(seen)); } catch (e) {} }
+// Chọn vật kế tiếp: đổi chủ đề liên tục; vật đã ra thì không ra lại cho tới khi hết cả chủ đề (nhớ qua các màn)
 function pickObj(lvl) {
   if (lvl.bomb && Math.random() < 0.2 && !(upcoming && upcoming.isBomb)) return { e: 'Bomb', i: '💣', isBomb: true };
-  const keys = Object.keys(CATEGORIES_DATA).filter(k => k !== lastCat);
+  const keys = poolFor(lvl.id).filter(k => k !== lastCat);
   const key = keys[Math.floor(Math.random() * keys.length)];
   lastCat = key;
-  const pool = CATEGORIES_DATA[key].items.filter(it => !recent.includes(it.e));
-  const it = pool[Math.floor(Math.random() * pool.length)];
-  recent.push(it.e); if (recent.length > 10) recent.shift();
+  const all = CATEGORIES_DATA[key].items;
+  let fresh = all.filter(it => !seen[it.e]);
+  if (!fresh.length) { all.forEach(it => { delete seen[it.e]; }); fresh = all.slice(); }
+  const it = fresh[Math.floor(Math.random() * fresh.length)];
+  seen[it.e] = 1; saveSeen();
   return { ...it, cat: key };
 }
-// Các ô phía dưới đổi theo vật mới: luôn có ô đúng, còn lại là chủ đề khác, xếp lẫn lộn
+// Các ô phía dưới đổi theo vật mới: luôn có ô đúng, còn lại là chủ đề khác (không lẫn cặp dễ nhầm), xếp lẫn lộn
 function renderBaskets(lvl, obj) {
-  const n = lvl.cats.length, all = Object.keys(CATEGORIES_DATA);
-  const others = shuffle(all.filter(k => k !== obj.cat));
-  const keys = obj.isBomb ? shuffle(all.slice()).slice(0, n) : shuffle([obj.cat].concat(others.slice(0, n - 1)));
+  const n = lvl.cats.length, pool = poolFor(lvl.id);
+  const chosen = obj.isBomb ? [] : [obj.cat];
+  // Ưu tiên các chủ đề chưa hiện ở lượt trước, để các ô luôn đổi mới sau mỗi lần chọn đúng
+  const cand = shuffle(pool.filter(k => k !== obj.cat)).sort((x, y) => (lastShown.includes(x) ? 1 : 0) - (lastShown.includes(y) ? 1 : 0));
+  cand.forEach(k => { if (chosen.length < n && compatible(chosen, k)) chosen.push(k); });
+  const keys = shuffle(chosen);
+  lastShown = keys.slice();
   const bc = $('baskets-container');
   bc.innerHTML = '';
   keys.forEach(key => {

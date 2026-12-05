@@ -18,7 +18,7 @@ Smart Kidz World: Phân Loại Siêu Tốc 3D giúp bé học từ vựng tiến
 
 ⭐ Điểm nổi bật:
 • 30 màn chơi tăng dần độ khó, có sao thưởng và tiếng vỗ tay khi qua màn
-• Hơn 70 từ vựng tiếng Anh kèm hình minh họa sinh động
+• Hơn 230 từ vựng tiếng Anh thuộc 11 chủ đề kèm hình minh họa sinh động
 • Giọng đọc tiếng Anh rõ ràng, nhạc nền nhẹ nhàng (có thể tắt)
 • Giao diện màu kẹo ngọt, dễ nhìn, dễ chơi trên điện thoại
 • Từ màn 6 có bom vui nhộn để bé phản xạ nhanh
@@ -29,13 +29,13 @@ Phù hợp cho bé từ 4 tuổi trở lên và các bạn nhỏ đang làm quen
 ## Full description (English)
 Smart Kidz World: Super Sorting 3D teaches children English words through a fun drag-and-drop game. Drag fruits, animals, vehicles, sports items, school things and clothes into the right group while the app reads each word aloud.
 • 30 levels that get gradually harder, with stars and applause
-• 70+ English words with colourful pictures
+• 230+ English words in 11 topics with colourful pictures
 • Clear English voice and gentle background music (can be turned off)
 • Candy-coloured, easy-to-use design for phones
 • Safe for kids: no ads, no purchases, no personal data collected
 
 ## Khai báo trong Play Console (gợi ý)
-- Đối tượng mục tiêu: trẻ 5–8 tuổi và 9–12 tuổi (app dành cho trẻ em → áp dụng chính sách Families)
+- Đối tượng mục tiêu: 5 tuổi trở xuống và 6–8 tuổi (app dành cho trẻ em → áp dụng chính sách Families)
 - Quảng cáo: Không
 - Truy cập ứng dụng: không cần đăng nhập, mọi chức năng dùng được
 - An toàn dữ liệu: không thu thập, không chia sẻ dữ liệu; dữ liệu tiến trình chỉ lưu trên thiết bị
