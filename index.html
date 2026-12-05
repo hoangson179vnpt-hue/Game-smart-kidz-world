@@ -280,7 +280,7 @@ body { min-height: 0; overflow: hidden; overscroll-behavior: none; }
   <div id="menu-screen">
     <div class="menu-top"><span class="star-pill" id="total-stars">⭐ 0/90</span></div>
     <div class="title-row"><span class="title-em">🌈</span><div class="menu-title">CHỌN MÀN CHƠI</div><span class="title-em">🌈</span></div>
-    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 9</span></div>
+    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 10</span></div>
     <div class="voice-note" id="voice-note-menu"></div>
     <div class="voice-test"><button class="btn-voice" id="btn-voice-test" type="button">🔈 Thử giọng đọc</button><span id="voice-diag"></span></div>
     <div class="level-grid" id="level-grid"></div>
@@ -533,7 +533,7 @@ function voiceOk(engine) {
   if (voiceProblem) { voiceProblem = ''; showVoiceNote(); }
 }
 function voiceFail() {
-  voiceProblem = '⚠️ Không phát được giọng đọc tiếng Anh ở đây. Hãy mở trang bằng Chrome hoặc Safari (ngoài ứng dụng) để nghe.';
+  voiceProblem = '⚠️ Máy chưa có giọng đọc tiếng Anh. Vào Cài đặt > Quản lý chung > Ngôn ngữ > Chuyển văn bản thành giọng nói để cài giọng tiếng Anh.';
   showVoiceNote();
 }
 function pickVoice() {
@@ -550,15 +550,7 @@ function initVoice() {
   setTimeout(pickVoice, 500); setTimeout(pickVoice, 1500); // một số máy nạp giọng đọc chậm
 }
 // Tải sẵn giọng đọc của các từ sắp tới để phát ngay, không bị trễ
-const warmed = {};
-function ttsUrl(text) { return 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(text); }
-function prefetchWords(list) {
-  if (!Sfx.isSoundOn()) return;
-  list.forEach(t => {
-    if (warmed[t]) return;
-    warmed[t] = new Audio(); warmed[t].preload = 'auto'; warmed[t].src = ttsUrl(t);
-  });
-}
+function prefetchWords() {} // không còn tải giọng đọc từ mạng
 function stopAudio() {
   if (!activeAudio) return;
   const a = activeAudio; activeAudio = null;
@@ -591,29 +583,14 @@ function speakSynth(text, seq, end) {
 }
 
 function say(text, onEnd) {
+  // Chỉ dùng giọng đọc có sẵn trong điện thoại: không gửi dữ liệu ra ngoài, không cần mạng
   const seq = ++speakSeq, t0 = Date.now();
-  let ended = false, fell = false, started = false;
+  let ended = false;
   const end = () => { if (!ended) { ended = true; if (onEnd) onEnd(); } };
-  stopAudio();
   if (HAS_TTS) { try { window.speechSynthesis.cancel(); } catch (e) {} }
   Sfx.duck(Math.max(900, text.length * 110));
-  const fallback = () => {
-    if (fell || started) return; fell = true;
-    if (seq !== speakSeq) { end(); return; }
-    speakSynth(text, seq, end);
-  };
-  try {
-    // Mỗi lần đọc dùng một thẻ Audio mới (đã tải sẵn trong bộ nhớ trình duyệt nên phát gần như tức thì)
-    const a = new Audio(ttsUrl(text));
-    activeAudio = a;
-    a.onplaying = () => { if (fell) { try { a.pause(); } catch (e) {} return; } started = true; voiceOk('Google'); };
-    a.onended = end;
-    a.onerror = fallback;
-    const pr = a.play();
-    if (pr && typeof pr.catch === 'function') pr.catch(() => { if (seq === speakSeq) fallback(); });
-  } catch (e) { fallback(); }
-  setTimeout(() => { if (seq === speakSeq && !started) fallback(); }, 1200);              // Google chậm: chuyển sang giọng máy ngay
-  setTimeout(() => { if (seq === speakSeq && lastStartAt < t0 && !voiceProblem) voiceFail(); }, 6000);
+  speakSynth(text, seq, end);
+  setTimeout(() => { if (seq === speakSeq && lastStartAt < t0 && !voiceProblem) voiceFail(); }, 4000);
 }
 function speakEnglish(text) {
   if (!Sfx.isSoundOn()) return;
@@ -941,7 +918,7 @@ $('btn-voice-test').onclick = () => {
   setTimeout(() => {
     diag.textContent = lastStartAt >= t0
       ? '✅ Phát được bằng ' + lastEngine + '.'
-      : '❌ Không phát được. Hãy mở trang bằng Chrome hoặc Safari (ngoài ứng dụng).';
+      : '❌ Máy chưa đọc được. Cài giọng tiếng Anh trong Cài đặt > Chuyển văn bản thành giọng nói.';
   }, 3800);
 };
 $('btn-menu').onclick = returnToMenu;
