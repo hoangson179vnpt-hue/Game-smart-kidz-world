@@ -257,7 +257,7 @@ header > span:first-child { text-shadow: 0 2px 0 #fff, 0 0 12px rgba(236,72,153,
   <div id="menu-screen">
     <div class="menu-top"><span class="star-pill" id="total-stars">⭐ 0/90</span></div>
     <div class="title-row"><span class="title-em">🌈</span><div class="menu-title">CHỌN MÀN CHƠI</div><span class="title-em">🌈</span></div>
-    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động!</div>
+    <div class="menu-sub">Chinh phục 30 màn chơi tiếng Anh sôi động! <span style="opacity:.6">· bản 6</span></div>
     <div class="voice-note" id="voice-note-menu"></div>
     <div class="voice-test"><button class="btn-voice" id="btn-voice-test" type="button">🔈 Thử giọng đọc</button><span id="voice-diag"></span></div>
     <div class="level-grid" id="level-grid"></div>
@@ -865,7 +865,12 @@ $('btn-voice-test').onclick = () => {
   }, 3800);
 };
 $('btn-menu').onclick = returnToMenu;
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded || !game_idle()) return; reloaded = true; location.reload(); }); // có bản mới: tự tải lại khi đang ở menu
+}
+function game_idle() { return $('game-screen').style.display === 'none'; }
 $('bomb-zone').addEventListener('click', () => tapZone(null, true));
 $('btn-play-current').onclick = () => { Sfx.unlock(); startLevel(Math.min(unlockedLevel, LEVELS.length) - 1); };
 $('btn-next').onclick = nextLevelOrMenu;

@@ -1,5 +1,5 @@
 // Tăng số phiên bản khi muốn ép máy người chơi tải lại toàn bộ file mới
-const CACHE_NAME = 'smart-kidz-v5';
+const CACHE_NAME = 'smart-kidz-v6';
 const assetsToCache = [
   './',
   './index.html',
@@ -33,17 +33,24 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   if (new URL(req.url).origin !== self.location.origin) return;
 
+  const isPage = req.mode === 'navigate' || req.destination === 'document' || /\.(html|json|js)$/.test(new URL(req.url).pathname);
+  // Trang và mã game: luôn thử tải bản mới nhất trước, mất mạng mới dùng bản đã lưu
+  if (isPage) {
+    event.respondWith(
+      fetch(req, { cache: 'no-cache' })
+        .then((res) => { if (res && res.ok) { const c = res.clone(); caches.open(CACHE_NAME).then((cache) => cache.put(req, c)); } return res; })
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+    );
+    return;
+  }
+  // Hình ảnh: dùng bản đã lưu cho nhanh
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(req);
       const network = fetch(req)
         .then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; })
         .catch(() => null);
-      if (cached) return cached;
-      const res = await network;
-      if (res) return res;
-      if (req.mode === 'navigate') return cache.match('./index.html');
-      return Response.error();
+      return cached || (await network) || Response.error();
     })
   );
 });
