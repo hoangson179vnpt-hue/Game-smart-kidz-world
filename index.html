@@ -145,7 +145,8 @@ header {
 }
 .item-card::before { content: ""; position: absolute; top: 6px; left: 14%; width: 72%; height: 30%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.1)); pointer-events: none; }
 @keyframes cardBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-.item-card.dragging { animation: none; cursor: grabbing; transform: scale(1.1) rotate(-3deg); box-shadow: 0 22px 44px rgba(30,27,75,.3), 0 0 0 5px #38bdf8; }
+.item-card { will-change: transform; }
+.item-card.dragging { animation: none; cursor: grabbing; transition: none; box-shadow: 0 14px 26px rgba(30,27,75,.28), 0 0 0 5px #38bdf8; }
 .item-card.ok { animation: none; box-shadow: 0 0 0 6px #34d399, 0 16px 32px rgba(16,185,129,.4); }
 .item-card.no { animation: shake .35s; box-shadow: 0 0 0 6px #f87171, 0 16px 32px rgba(225,29,72,.35); }
 @keyframes shake { 25% { translate: -8px 0; } 75% { translate: 8px 0; } }
@@ -168,6 +169,10 @@ header {
 .bg-animals  { background: linear-gradient(145deg, #ffb703, #fb8500); }
 .bg-vehicles { background: linear-gradient(145deg, #00b4d8, #0077b6); }
 .bg-sports   { background: linear-gradient(145deg, #06d6a0, #059669); }
+.bg-school   { background: linear-gradient(145deg, #a78bfa, #7c3aed); }
+.bg-clothes  { background: linear-gradient(145deg, #f472b6, #db2777); }
+.basket.pop { animation: basketPop .28s ease; }
+@keyframes basketPop { 0% { transform: scale(.85); opacity: .3; } 100% { transform: scale(1); opacity: 1; } }
 .b-emoji { font-size: 32px; line-height: 1.1; filter: drop-shadow(0 3px 5px rgba(0,0,0,.22)); pointer-events: none; }
 .b-name { font-size: 13px; font-weight: 900; text-shadow: 0 1px 3px rgba(0,0,0,.25); pointer-events: none; }
 .basket small { font-size: 11px; font-weight: 800; color: #fff; opacity: .92; letter-spacing: .5px; text-transform: uppercase; text-shadow: 0 1px 2px rgba(0,0,0,.2); pointer-events: none; }
@@ -256,18 +261,20 @@ function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
 /* ---------- Dữ liệu ---------- */
 const CATEGORIES_DATA = {
-  fruits:   { name: "Trái Cây",    en: "Fruits",   items: [ {e:"Apple",i:"🍎"}, {e:"Banana",i:"🍌"}, {e:"Orange",i:"🍊"}, {e:"Grapes",i:"🍇"}, {e:"Strawberry",i:"🍓"}, {e:"Watermelon",i:"🍉"}, {e:"Peach",i:"🍑"}, {e:"Pineapple",i:"🍍"} ] },
-  animals:  { name: "Động Vật",    en: "Animals",  items: [ {e:"Dog",i:"🐶"}, {e:"Cat",i:"🐱"}, {e:"Lion",i:"🦁"}, {e:"Elephant",i:"🐘"}, {e:"Cow",i:"🐮"}, {e:"Monkey",i:"🐵"}, {e:"Tiger",i:"🐯"}, {e:"Rabbit",i:"🐰"} ] },
-  vehicles: { name: "Phương Tiện", en: "Vehicles", items: [ {e:"Car",i:"🚗"}, {e:"Bus",i:"🚌"}, {e:"Bike",i:"🚲"}, {e:"Train",i:"🚂"}, {e:"Airplane",i:"✈️"}, {e:"Rocket",i:"🚀"}, {e:"Ship",i:"🚢"}, {e:"Taxi",i:"🚕"} ] },
-  sports:   { name: "Thể Thao",    en: "Sports",   items: [ {e:"Football",i:"⚽"}, {e:"Basketball",i:"🏀"}, {e:"Tennis",i:"🎾"}, {e:"Baseball",i:"⚾"}, {e:"Bowling",i:"🎳"}, {e:"Trophy",i:"🏆"}, {e:"Medal",i:"🥇"}, {e:"Boxing",i:"🥊"} ] }
+  fruits:   { name: "Trái Cây",    en: "Fruits",   items: [ {e:"Apple",i:"🍎"}, {e:"Banana",i:"🍌"}, {e:"Orange",i:"🍊"}, {e:"Grapes",i:"🍇"}, {e:"Strawberry",i:"🍓"}, {e:"Watermelon",i:"🍉"}, {e:"Peach",i:"🍑"}, {e:"Pineapple",i:"🍍"}, {e:"Cherry",i:"🍒"}, {e:"Lemon",i:"🍋"}, {e:"Pear",i:"🍐"}, {e:"Mango",i:"🥭"}, {e:"Kiwi",i:"🥝"}, {e:"Coconut",i:"🥥"} ] },
+  animals:  { name: "Động Vật",    en: "Animals",  items: [ {e:"Dog",i:"🐶"}, {e:"Cat",i:"🐱"}, {e:"Lion",i:"🦁"}, {e:"Elephant",i:"🐘"}, {e:"Cow",i:"🐮"}, {e:"Monkey",i:"🐵"}, {e:"Tiger",i:"🐯"}, {e:"Rabbit",i:"🐰"}, {e:"Pig",i:"🐷"}, {e:"Panda",i:"🐼"}, {e:"Frog",i:"🐸"}, {e:"Fox",i:"🦊"}, {e:"Horse",i:"🐴"}, {e:"Penguin",i:"🐧"} ] },
+  vehicles: { name: "Phương Tiện", en: "Vehicles", items: [ {e:"Car",i:"🚗"}, {e:"Bus",i:"🚌"}, {e:"Bike",i:"🚲"}, {e:"Train",i:"🚂"}, {e:"Airplane",i:"✈️"}, {e:"Rocket",i:"🚀"}, {e:"Ship",i:"🚢"}, {e:"Taxi",i:"🚕"}, {e:"Truck",i:"🚚"}, {e:"Ambulance",i:"🚑"}, {e:"Fire truck",i:"🚒"}, {e:"Helicopter",i:"🚁"}, {e:"Tractor",i:"🚜"}, {e:"Scooter",i:"🛵"} ] },
+  sports:   { name: "Thể Thao",    en: "Sports",   items: [ {e:"Football",i:"⚽"}, {e:"Basketball",i:"🏀"}, {e:"Tennis",i:"🎾"}, {e:"Baseball",i:"⚾"}, {e:"Bowling",i:"🎳"}, {e:"Trophy",i:"🏆"}, {e:"Medal",i:"🥇"}, {e:"Boxing",i:"🥊"}, {e:"Volleyball",i:"🏐"}, {e:"Golf",i:"⛳"}, {e:"Ping pong",i:"🏓"}, {e:"Badminton",i:"🏸"} ] },
+  school:   { name: "Đồ Học Tập",  en: "School",   items: [ {e:"Book",i:"📚"}, {e:"Pencil",i:"✏️"}, {e:"Scissors",i:"✂️"}, {e:"Backpack",i:"🎒"}, {e:"Ruler",i:"📏"}, {e:"Crayon",i:"🖍️"}, {e:"Clock",i:"⏰"}, {e:"Paint",i:"🎨"}, {e:"Globe",i:"🌍"}, {e:"Notebook",i:"📓"} ] },
+  clothes:  { name: "Quần Áo",     en: "Clothes",  items: [ {e:"Hat",i:"👒"}, {e:"Shirt",i:"👕"}, {e:"Shoes",i:"👟"}, {e:"Dress",i:"👗"}, {e:"Socks",i:"🧦"}, {e:"Glasses",i:"👓"}, {e:"Jeans",i:"👖"}, {e:"Gloves",i:"🧤"}, {e:"Scarf",i:"🧣"}, {e:"Crown",i:"👑"} ] }
 };
 // 30 màn cố định (không xáo ngẫu nhiên), tăng dần độ khó
 const LEVELS = [];
-const catKeys = ["fruits", "animals", "vehicles", "sports"];
+const catKeys = Object.keys(CATEGORIES_DATA);
 for (let i = 1; i <= 30; i++) {
   const n = i <= 5 ? 2 : i <= 15 ? 3 : 4;
   const cats = [];
-  for (let k = 0; k < n; k++) cats.push(catKeys[(i - 1 + k) % 4]);
+  for (let k = 0; k < n; k++) cats.push(catKeys[(i - 1 + k) % catKeys.length]);
   LEVELS.push({ id: i, cats, target: Math.min(8 + Math.floor(i / 1.5), 30), time: Math.max(16 - Math.floor(i / 3), 6), bomb: i >= 6 });
 }
 
@@ -429,10 +436,20 @@ function initVoice() {
   try { window.speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) {}
   setTimeout(pickVoice, 500); setTimeout(pickVoice, 1500); // một số máy nạp giọng đọc chậm
 }
+// Tải sẵn giọng đọc của các từ sắp tới để phát ngay, không bị trễ
+const audioCache = {};
+function ttsUrl(text) { return 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(text); }
+function prefetchWords(list) {
+  if (!Sfx.isSoundOn()) return;
+  list.forEach(t => {
+    if (audioCache[t]) return;
+    try { const a = new Audio(); a.preload = 'auto'; a.src = ttsUrl(t); audioCache[t] = a; } catch (e) {}
+  });
+}
 function stopAudio() {
   if (!activeAudio) return;
   const a = activeAudio; activeAudio = null;
-  try { a.onerror = null; a.onplaying = null; a.onended = null; a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {}
+  try { a.onerror = null; a.onplaying = null; a.onended = null; a.pause(); a.currentTime = 0; } catch (e) {}
 }
 
 // Giọng đọc của máy. Chrome hay bỏ rơi câu đọc nếu gọi speak() ngay sau cancel(), nên đợi một chút.
@@ -473,11 +490,13 @@ function say(text, onEnd) {
     speakSynth(text, seq, end);
   };
   try {
-    const a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(text));
+    const a = audioCache[text] || new Audio(ttsUrl(text));
+    audioCache[text] = a;
+    try { a.currentTime = 0; } catch (e) {}
     activeAudio = a;
     a.onplaying = () => { if (fell) { try { a.pause(); } catch (e) {} return; } voiceOk('Google'); };
     a.onended = end;
-    a.onerror = fallback;
+    a.onerror = () => { delete audioCache[text]; fallback(); };
     const pr = a.play();
     if (pr && typeof pr.catch === 'function') pr.catch(fallback);
   } catch (e) { fallback(); }
@@ -492,15 +511,15 @@ function speakEnglish(text) {
 function speakThen(text, cb) {
   if (!Sfx.isSoundOn()) { setTimeout(cb, 450); return; }
   let done = false;
-  const finish = () => { if (!done) { done = true; setTimeout(cb, 150); } };
+  const finish = () => { if (!done) { done = true; setTimeout(cb, 350); } };
   say(text, finish);
-  setTimeout(finish, 3500);
+  setTimeout(finish, 6000);
 }
 function stopSpeech() { speakSeq++; stopAudio(); if (HAS_TTS) { try { window.speechSynthesis.cancel(); } catch (e) {} } }
 
 /* ---------- Trạng thái ---------- */
 let currentLevelIdx = 0, score = 0, lives = 3, correctCount = 0, targetCount = 10;
-let currentObj = null, activeItemsList = [], gameTimer = null;
+let currentObj = null, gameTimer = null, recent = [], upcoming = null, lastCat = '';
 let locked = false, lastWin = false, runId = 0, drag = null;
 let unlockedLevel = parseInt(load('unlocked_lvl_30', '1'), 10) || 1;
 
@@ -561,32 +580,52 @@ function startLevel(idx) {
   $('menu-screen').style.display = 'none';
   $('game-screen').style.display = 'flex';
 
-  const bc = $('baskets-container');
-  bc.innerHTML = '';
-  activeItemsList = [];
-  lvl.cats.forEach(key => {
-    const cat = CATEGORIES_DATA[key];
-    cat.items.forEach(it => activeItemsList.push({ ...it, cat: key }));
-    const b = document.createElement('div');
-    b.className = 'basket bg-' + key;
-    b.addEventListener('click', () => tapZone(b, false));
-    b.dataset.cat = key;
-    b.innerHTML = '<span class="b-emoji">' + cat.items[0].i + '</span><span class="b-name">' + cat.name + '</span><small>' + cat.en + '</small>';
-    bc.appendChild(b);
-  });
+  recent = []; upcoming = null;
+  prefetchWords(lvl.cats.map(k => CATEGORIES_DATA[k].en));
   $('bomb-zone').style.display = lvl.bomb ? 'block' : 'none';
   updateHud();
   Sfx.startMusic();
   nextItem();
 }
 
+function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+// Chọn vật kế tiếp: đổi chủ đề liên tục, không lặp lại vật vừa ra
+function pickObj(lvl) {
+  if (lvl.bomb && Math.random() < 0.2 && !(upcoming && upcoming.isBomb)) return { e: 'Bomb', i: '💣', isBomb: true };
+  const keys = Object.keys(CATEGORIES_DATA).filter(k => k !== lastCat);
+  const key = keys[Math.floor(Math.random() * keys.length)];
+  lastCat = key;
+  const pool = CATEGORIES_DATA[key].items.filter(it => !recent.includes(it.e));
+  const it = pool[Math.floor(Math.random() * pool.length)];
+  recent.push(it.e); if (recent.length > 10) recent.shift();
+  return { ...it, cat: key };
+}
+// Các ô phía dưới đổi theo vật mới: luôn có ô đúng, còn lại là chủ đề khác, xếp lẫn lộn
+function renderBaskets(lvl, obj) {
+  const n = lvl.cats.length, all = Object.keys(CATEGORIES_DATA);
+  const others = shuffle(all.filter(k => k !== obj.cat));
+  const keys = obj.isBomb ? shuffle(all.slice()).slice(0, n) : shuffle([obj.cat].concat(others.slice(0, n - 1)));
+  const bc = $('baskets-container');
+  bc.innerHTML = '';
+  keys.forEach(key => {
+    const cat = CATEGORIES_DATA[key];
+    const b = document.createElement('div');
+    b.className = 'basket pop bg-' + key;
+    b.addEventListener('click', () => tapZone(b, false));
+    b.dataset.cat = key;
+    b.innerHTML = '<span class="b-emoji">' + cat.items[0].i + '</span><span class="b-name">' + cat.name + '</span><small>' + cat.en + '</small>';
+    bc.appendChild(b);
+  });
+}
 function nextItem() {
   if ($('game-screen').style.display === 'none') return;
   if (correctCount >= targetCount) { winLevel(); return; }
   locked = false; drag = null;
   const lvl = LEVELS[currentLevelIdx];
-  if (lvl.bomb && Math.random() < 0.22) currentObj = { e: 'Bomb', i: '💣', isBomb: true };
-  else currentObj = activeItemsList[Math.floor(Math.random() * activeItemsList.length)];
+  currentObj = upcoming || pickObj(lvl);
+  upcoming = pickObj(lvl);
+  if (!upcoming.isBomb) prefetchWords([upcoming.e]);
+  renderBaskets(lvl, currentObj);
 
   $('play-area').innerHTML =
     '<div class="item-card" id="draggable-item"><span id="item-icon"></span>' +
@@ -598,7 +637,8 @@ function nextItem() {
   sp.onclick = say;
   sp.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(e); } };
 
-  speakEnglish(currentObj.e);
+  const spoken = currentObj, sid = runId;
+  if (!spoken.isBomb) setTimeout(() => { if (sid === runId && currentObj === spoken && !locked) speakEnglish(spoken.e); }, 200);
   const card = $('draggable-item');
   card.addEventListener('mousedown', dragStart);
   card.addEventListener('touchstart', dragStart, { passive: false });
@@ -636,45 +676,52 @@ function clearHighlights() {
   document.querySelectorAll('.basket').forEach(b => b.classList.remove('highlight'));
   $('bomb-zone').classList.remove('highlight');
 }
-function resetCard(card) { card.classList.remove('dragging'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.zIndex = ''; }
+function resetCard(card) { card.classList.remove('dragging'); card.style.transform = ''; card.style.zIndex = ''; }
 
 function dragStart(e) {
   if (locked) return;
   if (e.target.closest && e.target.closest('.speak-btn')) return; // bấm 🔊 không phải là kéo
   if (e.cancelable) e.preventDefault();
   Sfx.unlock();
-  const card = e.currentTarget, p = pt(e), r = card.getBoundingClientRect();
-  drag = { card, sx: p.x, sy: p.y, ix: r.left, iy: r.top, moved: false };
+  const card = e.currentTarget, p = pt(e);
+  const zones = Array.from(document.querySelectorAll('.basket')).map(el => ({ el, r: el.getBoundingClientRect() }));
+  const bz = $('bomb-zone');
+  drag = { card, sx: p.x, sy: p.y, moved: false, zones, bomb: { el: bz, r: bz.getBoundingClientRect() }, raf: 0, px: p.x, py: p.y };
+}
+function hit(r, x, y) { return r.width > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }
+function paintDrag() {
+  const d = drag; if (!d) return;
+  d.raf = 0;
+  const dx = d.px - d.sx, dy = d.py - d.sy;
+  d.card.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(1.08) rotate(-3deg)';
+  d.zones.forEach(z => z.el.classList.toggle('highlight', hit(z.r, d.px, d.py)));
+  d.bomb.el.classList.toggle('highlight', hit(d.bomb.r, d.px, d.py));
 }
 function dragMove(e) {
   if (!drag) return;
   if (e.cancelable) e.preventDefault();
-  const p = pt(e), dx = p.x - drag.sx, dy = p.y - drag.sy;
-  if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+  const p = pt(e);
+  drag.px = p.x; drag.py = p.y;
   if (!drag.moved) {
+    if (Math.hypot(p.x - drag.sx, p.y - drag.sy) < 6) return;
     drag.moved = true;
     drag.card.classList.add('dragging');
-    drag.card.style.position = 'fixed';
-    drag.card.style.left = drag.ix + 'px';
-    drag.card.style.top = drag.iy + 'px';
     drag.card.style.zIndex = '50';
   }
-  drag.card.style.left = (drag.ix + dx) + 'px';
-  drag.card.style.top = (drag.iy + dy) + 'px';
-  document.querySelectorAll('.basket').forEach(b => b.classList.toggle('highlight', inside(b, p.x, p.y)));
-  $('bomb-zone').classList.toggle('highlight', inside($('bomb-zone'), p.x, p.y));
+  if (!drag.raf) drag.raf = requestAnimationFrame(paintDrag); // tối đa một lần vẽ mỗi khung hình
 }
 function dragEnd(e) {
   if (!drag) return;
   const d = drag, p = pt(e);
   drag = null;
+  if (d.raf) cancelAnimationFrame(d.raf);
   clearHighlights();
   resetCard(d.card);
   if (!d.moved) return; // chỉ chạm vào thẻ, không tính là thả
 
   let basket = null;
-  document.querySelectorAll('.basket').forEach(b => { if (inside(b, p.x, p.y)) basket = b; });
-  const onBomb = inside($('bomb-zone'), p.x, p.y);
+  d.zones.forEach(z => { if (hit(z.r, p.x, p.y)) basket = z.el; });
+  const onBomb = hit(d.bomb.r, p.x, p.y);
   if (!basket && !onBomb) return; // thả ra ngoài: thẻ về chỗ cũ, không mất mạng, thời gian vẫn chạy
 
   resolveDrop(d.card, basket, onBomb);
